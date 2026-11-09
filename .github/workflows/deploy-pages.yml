@@ -25,7 +25,6 @@ concurrency:
 
 env:
   NODE_VERSION: "20.x"
-  PNPM_VERSION: "10.x"
   # 自定义域名唯一真源：仓库变量 CUSTOM_DOMAIN，缺省回落到 ops.yyc3.top
   # 必须与 public/CNAME 保持一致，否则构建阶段直接失败（防止域名漂移）
   CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'ops.yyc3.top' }}
@@ -41,8 +40,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v6

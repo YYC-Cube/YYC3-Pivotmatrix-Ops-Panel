@@ -21,7 +21,6 @@ permissions:
 
 env:
   NODE_VERSION: "20.x"
-  PNPM_VERSION: "10.x"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -44,6 +43,9 @@ jobs:
   security-scan:
     name: Security Scan (SAST/DAST)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -75,8 +77,6 @@ jobs:
           fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -110,8 +110,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -142,8 +140,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -181,8 +177,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -218,8 +212,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
@@ -243,8 +235,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: ${{ env.PNPM_VERSION }}
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
