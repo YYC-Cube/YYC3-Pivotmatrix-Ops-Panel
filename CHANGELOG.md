@@ -36,6 +36,12 @@ language: zh-CN
 - 项目治理目录 `docs/17-YYC3-PMO-项目治理-开源运营/`：仓库根目录规范、开源运营方案、交付验收报告
 - 归档目录 `docs/90-YYC3-PMO-归档-历史遗留/`：历史 CI 副本，只读留档
 - `package.json` 新增 `keywords` / `repository` / `homepage` / `bugs` 元数据
+- **数据层重建**：移除 `@supabase/supabase-js`，新增 Prisma 模型与迁移、Hono 网关、Redis 会话与节点缓存、scrypt 口令与令牌散列
+- 新增 `prisma/schema.prisma`、初始化迁移与种子数据（7 个节点 + 管理员账号）
+- 新增 `/healthz`、`/api/v1/auth/*`、`/api/v1/nodes/*`、`/api/v1/audit` 接口
+- 新增统一运维 CLI `pmo`（doctor / dev / build / db / ssh / deploy / health）
+- 新增 `deploy/ssh/config.example`：MagicDNS 别名、跳板与保活，零硬编码 IP
+- Git hooks 改为 `core.hooksPath` 版本化管理；`check-headers` 全量 631 文件通过
 
 ### Changed
 
