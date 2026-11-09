@@ -33,7 +33,14 @@ export const useUserMgmtSlice = create<UserMgmtSlice>()(
   persist(
     (set, _get) => ({
       users: DEFAULT_USERS,
-      addUser: (user) => set((s) => ({ users: [...s.users, { ...user, id: `usr-${Date.now()}` }] })),
+      // 时间戳 + 随机后缀，避免同一毫秒内连续创建导致 ID 冲突
+      addUser: (user) =>
+        set((s) => ({
+          users: [
+            ...s.users,
+            { ...user, id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` },
+          ],
+        })),
       updateUser: (id, updates) => set((s) => ({ users: s.users.map((u) => u.id === id ? { ...u, ...updates } : u) })),
       removeUser: (id) => set((s) => ({ users: s.users.filter((u) => u.id !== id) })),
       toggleLock: (id) => set((s) => ({ users: s.users.map((u) => u.id === id ? { ...u, locked: !u.locked } : u) })),
