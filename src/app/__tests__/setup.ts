@@ -12,6 +12,17 @@
 // 检测环境类型
 const isJsdom = typeof window !== "undefined" && typeof document !== "undefined";
 
+// 全局清理：卸载 React 树并等待调度器清空，避免 jsdom 销毁后触发
+// "window is not defined" 未处理异常导致 CI 非零退出
+if (isJsdom) {
+  const { afterEach } = await import("vitest");
+  const { cleanup } = await import("@testing-library/react");
+  // 仅做同步卸载：不引入宏任务等待，避免与 vi.useFakeTimers() 的用例冲突
+  afterEach(() => {
+    cleanup();
+  });
+}
+
 // Ensure NODE_ENV=test is set for test-sensitive code paths
 if (typeof process !== "undefined" && !process.env.NODE_ENV) {
   process.env.NODE_ENV = "test";

@@ -10,9 +10,15 @@
  */
 
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from "vitest";
-import { renderHook } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { cleanup, renderHook } from "@testing-library/react";
 import { useMobileView } from "../hooks/useMobileView";
+
+afterEach(async () => {
+  cleanup();
+  // 等待 React 调度器清空异步任务，避免 jsdom 销毁后触发 "window is not defined"
+  await new Promise((resolve) => setTimeout(resolve, 0));
+});
 
 describe("useMobileView", () => {
   it("should detect mobile view for small screens", () => {
