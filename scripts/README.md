@@ -1,6 +1,6 @@
 ---
 @file: scripts/README.md
-@description: YYC³ Cloud Intelli-Matrix 智能校测脚本系统
+@description: 言语云枢·智能矩阵 智能校测脚本系统
 @author: YanYuCloudCube Team
 @version: 1.0.0
 @created: 2026-02-27
@@ -21,7 +21,7 @@
 
 ## 概述
 
-YYC³ 智能校测脚本系统是一个全面的生产部署前检测工具集，旨在确保 YYC³ Cloud Intelli-Matrix 项目的多维度质量保证。
+YYC³ 智能校测脚本系统是一个全面的生产部署前检测工具集，旨在确保 言语云枢·智能矩阵 项目的多维度质量保证。
 
 ### 核心特性
 
@@ -392,7 +392,7 @@ SmartDetect.clearHistory();
 
 ## 📄 许可证
 
-YYC³ Cloud Intelli-Matrix 智能校测脚本系统遵循 MIT 许可证。
+言语云枢·智能矩阵 智能校测脚本系统遵循 MIT 许可证。
 
 ---
 
@@ -401,8 +401,8 @@ YYC³ Cloud Intelli-Matrix 智能校测脚本系统遵循 MIT 许可证。
 如有问题或建议，请联系：
 
 - **邮箱**：<admin@0379.email>
-- **GitHub**：https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix
-- **文档**：https://matrix.yyc3.top/docs
+- **GitHub**：https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel
+- **文档**：https://ops.yyc3.top/docs
 
 ---
 

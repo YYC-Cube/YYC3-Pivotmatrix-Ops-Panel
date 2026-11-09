@@ -1,16 +1,20 @@
-# YYC³ Cloud Intelli-Matrix - Docker Compose 生产配置
-# 
+# 言语云枢·智能矩阵（YYC³ PivotMatrix Ops）- Docker Compose 生产配置
+#
 # 使用方法：
 # 1. 复制 .env.production.example 为 .env.production 并填写实际值
-# 2. 运行：docker-compose -f docker-compose.prod.yml up -d
+# 2. 运行：docker compose -f docker-compose.prod.yml up -d
+#
+# 部署节点：yyc3-45（NAS）承载应用层与 PG15 主备；yyc3-33 承担公网反向代理
 
 version: '3.8'
+
+name: yyc3-pivotmatrix
 
 services:
   # Web 应用
   web:
-    image: ghcr.io/yyc-cube/yyc3-cloud-intelli-matrix:latest
-    container_name: yyc3-cloudpivot
+    image: ghcr.io/yyc-cube/yyc3-pivotmatrix-ops-panel:latest
+    container_name: yyc3-pivotmatrix-web
     restart: unless-stopped
     ports:
       - "8080:8080"

@@ -1,3 +1,11 @@
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
+# ============================================================
+# Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
+# ============================================================
 name: Release Automation
 
 on:
@@ -11,9 +19,16 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 env:
   NODE_VERSION: '20.x'
   PNPM_VERSION: '9.x'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   validate-tag:
@@ -150,7 +165,7 @@ jobs:
           name: Release ${{ needs.validate-tag.outputs.version }}
           tag_name: ${{ needs.validate-tag.outputs.version }}
           body: |
-            ## 🚀 YYC³ Cloud Intelli-Matrix ${{ needs.validate-tag.outputs.version }}
+            ## 🚀 言语云枢·智能矩阵（YYC³ PivotMatrix Ops）${{ needs.validate-tag.outputs.version }}
 
             ### Changes
             ${{ steps.changelog.outputs.changelog }}
@@ -166,8 +181,8 @@ jobs:
 
             ### Docker
             ```bash
-            docker pull ghcr.io/yyc-cube/yyc3-cloudpivot-intelli-matrix:${{ needs.validate-tag.outputs.version }}
-            docker run -p 3118:8080 ghcr.io/yyc-cube/yyc3-cloudpivot-intelli-matrix:${{ needs.validate-tag.outputs.version }}
+            docker pull ghcr.io/${{ github.repository }}:${{ needs.validate-tag.outputs.version }}
+            docker run -p 3118:8080 ghcr.io/${{ github.repository }}:${{ needs.validate-tag.outputs.version }}
             ```
 
             ### Build Info
@@ -178,7 +193,7 @@ jobs:
 
             ---
 
-            **Full Changelog**: https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/compare/${{ github.event.before }}...${{ github.sha }}
+            **Full Changelog**: https://github.com/${{ github.repository }}/compare/${{ github.event.before }}...${{ github.sha }}
           draft: false
           prerelease: ${{ contains(needs.validate-tag.outputs.version, '-') }}
           files: |
@@ -264,12 +279,23 @@ jobs:
           echo "Status: ${{ needs.create-release.result }} / ${{ needs.publish-docker.result }}"
           
       - name: Slack notification (optional)
-        if: always() && vars.SLACK_WEBHOOK != ''
-        uses: 8398a7/action-slack@v3
+        if: always() && secrets.SLACK_WEBHOOK_URL != ''
+        uses: slackapi/slack-github-action@v3
         with:
-          status: ${{ job.status }}
-          text: |
-            Release ${{ needs.validate-tag.outputs.version }} ${{ job.status }}
-            View release: https://github.com/${{ github.repository }}/releases/tag/${{ needs.validate-tag.outputs.version }}
-          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          payload: |
+            {
+              "text": "Release ${{ needs.validate-tag.outputs.version }} ${{ job.status }} · 言语云枢·智能矩阵",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Release:* ${{ needs.validate-tag.outputs.version }}\n*Status:* ${{ job.status }}\n*Release Notes:* https://github.com/${{ github.repository }}/releases/tag/${{ needs.validate-tag.outputs.version }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
         continue-on-error: true

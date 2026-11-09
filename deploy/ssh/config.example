@@ -1,0 +1,72 @@
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来
+# 万象归元于云枢 | 深栈智启新纪元
+# ============================================================
+# SSH 客户端配置模板 —— 复制追加到 ~/.ssh/config
+#   cat deploy/ssh/config.example >> ~/.ssh/config
+#   chmod 600 ~/.ssh/config
+#
+# 原则：
+#  1. 主机名统一使用 Tailscale MagicDNS 名称，禁止写入任何 Tailscale IP
+#  2. 身份文件按角色区分，私钥不入库
+#  3. 全部节点开启连接保活，避免长任务被中断
+# ============================================================
+
+# ── 开发主控（MacBook M4 Max）：本地直连，仅用于 git/构建 ──
+Host yyc3-22
+  HostName yyc3-22
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/yyc3_pivotmatrix_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+
+# ── 存储与网关（NAS）：应用层 / PG15 / Redis / GitBucket ──
+Host yyc3-45
+  HostName yyc3-45
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/yyc3_pivotmatrix_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+
+# ── 公网入口（ECS 北京）：经由 yyc3-45 跳板，减少暴露面 ──
+Host yyc3-33
+  HostName yyc3-33
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/yyc3_pivotmatrix_ed25519
+  IdentitiesOnly yes
+  ProxyJump yyc3-45
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+
+# ── 推理节点（双 DGX Blackwell）──
+Host yyc3-n1 yyc3-n2
+  HostName %h
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/yyc3_pivotmatrix_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+
+# ── 测试与冷备节点 ──
+Host yyc3-77 yyc3-66
+  HostName %h
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/yyc3_pivotmatrix_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+
+# ── 通配兜底：统一算法与压缩，避免逐条重复 ──
+Host yyc3-*
+  PreferredAuthentications publickey
+  PubkeyAcceptedAlgorithms +ssh-ed25519
+  Compression yes
+  StrictHostKeyChecking accept-new

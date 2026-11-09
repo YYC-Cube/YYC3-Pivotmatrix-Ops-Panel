@@ -1,5 +1,8 @@
 version: '3.8'
 
+# Compose 项目名：与 K8s Namespace / Prometheus Job 命名保持一致
+name: yyc3-pivotmatrix
+
 services:
   app:
     build:
@@ -9,14 +12,12 @@ services:
         VERSION: 0.0.1
         BUILD_DATE: ${BUILD_DATE:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
         VCS_REF: ${VCS_REF:-local}
-    container_name: yyc3-cpim-app
+    container_name: yyc3-pivotmatrix-app
     ports:
       - "3118:8080"
     environment:
       NODE_ENV: production
       VITE_API_URL: ${VITE_API_URL:-http://localhost:3000/api}
-      VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
-      VITE_SUPABASE_KEY: ${VITE_SUPABASE_KEY}
     networks:
       - yyc3-network
     restart: unless-stopped

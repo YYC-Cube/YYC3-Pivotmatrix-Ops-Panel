@@ -1,3 +1,11 @@
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
+# ============================================================
+# Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
+# ============================================================
 name: CI/CD Pipeline
 
 on:
@@ -6,6 +14,10 @@ on:
   pull_request:
     branches: [ main, master, develop ]
   workflow_dispatch:
+
+# 最小权限原则：默认只读，按 job 提升
+permissions:
+  contents: read
 
 env:
   NODE_VERSION: "20.x"
@@ -75,11 +87,14 @@ jobs:
       - name: Check code headers
         run: pnpm check-headers
       - name: Type check
-        run: pnpm exec tsc --noEmit
+        run: pnpm type-check
       - name: Lint code
         run: pnpm run lint
+      # 格式校验：历史遗留文件较多，先作为可见告警（不阻断），
+      # 待分批格式化后改为 `continue-on-error: false` 转为硬门禁
       - name: Check formatting
-        run: pnpm exec prettier --check "src/**/*.{ts,tsx}" || true
+        continue-on-error: true
+        run: pnpm exec prettier --check "src/**/*.{ts,tsx}"
 
   test:
     name: Test (shard ${{ matrix.shard-index }})
@@ -177,10 +192,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build project
         run: pnpm build
-      - name: Start server
+      # 使用产物预览而非 dev server，避免 HMR 与首屏编译导致的指标抖动
+      - name: Start preview server
         run: |
-          pnpm dev &
-          sleep 30
+          pnpm exec vite preview --port 3218 --strictPort &
+          pnpm exec wait-on http://localhost:3218 --timeout 60000
       - name: Run Lighthouse CI
         run: pnpm test:lighthouse
         env:
@@ -277,13 +293,23 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short,prefix=sha-
+            type=semver,pattern={{version}}
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -335,7 +361,7 @@ jobs:
           echo "Lighthouse Test Status: ${{ needs.lighthouse-test.result }}"
           exit 1
       - name: Slack notification (optional)
-        if: always() && vars.SLACK_WEBHOOK != ''
+        if: always() && secrets.SLACK_WEBHOOK_URL != ''
         uses: slackapi/slack-github-action@v3
         with:
           payload: |

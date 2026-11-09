@@ -1,3 +1,11 @@
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
+# ============================================================
+# Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
+# ============================================================
 name: Deploy to GitHub Pages
 
 on:
@@ -5,6 +13,7 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+# 最小权限原则：仅 Pages 发布所需
 permissions:
   contents: read
   pages: write
@@ -15,14 +24,17 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NODE_VERSION: '20.x'
-  PNPM_VERSION: '9.x'
-  CUSTOM_DOMAIN: matrix.yyc3.top
+  NODE_VERSION: "20.x"
+  PNPM_VERSION: "9.x"
+  # 自定义域名唯一真源：仓库变量 CUSTOM_DOMAIN，缺省回落到 ops.yyc3.top
+  # 必须与 public/CNAME 保持一致，否则构建阶段直接失败（防止域名漂移）
+  CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'ops.yyc3.top' }}
 
 jobs:
   build:
     name: Build for Pages
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -36,18 +48,37 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify custom domain consistency
+        run: |
+          set -euo pipefail
+          if [ ! -f public/CNAME ]; then
+            echo "::error file=public/CNAME::缺少 public/CNAME，GitHub Pages 自定义域名将失效"
+            exit 1
+          fi
+          CNAME_VALUE="$(tr -d '[:space:]' < public/CNAME)"
+          if [ "$CNAME_VALUE" != "${{ env.CUSTOM_DOMAIN }}" ]; then
+            echo "::error file=public/CNAME::public/CNAME ($CNAME_VALUE) 与部署域名 (${{ env.CUSTOM_DOMAIN }}) 不一致"
+            exit 1
+          fi
+          echo "✅ 自定义域名一致：$CNAME_VALUE"
 
       - name: Build project
         run: pnpm build
         env:
           VITE_BASE_URL: /
+          VITE_APP_NAME: 言语云枢·智能矩阵
 
-      - name: Add custom domain CNAME
-        run: echo "${{ env.CUSTOM_DOMAIN }}" > ./dist/CNAME
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -f dist/index.html || { echo "::error::dist/index.html 缺失"; exit 1; }
+          test -f dist/CNAME || { echo "::error::dist/CNAME 缺失（public/CNAME 未被复制）"; exit 1; }
+          echo "✅ 构建产物校验通过"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -60,6 +91,7 @@ jobs:
       name: github-pages
       url: https://${{ env.CUSTOM_DOMAIN }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
@@ -69,13 +101,14 @@ jobs:
   notify:
     name: Deployment Notification
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     needs: [deploy]
     if: always()
     steps:
       - name: Send success notification
         if: needs.deploy.result == 'success'
         run: |
-          echo "✅ Successfully deployed to GitHub Pages!"
+          echo "✅ 言语云枢·智能矩阵 已成功发布到 GitHub Pages"
           echo "URL: https://${{ env.CUSTOM_DOMAIN }}"
           echo "Repository: ${{ github.repository }}"
           echo "Branch: ${{ github.ref_name }}"
@@ -84,8 +117,30 @@ jobs:
       - name: Send failure notification
         if: needs.deploy.result == 'failure'
         run: |
-          echo "❌ GitHub Pages deployment failed!"
+          echo "❌ GitHub Pages 部署失败"
           echo "Repository: ${{ github.repository }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "Commit: ${{ github.sha }}"
           exit 1
+
+      - name: Slack notification (optional)
+        if: always() && secrets.SLACK_WEBHOOK_URL != ''
+        uses: slackapi/slack-github-action@v3
+        with:
+          payload: |
+            {
+              "text": "GitHub Pages ${{ job.status }} · 言语云枢·智能矩阵",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Site:* https://${{ env.CUSTOM_DOMAIN }}\n*Repository:* ${{ github.repository }}\n*Branch:* ${{ github.ref_name }}\n*Commit:* ${{ github.sha }}\n*Status:* ${{ job.status }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
+        continue-on-error: true

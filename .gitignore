@@ -135,6 +135,14 @@ out
 .yarn/install-state.gz
 .pnp.*
 
+# TypeScript 增量构建信息
+*.tsbuildinfo
+
+# 共享类型的编译产物（TypeScript 为唯一源）
+src/shared/*.js
+src/shared/*.js.map
+*.js.map
+
 # pnpm
 .pnpm-debug.log*
 

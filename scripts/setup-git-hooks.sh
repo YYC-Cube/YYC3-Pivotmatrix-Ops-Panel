@@ -1,24 +1,26 @@
 #!/bin/bash
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来
+# 万象归元于云枢 | 深栈智启新纪元
+# ============================================================
+# 安装版本化 Git Hooks（scripts/git-hooks），不再复制到 .git/hooks
+# ============================================================
+set -euo pipefail
 
-# YYC³ Git Hooks Setup Script
-# ============================
-# 安装 Git hooks 到 .git/hooks/ 目录
+HOOKS_DIR="scripts/git-hooks"
 
-echo "🔧 Setting up YYC³ Git hooks..."
+if [ ! -d "$HOOKS_DIR" ]; then
+  echo "❌ 未找到 $HOOKS_DIR"
+  exit 1
+fi
 
-# 创建 .git/hooks 目录（如果不存在）
-mkdir -p .git/hooks
+chmod +x "$HOOKS_DIR"/*
+git config core.hooksPath "$HOOKS_DIR"
 
-# 复制 pre-commit hook
-cp scripts/git-hooks/pre-commit .git/hooks/pre-commit
-
-# 设置执行权限
-chmod +x .git/hooks/pre-commit
-
-echo "✅ Git hooks installed successfully!"
+echo "✅ Git hooks 已启用：core.hooksPath = $HOOKS_DIR"
 echo ""
-echo "The following hooks are now active:"
-echo "  - pre-commit: Check YYC³ code header standards"
+echo "当前生效的 hooks："
+ls -1 "$HOOKS_DIR"
 echo ""
-echo "To bypass hooks (not recommended), use:"
-echo "  git commit --no-verify"
+echo "跳过检查（不推荐）：git commit --no-verify"
