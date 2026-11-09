@@ -262,7 +262,8 @@ export function useLocalFileSystem() {
       : findByPath(tree, parentPath);
 
     const newFile: FileItem = {
-      id: `f-${Date.now()}`,
+      // 时间戳 + 随机后缀，避免同一毫秒内批量新增导致 ID 冲突
+      id: `f-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       name,
       type: "file",
       size: 0,
@@ -301,7 +302,7 @@ export function useLocalFileSystem() {
     const target = parentPath === "~/.yyc3-cloudpivot" ? null : findByPath(tree, parentPath);
 
     const newDir: FileItem = {
-      id: `d-${Date.now()}`,
+      id: `d-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       name,
       type: "directory",
       path: `${parentPath}/${name}`,
