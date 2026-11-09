@@ -5,16 +5,24 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 FROM base AS deps
-RUN apk add --no-cache libc6-compat
-COPY package.json pnpm-lock.yaml* ./
+# openssl 供 Prisma 引擎使用；git 用于解析 git 依赖
+RUN apk add --no-cache libc6-compat openssl git
+# pnpm-workspace.yaml 承载 overrides，缺失会导致 frozen-lockfile 校验失败
+# prisma/ 供 postinstall 的 prisma generate 使用
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
+COPY prisma ./prisma
 RUN corepack enable pnpm && corepack prepare pnpm@10 --activate
+# 依赖中的 git@github.com: 地址在容器内无 SSH 凭据，统一重写为 HTTPS
+RUN git config --global url."https://github.com/".insteadOf "git@github.com:"
 RUN pnpm install --frozen-lockfile --prod=false
 
 FROM base AS builder
+RUN apk add --no-cache openssl git
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 RUN corepack enable pnpm && corepack prepare pnpm@10 --activate
+RUN git config --global url."https://github.com/".insteadOf "git@github.com:"
 RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
