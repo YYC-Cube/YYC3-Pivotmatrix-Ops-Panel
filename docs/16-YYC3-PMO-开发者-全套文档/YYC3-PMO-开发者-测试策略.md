@@ -88,6 +88,8 @@ pnpm test:e2e:ui       # Playwright UI 调试
 - 运行环境：Chromium / Firefox / WebKit 三内核，CI 下串行（`workers: 1`）并开启 2 次重试。
 - 失败自动留存截图、视频与 trace，产物位于 `test-results/`。
 
+> **当前 CI 状态**：路由重构后部分选择器仍在同步，E2E 以 Chromium 单内核 + `continue-on-error` 运行（报告照常留档）；用例更新完毕后移除 `continue-on-error`，恢复三内核硬门禁。
+
 核心链路用例清单：
 
 | 编号 | 链路 | 断言重点 |
