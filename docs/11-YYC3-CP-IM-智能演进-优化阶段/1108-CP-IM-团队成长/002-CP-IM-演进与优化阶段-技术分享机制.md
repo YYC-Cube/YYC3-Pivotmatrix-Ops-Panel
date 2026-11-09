@@ -183,7 +183,7 @@
 
 ## 技术分享机制
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 09-YYC³-CP-IM-演进与优化阶段/0908-CP-IM-团队成长-技术分享机制 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 09-YYC³-CP-IM-演进与优化阶段/0908-CP-IM-团队成长-技术分享机制 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

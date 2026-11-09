@@ -183,7 +183,7 @@
 
 ## 安全运维手册
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 06-YYC³-CP-IM-运营与维护阶段/0602-CP-IM-运维手册-安全运维手册 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 06-YYC³-CP-IM-运营与维护阶段/0602-CP-IM-运维手册-安全运维手册 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

@@ -1,4 +1,4 @@
-# YYC³ Cloud Intelli-Matrix — UI 可编辑内容指导手册
+# 言语云枢·智能矩阵 — UI 可编辑内容指导手册
 
 > **版本**: v3.0.0 | **生成日期**: 2026-04-15 | **状态**: 数据统一完成 · SSOT 桥接就绪
 
@@ -182,7 +182,7 @@
 
 | 分组 | 字段 | 默认值 | 说明 |
 |------|------|--------|------|
-| **品牌** | systemName | `YYC³ Cloud Intelli-Matrix v3.2` | 系统显示名称 |
+| **品牌** | systemName | `言语云枢·智能矩阵 v3.2` | 系统显示名称 |
 | | clusterId | `CN-EAST-PROD-01` | 集群标识 |
 | | brandName | `YanYuCloudCube` | 品牌名 |
 | | brandSlogan1 | `言启象限 \| 语枢未来` | 品牌标语 1 |
@@ -329,7 +329,7 @@ saveModels(models)       → bridgeModelsToGlobal(models)
 
 | 分组 | 字段 | 默认值 | 说明 |
 |------|------|--------|------|
-| **System** | SYSTEM_NAME | `YYC3 Cloud Intelli-Matrix` | 系统名称 |
+| **System** | SYSTEM_NAME | `言语云枢·智能矩阵` | 系统名称 |
 | | SYSTEM_VERSION | `3.2.0` | 系统版本 |
 | | SYSTEM_BUILD | `2026.04.15` | 构建日期 |
 | | CLUSTER_ID | `CN-EAST-PROD-01` | 集群 ID |
@@ -1146,4 +1146,4 @@ partialize: (state) => ({
 
 ---
 
-> **YYC³ Cloud Intelli-Matrix** | *言启象限 · 语枢未来* | v3.0.0 · SSOT 桥接完成版
+> **言语云枢·智能矩阵** | *言启象限 · 语枢未来* | v3.0.0 · SSOT 桥接完成版

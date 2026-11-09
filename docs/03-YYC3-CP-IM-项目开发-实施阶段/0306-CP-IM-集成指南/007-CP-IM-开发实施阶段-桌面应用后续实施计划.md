@@ -1,6 +1,6 @@
 ---
 @file: 007-CP-IM-开发实施阶段-桌面应用后续实施计划.md
-@description: YYC³ Cloud Intelli-Matrix 桌面应用后续实施计划
+@description: 言语云枢·智能矩阵 桌面应用后续实施计划
 @author: YanYuCloudCube Team
 @version: 1.0.0
 @created: 2026-03-04
@@ -21,7 +21,7 @@
 
 ## 概述
 
-本文档详细说明 YYC³ Cloud Intelli-Matrix 桌面应用的后续实施步骤，包括测试、优化、发布等关键环节。
+本文档详细说明 言语云枢·智能矩阵 桌面应用的后续实施步骤，包括测试、优化、发布等关键环节。
 
 ## 实施阶段
 

@@ -53,7 +53,7 @@
 ### 修复步骤
 
 #### 1. 修改 Vite 配置
-在 [vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts) 中添加 `base: './'` 配置：
+在 [vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts) 中添加 `base: './'` 配置：
 
 ```typescript
 export default defineConfig({
@@ -72,7 +72,7 @@ export default defineConfig({
 - 确保 Electron 加载本地文件时资源路径正确
 
 #### 2. 恢复主应用加载
-在 [electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js) 中恢复加载主应用：
+在 [electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js) 中恢复加载主应用：
 
 ```javascript
 const htmlPath = path.join(__dirname, './dist/index.html');
@@ -173,15 +173,15 @@ dist-electron/
 
 ### 关键配置文件
 
-1. **[vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts)**
+1. **[vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts)**
    - Vite 构建配置
    - 关键设置：`base: './'`（相对路径）
 
-2. **[electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js)**
+2. **[electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js)**
    - Electron 主进程
    - 加载 HTML 文件：`path.join(__dirname, './dist/index.html')`
 
-3. **[package.json](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/package.json)**
+3. **[package.json](file:///Users/yanyu/Documents/言语云枢·智能矩阵/package.json)**
    - 项目配置
    - 构建脚本：`build:electron`
 

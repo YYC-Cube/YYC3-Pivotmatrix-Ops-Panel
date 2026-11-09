@@ -21,11 +21,11 @@
 
 ## 概述
 
-本文档记录 YYC³ Cloud Intelli-Matrix 桌面应用封装的完整执行过程，包括架构分析、方案选择、实施步骤、问题解决和最终成果。
+本文档记录 言语云枢·智能矩阵 桌面应用封装的完整执行过程，包括架构分析、方案选择、实施步骤、问题解决和最终成果。
 
 ### 项目信息
 
-- **项目名称**: YYC³ Cloud Intelli-Matrix
+- **项目名称**: 言语云枢·智能矩阵
 - **项目类型**: 本地闭环多端推理矩阵数据看盘系统
 - **封装框架**: Electron 28.3.3
 - **目标平台**: macOS (ARM64/x64)
@@ -178,7 +178,7 @@ function createWindow() {
     height: 900,
     minWidth: 1200,
     minHeight: 700,
-    title: 'YYC³ Cloud Intelli-Matrix',
+    title: '言语云枢·智能矩阵',
     icon: path.join(__dirname, '../public/icons/icon-512.png'),
     webPreferences: {
       nodeIntegration: false,
@@ -244,8 +244,8 @@ function createTray() {
       click: () => {
         dialog.showMessageBox({
           type: 'info',
-          title: '关于 YYC³ Cloud Intelli-Matrix',
-          message: 'YYC³ Cloud Intelli-Matrix',
+          title: '关于 言语云枢·智能矩阵',
+          message: '言语云枢·智能矩阵',
           detail: `版本: ${app.getVersion()}\n平台: ${process.platform}\nElectron: ${process.versions.electron}`
         });
       }
@@ -259,7 +259,7 @@ function createTray() {
     }
   ]);
 
-  tray.setToolTip('YYC³ Cloud Intelli-Matrix');
+  tray.setToolTip('言语云枢·智能矩阵');
   tray.setContextMenu(contextMenu);
 }
 
@@ -384,7 +384,7 @@ pnpm add react-resizable-panels react-responsive-masonry react-slick
 
 **错误信息:**
 ```
-Invalid name: "YYC³ Cloud Intelli-Matrix"
+Invalid name: "言语云枢·智能矩阵"
 ```
 
 **原因分析:**
@@ -614,7 +614,7 @@ pnpm run clean
 ### B. 文件结构
 
 ```
-YYC³ Cloud Intelli-Matrix/
+言语云枢·智能矩阵/
 ├── electron/
 │   ├── main.ts              # 主进程入口
 │   ├── preload.ts           # 预加载脚本

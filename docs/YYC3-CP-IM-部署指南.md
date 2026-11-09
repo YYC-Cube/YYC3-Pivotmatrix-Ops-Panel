@@ -1,4 +1,4 @@
-# YYC³ Cloud Intelli-Matrix 部署指南
+# 言语云枢·智能矩阵 部署指南
 
 ## 📋 目录
 
@@ -60,7 +60,7 @@
 └─────────────────────────────────────────────────────────────┘
                             ↓
 ┌─────────────────────────────────────────────────────────────┐
-│              YYC³ Cloud Intelli-Matrix (静态文件)            │
+│              言语云枢·智能矩阵 (静态文件)            │
 │                 - React 应用                                 │
 │                 - PWA Service Worker                         │
 │                 - 本地存储                                    │
@@ -101,8 +101,8 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix.git
-cd YYC3-Cloud-Intelli-Matrix
+git clone https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel.git
+cd YYC3-Pivotmatrix-Ops-Panel
 ```
 
 ### 2. 安装依赖
@@ -398,9 +398,9 @@ pnpm build:linux
 
 构建完成后，安装包位于 `releases/` 目录：
 
-- **macOS**: `releases/YYC3-Cloud-Intelli-Matrix-{version}.dmg`
-- **Windows**: `releases/YYC3-Cloud-Intelli-Matrix-Setup-{version}.exe`
-- **Linux**: `releases/YYC3-Cloud-Intelli-Matrix-{version}.AppImage`
+- **macOS**: `releases/YYC3-Pivotmatrix-Ops-Panel-{version}.dmg`
+- **Windows**: `releases/YYC3-Pivotmatrix-Ops-Panel-Setup-{version}.exe`
+- **Linux**: `releases/YYC3-Pivotmatrix-Ops-Panel-{version}.AppImage`
 
 ### 3. 自动更新配置
 
@@ -410,7 +410,7 @@ pnpm build:linux
 publish:
   provider: github
   owner: YYC-Cube
-  repo: YYC3-Cloud-Intelli-Matrix
+  repo: YYC3-Pivotmatrix-Ops-Panel
 ```
 
 ---
@@ -610,9 +610,9 @@ pnpm install
 pnpm electron:dev
 
 # 查看错误日志
-# macOS: ~/Library/Logs/YYC3-Cloud-Intelli-Matrix/
-# Windows: %USERPROFILE%\AppData\Roaming\YYC3-Cloud-Intelli-Matrix\logs\
-# Linux: ~/.config/YYC3-Cloud-Intelli-Matrix/logs/
+# macOS: ~/Library/Logs/YYC3-Pivotmatrix-Ops-Panel/
+# Windows: %USERPROFILE%\AppData\Roaming\YYC3-Pivotmatrix-Ops-Panel\logs\
+# Linux: ~/.config/YYC3-Pivotmatrix-Ops-Panel/logs/
 ```
 
 #### 4. PWA 离线功能不工作
@@ -738,8 +738,8 @@ console.log(JSON.stringify(data, null, 2));
 
 ## 联系与支持
 
-- **GitHub Issues**: https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues
-- **文档**: https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/tree/master/docs
+- **GitHub Issues**: https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues
+- **文档**: https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/tree/master/docs
 - **邮箱**: support@yyc3.com
 
 ---

@@ -21,7 +21,7 @@
 ### 3. 修复措施
 
 #### 3.1 添加调试日志
-在 [electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js) 中添加了详细的调试日志：
+在 [electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js) 中添加了详细的调试日志：
 - 应用初始化日志
 - 窗口创建日志
 - HTML 加载路径检查
@@ -29,7 +29,7 @@
 - 开发者工具自动开启
 
 #### 3.2 创建测试页面
-创建了 [dist/test.html](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/dist/test.html) 测试页面，用于验证：
+创建了 [dist/test.html](file:///Users/yanyu/Documents/言语云枢·智能矩阵/dist/test.html) 测试页面，用于验证：
 - HTML 文件加载
 - JavaScript 执行
 - Console 功能
@@ -38,7 +38,7 @@
 - Fetch 功能
 
 #### 3.3 创建诊断脚本
-创建了 [scripts/diagnose-app.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/diagnose-app.sh) 诊断脚本，用于：
+创建了 [scripts/diagnose-app.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/diagnose-app.sh) 诊断脚本，用于：
 - 检查应用进程状态
 - 检查应用包内容
 - 检查前端构建文件
@@ -73,7 +73,7 @@
 
 ### 2. 切换到主应用
 如果测试页面显示正常，请切换到主应用：
-1. 修改 [electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js) 第 16 行：
+1. 修改 [electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js) 第 16 行：
    ```javascript
    const htmlPath = path.join(__dirname, './dist/index.html');
    ```
@@ -171,25 +171,25 @@ log show --predicate 'processImagePath CONTAINS "YYC³"' --last 10m
 ## 文件清单
 
 ### 核心文件
-- [electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js) - Electron 主进程
-- [electron/preload.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/preload.js) - 预加载脚本
-- [electron/tsconfig.json](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/tsconfig.json) - TypeScript 配置
-- [package.json](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/package.json) - 项目配置
+- [electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js) - Electron 主进程
+- [electron/preload.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/preload.js) - 预加载脚本
+- [electron/tsconfig.json](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/tsconfig.json) - TypeScript 配置
+- [package.json](file:///Users/yanyu/Documents/言语云枢·智能矩阵/package.json) - 项目配置
 
 ### 构建产物
-- [dist/index.html](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/dist/index.html) - 主应用 HTML
-- [dist/test.html](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/dist/test.html) - 测试页面
-- [dist/assets/](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/dist/assets/) - 资源文件目录
+- [dist/index.html](file:///Users/yanyu/Documents/言语云枢·智能矩阵/dist/index.html) - 主应用 HTML
+- [dist/test.html](file:///Users/yanyu/Documents/言语云枢·智能矩阵/dist/test.html) - 测试页面
+- [dist/assets/](file:///Users/yanyu/Documents/言语云枢·智能矩阵/dist/assets/) - 资源文件目录
 
 ### 脚本文件
-- [scripts/diagnose-app.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/diagnose-app.sh) - 诊断脚本
-- [scripts/test-desktop-app.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/test-desktop-app.sh) - 测试脚本
-- [scripts/monitor-desktop-app.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/monitor-desktop-app.sh) - 监控脚本
+- [scripts/diagnose-app.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/diagnose-app.sh) - 诊断脚本
+- [scripts/test-desktop-app.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/test-desktop-app.sh) - 测试脚本
+- [scripts/monitor-desktop-app.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/monitor-desktop-app.sh) - 监控脚本
 
 ### 文档文件
-- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/006-CP-IM-开发实施阶段-桌面应用封装操作指南.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/006-CP-IM-开发实施阶段-桌面应用封装操作指南.md) - 操作指南
-- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/007-CP-IM-开发实施阶段-桌面应用后续实施计划.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/007-CP-IM-开发实施阶段-桌面应用后续实施计划.md) - 实施计划
-- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/008-CP-IM-开发实施阶段-桌面应用封装执行总结.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/008-CP-IM-开发实施阶段-桌面应用封装执行总结.md) - 执行总结
+- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/006-CP-IM-开发实施阶段-桌面应用封装操作指南.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/006-CP-IM-开发实施阶段-桌面应用封装操作指南.md) - 操作指南
+- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/007-CP-IM-开发实施阶段-桌面应用后续实施计划.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/007-CP-IM-开发实施阶段-桌面应用后续实施计划.md) - 实施计划
+- [docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/008-CP-IM-开发实施阶段-桌面应用封装执行总结.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/008-CP-IM-开发实施阶段-桌面应用封装执行总结.md) - 执行总结
 
 ## 技术要点
 

@@ -9,7 +9,7 @@
 @tags: [项目总览],[核心概念],[术语词典]
 ---
 
-# YYC³ Cloud Intelli-Matrix 核心概念词典
+# 言语云枢·智能矩阵 核心概念词典
 
 ## 一、项目核心概念
 
@@ -23,9 +23,9 @@
 - 万象归元于云枢 | 深栈智启新纪元
 - All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
 
-### 1.2 CP-IM (Cloud Intelli-Matrix)
+### 1.2 CP-IM (言语云枢·智能矩阵)
 
-**定义**：CP-IM 是 Cloud Intelli-Matrix 的缩写，代表"云枢智能矩阵"。
+**定义**：CP-IM 是 言语云枢·智能矩阵 的缩写，代表"云枢智能矩阵"。
 
 **核心功能**：
 - 实时监控
@@ -570,7 +570,7 @@ jobs:
 | 术语 | 英文 | 定义 | 章节 |
 |------|------|------|
 | YYC³ | YanYuCloudCube | 言启象限，语枢未来 | 1.1 |
-| CP-IM | Cloud Intelli-Matrix | 云枢智能矩阵 | 1.2 |
+| CP-IM | 言语云枢·智能矩阵 | 云枢智能矩阵 | 1.2 |
 | Ghost Mode | Ghost Mode | 开发模式便捷入口 | 1.3 |
 | React | React | UI 框架 | 2.1 |
 | TypeScript | TypeScript | 类型安全语言 | 2.2 |

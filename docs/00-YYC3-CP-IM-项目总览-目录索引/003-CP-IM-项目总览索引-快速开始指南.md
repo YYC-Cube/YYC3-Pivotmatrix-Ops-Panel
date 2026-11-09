@@ -9,7 +9,7 @@
 @tags: [项目总览],[快速开始],[使用指南]
 ---
 
-# YYC³ Cloud Intelli-Matrix 快速开始指南
+# 言语云枢·智能矩阵 快速开始指南
 
 ## 一、环境准备
 
@@ -48,13 +48,13 @@
 
 ```bash
 # 使用 HTTPS
-git clone https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix.git
+git clone https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel.git
 
 # 使用 SSH（推荐）
-git clone git@github.com:YYC-Cube/YYC3-Cloud-Intelli-Matrix.git
+git clone git@github.com:YYC-Cube/YYC3-Pivotmatrix-Ops-Panel.git
 
 # 进入项目目录
-cd YYC3-Cloud-Intelli-Matrix
+cd YYC3-Pivotmatrix-Ops-Panel
 ```
 
 ### 2.2 安装依赖
@@ -407,8 +407,8 @@ A: 检查配置：
 
 ### 8.3 获取帮助
 
-- 📧 提交 Issue：[GitHub Issues](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues)
-- 💬 讨论区：[GitHub Discussions](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/discussions)
+- 📧 提交 Issue：[GitHub Issues](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues)
+- 💬 讨论区：[GitHub Discussions](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/discussions)
 - 📧 邮件支持：admin@0379.email
 
 ---

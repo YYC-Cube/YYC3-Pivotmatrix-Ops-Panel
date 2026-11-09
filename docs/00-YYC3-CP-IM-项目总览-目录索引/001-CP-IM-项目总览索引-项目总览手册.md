@@ -9,13 +9,13 @@
 @tags: [项目总览],[项目介绍],[技术栈]
 ---
 
-# YYC³ Cloud Intelli-Matrix 项目总览手册
+# 言语云枢·智能矩阵 项目总览手册
 
 ## 一、项目概述
 
 ### 1.1 项目简介
 
-YYC³ Cloud Intelli-Matrix (CP-IM) 是一个基于 React 19 + TypeScript 的现代化智能监控与运维平台，专为 YYC³ Family 内部 AI 研发与运维团队设计。该系统集成了实时监控、智能巡查、AI 辅助决策、操作中心等核心功能，支持 Web、桌面端（Electron）和移动端多平台部署。
+言语云枢·智能矩阵 (CP-IM) 是一个基于 React 19 + TypeScript 的现代化智能监控与运维平台，专为 YYC³ Family 内部 AI 研发与运维团队设计。该系统集成了实时监控、智能巡查、AI 辅助决策、操作中心等核心功能，支持 Web、桌面端（Electron）和移动端多平台部署。
 
 ### 1.2 核心理念
 
@@ -185,7 +185,7 @@ YYC³ Cloud Intelli-Matrix (CP-IM) 是一个基于 React 19 + TypeScript 的现�
 ### 4.1 目录结构
 
 ```
-YYC3-Cloud-Intelli-Matrix/
+YYC3-Pivotmatrix-Ops-Panel/
 ├── .github/                    # GitHub 配置
 │   ├── workflows/             # CI/CD 工作流
 │   └── ISSUE_TEMPLATE/        # Issue 模板
@@ -263,8 +263,8 @@ YYC3-Cloud-Intelli-Matrix/
 1. **克隆项目**
 
 ```bash
-git clone https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix.git
-cd YYC3-Cloud-Intelli-Matrix
+git clone https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel.git
+cd YYC3-Pivotmatrix-Ops-Panel
 ```
 
 2. **安装依赖**

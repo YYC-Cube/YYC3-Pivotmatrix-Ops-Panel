@@ -183,7 +183,7 @@
 
 ## 安全架构总览
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 02-YYC³-CP-IM-项目设计阶段/0205-CP-IM-安全设计-安全架构总览 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 02-YYC³-CP-IM-项目设计阶段/0205-CP-IM-安全设计-安全架构总览 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

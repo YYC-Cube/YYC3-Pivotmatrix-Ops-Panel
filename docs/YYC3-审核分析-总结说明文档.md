@@ -1,4 +1,4 @@
-# YYC³ Cloud Intelli-Matrix — 审核分析总结说明文档
+# 言语云枢·智能矩阵 — 审核分析总结说明文档
 
 > **版本**: v3.4.0
 > **审计日期**: 2026-04-20
@@ -13,7 +13,7 @@
 
 | 指标 | 数值 |
 |---|---|
-| 项目名称 | YYC³ Cloud Intelli-Matrix (YYC3-CP-IM) |
+| 项目名称 | 言语云枢·智能矩阵 (YYC3-CP-IM) |
 | 版本 | v3.4.0 (package.json 3.3.0, CHANGELOG 3.4.0) |
 | 技术栈 | React 19 + TypeScript 5.9 + Zustand 5 + Vite 8 + Electron 41 |
 | 源码文件 | 662 (.ts/.tsx) |
@@ -249,7 +249,7 @@ v3.4.1 (当前)       — 五维审计修复 + 类型拆分 + 性能优化 + 闭
 
 ## 十、审计结论
 
-**YYC³ Cloud Intelli-Matrix v3.4.x 经五维审计后，核心质量问题已全部修复，架构健康度显著提升。**
+**言语云枢·智能矩阵 v3.4.x 经五维审计后，核心质量问题已全部修复，架构健康度显著提升。**
 
 - **代码质量**: CRITICAL 消除 (types 拆分), HIGH 修复 (ErrorBoundary, any 收窄)
 - **性能效率**: 关键路径 memo 化完成, WebSocket Context 优化完成

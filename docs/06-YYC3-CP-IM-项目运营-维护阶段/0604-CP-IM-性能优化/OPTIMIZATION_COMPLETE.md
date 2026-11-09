@@ -365,8 +365,8 @@ function LoadingFallback() {
 如有问题或建议，请联系：
 
 - **Email**: <admin@0379.email>
-- **GitHub**: [YYC-Cube/YYC3-Cloud-Intelli-Matrix](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
-- **Issues**: [问题反馈](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues)
+- **GitHub**: [YYC-Cube/YYC3-Pivotmatrix-Ops-Panel](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
+- **Issues**: [问题反馈](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues)
 
 ---
 
@@ -374,7 +374,7 @@ function LoadingFallback() {
 
 **YanYuCloudCube Team**
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
 
 **万象归元于云枢；深栈智启新纪元**
 

@@ -234,7 +234,7 @@ open dist/stats.html
 
 **YanYuCloudCube Team**
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
 
 **构建时间：** 2026-03-03  
 **状态：** ✅ 构建成功 | ⏳ 测试适配中

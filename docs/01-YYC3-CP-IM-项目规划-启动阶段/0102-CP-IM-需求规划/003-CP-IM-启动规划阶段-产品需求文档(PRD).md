@@ -21,7 +21,7 @@
 
 ## 产品概述
 
-YYC³ Cloud Intelli-Matrix 是一个基于 React 19 + TypeScript 的智能监控与运营平台，支持 Web 和 Electron 桌面应用。平台采用 PWA 架构，提供离线支持、国际化（中文/英文）和赛博朋克主题设计。
+言语云枢·智能矩阵 是一个基于 React 19 + TypeScript 的智能监控与运营平台，支持 Web 和 Electron 桌面应用。平台采用 PWA 架构，提供离线支持、国际化（中文/英文）和赛博朋克主题设计。
 
 ### 产品定位
 

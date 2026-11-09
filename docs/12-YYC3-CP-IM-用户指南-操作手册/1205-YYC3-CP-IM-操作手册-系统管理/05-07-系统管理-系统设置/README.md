@@ -187,7 +187,7 @@
 
 ## 第六章：系统管理-系统设置
 
-本文档详细描述 YYC³ CP-IM(YanYuClouCube Cloud Intelli Matrix) 项目：系统管理-系统设置 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³ CP-IM(YanYuCloudCube Cloud Intelli Matrix) 项目：系统管理-系统设置 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

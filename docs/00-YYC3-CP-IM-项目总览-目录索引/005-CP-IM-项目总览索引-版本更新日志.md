@@ -1,5 +1,5 @@
 /**
- * YYC³ Cloud Intelli-Matrix
+ * 言语云枢·智能矩阵
  * Version Changelog: V110 → Current
  * 
  * 本文档记录从 V110 到当前版本的所有关键变更

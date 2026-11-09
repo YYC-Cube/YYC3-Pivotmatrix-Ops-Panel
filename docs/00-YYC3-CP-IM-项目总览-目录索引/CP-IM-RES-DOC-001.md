@@ -183,7 +183,7 @@
 
 ## 预留文档
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 00-YYC³-CP-IM-项目总览索引-预留文档 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 00-YYC³-CP-IM-项目总览索引-预留文档 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

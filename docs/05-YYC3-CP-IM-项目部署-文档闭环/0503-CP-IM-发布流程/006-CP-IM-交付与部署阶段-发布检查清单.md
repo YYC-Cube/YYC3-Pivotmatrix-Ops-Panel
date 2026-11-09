@@ -183,7 +183,7 @@
 
 ## 发布检查清单
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 05-YYC³-CP-IM-交付与部署阶段/0503-CP-IM-发布流程-发布检查清单 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 05-YYC³-CP-IM-交付与部署阶段/0503-CP-IM-发布流程-发布检查清单 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

@@ -393,7 +393,7 @@ pnpm docker:run
 
 **YanYuCloudCube Team**
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
 
 **万象归元于云枢；深栈智启新纪元**
 

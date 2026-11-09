@@ -1,6 +1,6 @@
 ---
 @file: 006-CP-IM-开发实施阶段-桌面应用封装操作指南.md
-@description: YYC³ Cloud Intelli-Matrix 桌面应用封装操作指南
+@description: 言语云枢·智能矩阵 桌面应用封装操作指南
 @author: YanYuCloudCube Team
 @version: 1.0.0
 @created: 2026-03-04
@@ -21,7 +21,7 @@
 
 ## 概述
 
-本文档提供 YYC³ Cloud Intelli-Matrix 桌面应用封装的详细操作指导，包括开发、构建、测试和发布流程。
+本文档提供 言语云枢·智能矩阵 桌面应用封装的详细操作指导，包括开发、构建、测试和发布流程。
 
 ## 目录
 
@@ -41,7 +41,7 @@
 ### 当前项目结构
 
 ```
-YYC³ Cloud Intelli-Matrix/
+言语云枢·智能矩阵/
 ├── electron/                  # Electron 主进程代码
 │   ├── main.ts                # 主进程入口
 │   ├── preload.ts             # 预加载脚本

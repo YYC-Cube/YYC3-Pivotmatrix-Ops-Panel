@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - 版本发布计划
+# 言语云枢·智能矩阵 - 版本发布计划
 
-本文档提供 YYC³ Cloud Intelli-Matrix 项目的版本发布计划，包括版本策略、发布流程、发布时间表和发布检查清单。
+本文档提供 言语云枢·智能矩阵 项目的版本发布计划，包括版本策略、发布流程、发布时间表和发布检查清单。
 
 ---
 
@@ -38,7 +38,7 @@
 
 ### 版本号规范
 
-YYC³ Cloud Intelli-Matrix 遵循语义化版本控制（Semantic Versioning 2.0.0）：
+言语云枢·智能矩阵 遵循语义化版本控制（Semantic Versioning 2.0.0）：
 
 ```
 主版本号.次版本号.修订号 (MAJOR.MINOR.PATCH)

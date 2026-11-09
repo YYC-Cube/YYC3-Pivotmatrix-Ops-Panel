@@ -7,7 +7,7 @@
 Vite 构建的 HTML 文件使用绝对路径（`/assets/...`），但 Electron 使用 `loadFile()` 加载本地文件时，绝对路径会被解析为文件系统根目录，导致所有资源文件（JS、CSS、图片）无法加载。
 
 ## 修复方案
-在 [vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts) 中添加一行配置：
+在 [vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts) 中添加一行配置：
 
 ```typescript
 export default defineConfig({

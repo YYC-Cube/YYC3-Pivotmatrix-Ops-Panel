@@ -183,7 +183,7 @@
 
 ## 审计整改记录
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 07-YYC³-CP-IM-合规与安全保障/0705-CP-IM-审计管理-审计整改记录 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 07-YYC³-CP-IM-合规与安全保障/0705-CP-IM-审计管理-审计整改记录 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

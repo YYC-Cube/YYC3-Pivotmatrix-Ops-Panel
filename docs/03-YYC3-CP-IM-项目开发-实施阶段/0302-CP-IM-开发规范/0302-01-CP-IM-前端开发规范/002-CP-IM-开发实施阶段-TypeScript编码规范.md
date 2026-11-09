@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - TypeScript 编码规范
+# 言语云枢·智能矩阵 - TypeScript 编码规范
 
-本文档定义 YYC³ Cloud Intelli-Matrix 项目的 TypeScript 编码规范和最佳实践，确保类型安全、代码质量和团队协作效率。
+本文档定义 言语云枢·智能矩阵 项目的 TypeScript 编码规范和最佳实践，确保类型安全、代码质量和团队协作效率。
 
 ---
 

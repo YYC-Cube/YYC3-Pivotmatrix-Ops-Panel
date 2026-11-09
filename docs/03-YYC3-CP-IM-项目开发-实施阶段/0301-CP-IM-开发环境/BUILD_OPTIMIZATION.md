@@ -1,6 +1,6 @@
 # 构建性能优化指南
 
-本文档介绍 YYC³ Cloud Intelli-Matrix 项目的构建优化策略和性能改进措施。
+本文档介绍 言语云枢·智能矩阵 项目的构建优化策略和性能改进措施。
 
 ---
 
@@ -381,6 +381,6 @@ function VirtualList({ items }) {
 
 **YanYuCloudCube Team**
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
 
 </div>

@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - 开发环境搭建手册
+# 言语云枢·智能矩阵 - 开发环境搭建手册
 
-本文档提供 YYC³ Cloud Intelli-Matrix 项目的完整开发环境搭建指南，包括系统要求、依赖安装、配置步骤和验证方法。
+本文档提供 言语云枢·智能矩阵 项目的完整开发环境搭建指南，包括系统要求、依赖安装、配置步骤和验证方法。
 
 ---
 
@@ -208,7 +208,7 @@ nano .env  # 或使用其他编辑器
 
 ```env
 # 应用配置
-VITE_APP_NAME=YYC³ Cloud Intelli-Matrix
+VITE_APP_NAME=言语云枢·智能矩阵
 VITE_APP_VERSION=1.0.0
 VITE_APP_PORT=3218
 
@@ -451,7 +451,7 @@ ls node_modules/vite
 pnpm dev
 
 # 在浏览器中访问 http://localhost:3218
-# 应看到 YYC³ Cloud Intelli-Matrix 应用界面
+# 应看到 言语云枢·智能矩阵 应用界面
 ```
 
 ### 验证 TypeScript 配置

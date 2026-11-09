@@ -15,7 +15,7 @@
 
 ### 1.1 业务背景
 
-YYC³ Cloud Intelli-Matrix (CP-IM) 是一个面向 YYC³ Family 内部 AI 研发与运维团队的智能监控与运维平台。平台基于 React 19 + TypeScript 5.9 + Electron 28 技术栈，提供实时监控、智能巡查、操作中心、AI 辅助等核心功能，支持 Web 和 Electron 桌面双平台访问。
+言语云枢·智能矩阵 (CP-IM) 是一个面向 YYC³ Family 内部 AI 研发与运维团队的智能监控与运维平台。平台基于 React 19 + TypeScript 5.9 + Electron 28 技术栈，提供实时监控、智能巡查、操作中心、AI 辅助等核心功能，支持 Web 和 Electron 桌面双平台访问。
 
 ### 1.2 业务目标
 

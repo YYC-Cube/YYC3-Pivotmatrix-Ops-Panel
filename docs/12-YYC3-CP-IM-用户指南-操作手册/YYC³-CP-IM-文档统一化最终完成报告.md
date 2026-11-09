@@ -303,12 +303,12 @@
 
 **用户指南**：
 ```
-/Users/yanyu/Documents/YYC3-Cloud-Intelli-Matrix/docs/YYC3-CP-IM-用户指南-操作手册/
+/Users/yanyu/Documents/YYC3-Pivotmatrix-Ops-Panel/docs/YYC3-CP-IM-用户指南-操作手册/
 ```
 
 **功能测试文档**：
 ```
-/Users/yanyu/Documents/YYC3-Cloud-Intelli-Matrix/docs/YYC3-CP-IM-运维管理-功能测试/
+/Users/yanyu/Documents/YYC3-Pivotmatrix-Ops-Panel/docs/YYC3-CP-IM-运维管理-功能测试/
 ```
 
 ---

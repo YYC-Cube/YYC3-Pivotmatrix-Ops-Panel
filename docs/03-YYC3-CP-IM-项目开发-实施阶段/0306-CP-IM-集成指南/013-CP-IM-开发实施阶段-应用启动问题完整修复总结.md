@@ -5,12 +5,12 @@
 ### 问题 1：应用启动后白屏
 **原因**：Vite 构建的 HTML 文件使用绝对路径（`/assets/...`），Electron 使用 `loadFile()` 加载本地文件时，绝对路径会被解析为文件系统根目录，导致资源文件无法加载。
 
-**修复**：在 [vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts) 中添加 `base: './'` 配置。
+**修复**：在 [vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts) 中添加 `base: './'` 配置。
 
 ### 问题 2：登录后 404 错误
 **原因**：React Router 的 `createBrowserRouter` 在 Electron 的 `file://` 协议下不兼容。
 
-**修复**：在 [src/app/routes.tsx](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/src/app/routes.tsx) 中将 `createBrowserRouter` 改为 `createHashRouter`。
+**修复**：在 [src/app/routes.tsx](file:///Users/yanyu/Documents/言语云枢·智能矩阵/src/app/routes.tsx) 中将 `createBrowserRouter` 改为 `createHashRouter`。
 
 ## 修复步骤
 
@@ -86,9 +86,9 @@ open dist-electron/mac-arm64/YYC³ Cloud.app
 ## 文档
 
 详细文档：
-- [010-CP-IM-开发实施阶段-应用架构审核与核心问题修复报告.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/010-CP-IM-开发实施阶段-应用架构审核与核心问题修复报告.md)
-- [011-CP-IM-开发实施阶段-应用启动问题核心修复方案.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/011-CP-IM-开发实施阶段-应用启动问题核心修复方案.md)
-- [012-CP-IM-开发实施阶段-React-Router-404错误修复报告.md](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/012-CP-IM-开发实施阶段-React-Router-404错误修复报告.md)
+- [010-CP-IM-开发实施阶段-应用架构审核与核心问题修复报告.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/010-CP-IM-开发实施阶段-应用架构审核与核心问题修复报告.md)
+- [011-CP-IM-开发实施阶段-应用启动问题核心修复方案.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/011-CP-IM-开发实施阶段-应用启动问题核心修复方案.md)
+- [012-CP-IM-开发实施阶段-React-Router-404错误修复报告.md](file:///Users/yanyu/Documents/言语云枢·智能矩阵/docs/03-YYC³-CP-IM-开发实施阶段/0306-CP-IM-集成指南/012-CP-IM-开发实施阶段-React-Router-404错误修复报告.md)
 
 ---
 

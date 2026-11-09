@@ -57,7 +57,7 @@ React Router 的 `createBrowserRouter` 在 Electron 的 `file://` 协议下不�
 ## 修复方案
 
 ### 修改文件
-[src/app/routes.tsx](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/src/app/routes.tsx)
+[src/app/routes.tsx](file:///Users/yanyu/Documents/言语云枢·智能矩阵/src/app/routes.tsx)
 
 ### 修改内容
 

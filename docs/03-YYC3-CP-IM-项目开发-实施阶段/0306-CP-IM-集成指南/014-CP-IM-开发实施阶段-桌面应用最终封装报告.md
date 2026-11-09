@@ -1,8 +1,8 @@
-# YYC³ Cloud Intelli-Matrix 桌面应用最终封装报告
+# 言语云枢·智能矩阵 桌面应用最终封装报告
 
 ---
 @file: YYC³-CP-IM-最终封装报告.md
-@description: YYC³ Cloud Intelli-Matrix 桌面应用最终封装报告
+@description: 言语云枢·智能矩阵 桌面应用最终封装报告
 @author: YanYuCloudCube Team
 @version: 1.0.0
 @created: 2026-03-04
@@ -19,13 +19,13 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix 桌面应用最终封装报告
+# 言语云枢·智能矩阵 桌面应用最终封装报告
 
 ## 概述
 
 ### 项目信息
 
-**项目名称**：YYC³ Cloud Intelli-Matrix  
+**项目名称**：言语云枢·智能矩阵  
 **项目版本**：1.0.0  
 **封装框架**：Electron 28.3.3  
 **封装日期**：2026-03-04  
@@ -33,7 +33,7 @@
 
 ### 封装目标
 
-将 YYC³ Cloud Intelli-Matrix Web 应用封装为跨平台桌面应用，支持 macOS、Windows 和 Linux 系统，提供本地化、高性能的用户体验。
+将 言语云枢·智能矩阵 Web 应用封装为跨平台桌面应用，支持 macOS、Windows 和 Linux 系统，提供本地化、高性能的用户体验。
 
 ## 封装架构
 
@@ -124,7 +124,7 @@ electron/
 
 #### 2.1 Electron 主进程配置
 
-**文件**：[electron/main.js](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/electron/main.js)
+**文件**：[electron/main.js](file:///Users/yanyu/Documents/言语云枢·智能矩阵/electron/main.js)
 
 **关键功能**：
 - 窗口创建和管理
@@ -140,7 +140,7 @@ const mainWindow = new BrowserWindow({
   height: 900,
   minWidth: 1200,
   minHeight: 700,
-  title: 'YYC³ Cloud Intelli-Matrix',
+  title: '言语云枢·智能矩阵',
   icon: path.join(__dirname, '../public/icons/icon-512.png'),
   webPreferences: {
     nodeIntegration: false,
@@ -157,7 +157,7 @@ const mainWindow = new BrowserWindow({
 
 #### 2.2 Vite 构建配置
 
-**文件**：[vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts)
+**文件**：[vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts)
 
 **关键配置**：
 ```typescript
@@ -181,7 +181,7 @@ export default defineConfig({
 
 #### 2.3 路由配置
 
-**文件**：[src/app/routes.tsx](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/src/app/routes.tsx)
+**文件**：[src/app/routes.tsx](file:///Users/yanyu/Documents/言语云枢·智能矩阵/src/app/routes.tsx)
 
 **关键修改**：
 ```typescript
@@ -206,7 +206,7 @@ export const router = createHashRouter([
 
 #### 2.4 打包配置
 
-**文件**：[package.json](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/package.json)
+**文件**：[package.json](file:///Users/yanyu/Documents/言语云枢·智能矩阵/package.json)
 
 **关键配置**：
 ```json
@@ -252,7 +252,7 @@ export const router = createHashRouter([
 
 **原因**：Vite 构建的 HTML 文件使用绝对路径（`/assets/...`），Electron 使用 `loadFile()` 加载本地文件时，绝对路径会被解析为文件系统根目录，导致资源文件无法加载。
 
-**修复**：在 [vite.config.ts](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/vite.config.ts) 中添加 `base: './'` 配置
+**修复**：在 [vite.config.ts](file:///Users/yanyu/Documents/言语云枢·智能矩阵/vite.config.ts) 中添加 `base: './'` 配置
 
 **效果**：
 - HTML 文件中的资源路径从 `/assets/...` 变为 `./assets/...`
@@ -264,7 +264,7 @@ export const router = createHashRouter([
 
 **原因**：React Router 的 `createBrowserRouter` 在 Electron 的 `file://` 协议下不兼容
 
-**修复**：在 [src/app/routes.tsx](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/src/app/routes.tsx) 中将 `createBrowserRouter` 改为 `createHashRouter`
+**修复**：在 [src/app/routes.tsx](file:///Users/yanyu/Documents/言语云枢·智能矩阵/src/app/routes.tsx) 中将 `createBrowserRouter` 改为 `createHashRouter`
 
 **效果**：
 - URL 格式从 `http://localhost:3218/operations` 变为 `http://localhost:3218/#/operations`
@@ -275,9 +275,9 @@ export const router = createHashRouter([
 **问题**：应用使用默认 Electron 图标
 
 **修复**：
-1. 创建 macOS 图标生成脚本：[scripts/generate-macos-icon.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/generate-macos-icon.sh)
+1. 创建 macOS 图标生成脚本：[scripts/generate-macos-icon.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/generate-macos-icon.sh)
 2. 生成 .icns 文件：`public/icons/icon.icns`
-3. 更新 [package.json](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/package.json) 配置：`"icon": "public/icons/icon.icns"`
+3. 更新 [package.json](file:///Users/yanyu/Documents/言语云枢·智能矩阵/package.json) 配置：`"icon": "public/icons/icon.icns"`
 
 **效果**：应用使用自定义 YYC³ 图标
 
@@ -313,7 +313,7 @@ dist-electron/
 
 #### 4.2 文件整理
 
-**脚本**：[scripts/organize-release-files.sh](file:///Users/yanyu/Documents/YYC³ Cloud Intelli-Matrix/scripts/organize-release-files.sh)
+**脚本**：[scripts/organize-release-files.sh](file:///Users/yanyu/Documents/言语云枢·智能矩阵/scripts/organize-release-files.sh)
 
 **目录结构**：
 ```
@@ -402,7 +402,7 @@ archives/
 ### 最终目录结构
 
 ```
-YYC³ Cloud Intelli-Matrix/
+言语云枢·智能矩阵/
 ├── src/                      # 源代码
 │   ├── app/                  # 应用代码
 │   │   ├── components/       # React 组件
@@ -642,7 +642,7 @@ export default defineConfig({
 
 ### 封装成果
 
-✅ **成功完成**：YYC³ Cloud Intelli-Matrix 桌面应用封装
+✅ **成功完成**：言语云枢·智能矩阵 桌面应用封装
 
 **主要成就**：
 1. ✅ 成功封装为 Electron 桌面应用

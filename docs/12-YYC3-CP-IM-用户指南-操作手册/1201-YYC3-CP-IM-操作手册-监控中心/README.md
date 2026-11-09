@@ -187,7 +187,7 @@
 
 ## 第六章：操作手册-监控中心
 
-本文档详细描述 YYC³ CP-IM(YanYuClouCube Cloud Intelli Matrix) 项目：监控中心 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³ CP-IM(YanYuCloudCube Cloud Intelli Matrix) 项目：监控中心 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

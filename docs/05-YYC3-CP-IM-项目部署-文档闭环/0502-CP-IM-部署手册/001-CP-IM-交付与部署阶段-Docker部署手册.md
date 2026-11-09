@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - Docker 部署手册
+# 言语云枢·智能矩阵 - Docker 部署手册
 
-本文档提供 YYC³ Cloud Intelli-Matrix 项目的完整 Docker 部署指南，包括环境准备、配置步骤、部署流程和运维管理。
+本文档提供 言语云枢·智能矩阵 项目的完整 Docker 部署指南，包括环境准备、配置步骤、部署流程和运维管理。
 
 ---
 
@@ -40,7 +40,7 @@
 
 ### 架构说明
 
-YYC³ Cloud Intelli-Matrix 使用 Docker Compose 进行容器化部署，包含以下服务：
+言语云枢·智能矩阵 使用 Docker Compose 进行容器化部署，包含以下服务：
 
 | 服务 | 镜像 | 端口 | 说明 |
 |------|------|------|------|

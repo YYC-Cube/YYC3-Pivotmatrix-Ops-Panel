@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - 前端应用部署手册
+# 言语云枢·智能矩阵 - 前端应用部署手册
 
-本文档提供 YYC³ Cloud Intelli-Matrix 前端应用的完整部署指南，包括构建配置、部署方式、性能优化和故障排查。
+本文档提供 言语云枢·智能矩阵 前端应用的完整部署指南，包括构建配置、部署方式、性能优化和故障排查。
 
 ---
 
@@ -41,7 +41,7 @@
 
 ### 技术栈
 
-YYC³ Cloud Intelli-Matrix 前端应用基于以下技术栈：
+言语云枢·智能矩阵 前端应用基于以下技术栈：
 
 | 技术 | 版本 | 用途 |
 |------|------|------|
@@ -139,7 +139,7 @@ VITE_SUPABASE_KEY=your_supabase_anon_key
 VITE_WS_URL=wss://ws.yourdomain.com
 
 # 其他配置
-VITE_APP_TITLE=YYC³ Cloud Intelli-Matrix
+VITE_APP_TITLE=言语云枢·智能矩阵
 VITE_APP_VERSION=1.0.0
 ```
 

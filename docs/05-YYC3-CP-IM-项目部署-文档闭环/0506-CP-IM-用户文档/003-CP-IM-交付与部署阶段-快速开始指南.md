@@ -183,7 +183,7 @@
 
 ## 快速开始指南
 
-本文档详细描述 YYC³(YanYuClouCube)-Cloud Intelli-Matrix 05-YYC³-CP-IM-交付与部署阶段/0506-CP-IM-用户文档-快速开始指南 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
+本文档详细描述 YYC³(YanYuCloudCube)-言语云枢·智能矩阵 05-YYC³-CP-IM-交付与部署阶段/0506-CP-IM-用户文档-快速开始指南 相关内容，确保项目按照 YYC³ 标准规范进行开发和实施。
 
 ### 文档目标
 

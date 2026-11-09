@@ -17,9 +17,9 @@
 
 ---
 
-# YYC³ Cloud Intelli-Matrix - React 开发规范
+# 言语云枢·智能矩阵 - React 开发规范
 
-本文档定义 YYC³ Cloud Intelli-Matrix 项目的 React 开发规范和最佳实践，确保代码质量、可维护性和团队协作效率。
+本文档定义 言语云枢·智能矩阵 项目的 React 开发规范和最佳实践，确保代码质量、可维护性和团队协作效率。
 
 ---
 
