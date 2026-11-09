@@ -11,10 +11,10 @@
 
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import * as React from "react";
 import { BrowserRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Sidebar } from "../components/Sidebar";
 
 vi.mock("../hooks/useI18n", () => ({
@@ -28,6 +28,12 @@ vi.mock("../hooks/useI18n", () => ({
 vi.mock("../components/YYC3Logo", () => ({
   YYC3Logo: () => <div data-testid="yyc3-logo">YYC3 Logo</div>,
 }));
+
+afterEach(async () => {
+  cleanup();
+  // 等待 React 调度器清空异步任务，避免 jsdom 销毁后触发 "window is not defined"
+  await new Promise((resolve) => setTimeout(resolve, 0));
+});
 
 describe("Sidebar Component", () => {
   const mockOnToggle = vi.fn();
