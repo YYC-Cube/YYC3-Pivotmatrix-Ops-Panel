@@ -61,11 +61,24 @@ jobs:
           scan-ref: "."
           format: "sarif"
           output: "trivy-results.sarif"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          # 先以报告模式运行，待高危漏洞基线梳理完成后改为 "1" 转为硬门禁
+          exit-code: "0"
+      # 代码扫描（Code Scanning）需在仓库设置中开启；未开启时仅归档 SARIF，不阻断流水线
       - name: Upload Trivy results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v4
         if: always()
+        continue-on-error: true
         with:
           sarif_file: "trivy-results.sarif"
+      - name: Archive SARIF report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-sarif
+          path: trivy-results.sarif
+          retention-days: 7
 
   quality:
     name: Code Quality
