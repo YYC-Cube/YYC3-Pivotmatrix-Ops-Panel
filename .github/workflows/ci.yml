@@ -21,7 +21,7 @@ permissions:
 
 env:
   NODE_VERSION: "20.x"
-  PNPM_VERSION: "9.x"
+  PNPM_VERSION: "10.x"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

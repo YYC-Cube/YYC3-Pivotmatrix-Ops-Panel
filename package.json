@@ -1,4 +1,5 @@
 {
+  "packageManager": "pnpm@10.17.0",
   "name": "yyc3-pivotmatrix-ops-panel",
   "version": "3.6.0",
   "description": "言语云枢·智能矩阵 — YYC³ PivotMatrix Ops 异构算力矩阵运维面板",
