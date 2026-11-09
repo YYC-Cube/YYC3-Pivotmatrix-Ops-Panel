@@ -37,6 +37,8 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
+    // 强制整个项目（含 link: 本地包）使用同一个 React 实例
+    dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
   },
   server: {
     port: 3218,
@@ -103,5 +105,7 @@ export default defineConfig({
 
   optimizeDeps: {
     include: ['react', 'react-dom', 'recharts'],
+    // @yyc3/ai-assistant 是 link: 本地包，不加入 include 避免预构建时 inline React
+    exclude: ['@yyc3/ai-assistant'],
   },
 })
