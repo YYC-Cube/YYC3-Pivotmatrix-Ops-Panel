@@ -279,7 +279,7 @@ jobs:
           echo "Status: ${{ needs.create-release.result }} / ${{ needs.publish-docker.result }}"
           
       - name: Slack notification (optional)
-        if: always() && secrets.SLACK_WEBHOOK_URL != ''
+        if: always() && env.SLACK_WEBHOOK_URL != ''
         uses: slackapi/slack-github-action@v3
         with:
           payload: |
