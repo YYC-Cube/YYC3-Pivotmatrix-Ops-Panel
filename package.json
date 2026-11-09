@@ -36,10 +36,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p electron/tsconfig.json && vite build",
-    "build:electron": "tsc -p electron/tsconfig.json && vite build && electron-builder",
-    "build:mac": "tsc -p electron/tsconfig.json && vite build && electron-builder --mac",
-    "build:win": "tsc -p electron/tsconfig.json && vite build && electron-builder --win",
-    "build:linux": "tsc -p electron/tsconfig.json && vite build && electron-builder --linux",
+    "build:electron": "tsc -p electron/tsconfig.json && vite build && electron-builder --publish never",
+    "build:mac": "tsc -p electron/tsconfig.json && vite build && electron-builder --mac --publish never",
+    "build:win": "tsc -p electron/tsconfig.json && vite build && electron-builder --win --publish never",
+    "build:linux": "tsc -p electron/tsconfig.json && vite build && electron-builder --linux --publish never",
     "electron:dev": "tsc -p electron/tsconfig.json && concurrently \"vite\" \"wait-on http://localhost:3218 && electron .\"",
     "server:dev": "tsx watch server/index.ts",
     "server:start": "tsx server/index.ts",
@@ -50,7 +50,7 @@
     "db:studio": "prisma studio",
     "pmo": "node scripts/pmo-cli.mjs",
     "postinstall": "prisma generate",
-    "electron:build": "tsc -p electron/tsconfig.json && vite build && electron-builder",
+    "electron:build": "tsc -p electron/tsconfig.json && vite build && electron-builder --publish never",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
     "type-check": "tsc --noEmit",
@@ -237,7 +237,7 @@
         }
       ],
       "icon": "public/yyc3-icons/macOS/1024.png",
-      "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
+      "artifactName": "yyc3-pivotmatrix-ops-${version}-mac-${arch}.${ext}",
       "hardenedRuntime": true,
       "entitlements": "resources/entitlements.mac.plist",
       "entitlementsInherit": "resources/entitlements.mac.plist",
@@ -247,7 +247,8 @@
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": "true"
         }
-      }
+      },
+      "identity": null
     },
     "win": {
       "target": [
@@ -259,7 +260,7 @@
         }
       ],
       "icon": "public/yyc3-icons/macOS/512.png",
-      "artifactName": "${productName}-${version}-win-${arch}.${ext}",
+      "artifactName": "yyc3-pivotmatrix-ops-${version}-win-${arch}.${ext}",
       "requestedExecutionLevel": "asInvoker"
     },
     "linux": {
@@ -278,7 +279,7 @@
         }
       ],
       "icon": "public/yyc3-icons/macOS/512.png",
-      "artifactName": "${productName}-${version}-linux-${arch}.${ext}",
+      "artifactName": "yyc3-pivotmatrix-ops-${version}-linux-${arch}.${ext}",
       "category": "Utility"
     },
     "nsis": {
