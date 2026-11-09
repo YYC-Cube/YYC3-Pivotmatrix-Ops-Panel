@@ -36,7 +36,7 @@ env:
 jobs:
   build:
     name: Build for Pages
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout code
@@ -91,7 +91,7 @@ jobs:
     environment:
       name: github-pages
       url: https://${{ env.CUSTOM_DOMAIN }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: build
     steps:
@@ -101,7 +101,7 @@ jobs:
 
   notify:
     name: Deployment Notification
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs: [deploy]
     if: always()

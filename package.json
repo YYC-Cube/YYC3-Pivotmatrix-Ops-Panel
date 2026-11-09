@@ -239,7 +239,6 @@
       "icon": "public/yyc3-icons/macOS/1024.png",
       "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
       "hardenedRuntime": true,
-      "gatekeeperAssess": false,
       "entitlements": "resources/entitlements.mac.plist",
       "entitlementsInherit": "resources/entitlements.mac.plist",
       "extendInfo": {
@@ -261,9 +260,6 @@
       ],
       "icon": "public/yyc3-icons/macOS/512.png",
       "artifactName": "${productName}-${version}-win-${arch}.${ext}",
-      "signingHashAlgorithms": [
-        "sha256"
-      ],
       "requestedExecutionLevel": "asInvoker"
     },
     "linux": {

@@ -36,7 +36,7 @@ concurrency:
 jobs:
   validate-tag:
     name: Validate Version Tag
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.get-version.outputs.version }}
     steps:
@@ -61,7 +61,7 @@ jobs:
 
   build-release:
     name: Build Release Assets
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [validate-tag]
     steps:
       - name: Checkout code
@@ -131,7 +131,7 @@ jobs:
 
   create-release:
     name: Create GitHub Release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [validate-tag, build-release]
     permissions:
       contents: write
@@ -207,7 +207,7 @@ jobs:
 
   publish-docker:
     name: Publish Docker Image
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [validate-tag, build-release]
     permissions:
       contents: read
@@ -270,7 +270,7 @@ jobs:
 
   notify-release:
     name: Notify Release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [validate-tag, create-release, publish-docker]
     if: always()
     steps:
