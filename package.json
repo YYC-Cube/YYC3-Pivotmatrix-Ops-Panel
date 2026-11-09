@@ -70,7 +70,10 @@
     "check:testid": "node scripts/check-testid-naming.js",
     "fix:testid": "node scripts/fix-testid-prefix.js",
     "fix:all-testids": "node scripts/fix-all-testids.js",
-    "precommit": "pnpm check:testid && pnpm lint:fix && pnpm type-check"
+    "precommit": "pnpm check:testid && pnpm lint:fix && pnpm type-check",
+    "verify:electron:linux": "tsc -p electron/tsconfig.json && vite build && electron-builder --linux --dir --publish never",
+    "verify:electron:mac": "tsc -p electron/tsconfig.json && vite build && electron-builder --mac --dir --publish never",
+    "verify:electron:win": "tsc -p electron/tsconfig.json && vite build && electron-builder --win --dir --publish never"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",

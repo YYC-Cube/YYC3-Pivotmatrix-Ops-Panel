@@ -264,13 +264,13 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build Electron (Linux)
         if: matrix.os == 'ubuntu-24.04'
-        run: pnpm build:electron
+        run: pnpm verify:electron:linux
       - name: Build Electron (macOS)
         if: matrix.os == 'macos-latest'
-        run: pnpm build:mac
+        run: pnpm verify:electron:mac
       - name: Build Electron (Windows)
         if: matrix.os == 'windows-latest'
-        run: pnpm build:win
+        run: pnpm verify:electron:win
       - name: Upload Electron artifacts
         if: always()
         uses: actions/upload-artifact@v7
@@ -281,7 +281,9 @@ jobs:
             dist-electron/*.exe
             dist-electron/*.AppImage
             dist-electron/*.deb
+            dist-electron/*/
           retention-days: 7
+          if-no-files-found: ignore
 
   docker:
     name: Docker Build & Push
