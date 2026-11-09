@@ -49,6 +49,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "pmo": "node scripts/pmo-cli.mjs",
+    "postinstall": "prisma generate",
     "electron:build": "tsc -p electron/tsconfig.json && vite build && electron-builder",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
