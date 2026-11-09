@@ -69,11 +69,10 @@ jobs:
   quality:
     name: Code Quality
     runs-on: ubuntu-24.04
-    needs: [ dependency-review, security-scan ]
-    if: always() && (needs.dependency-review.result == 'success' ||
-      needs.dependency-review.result == 'skipped') &&
-      (needs.security-scan.result == 'success' || needs.security-scan.result ==
-      'skipped')
+    # 仅依赖必跑任务；dependency-review 为 PR 专属，避免 push 时 skipped 级联导致下游全部跳过
+    needs: [ security-scan ]
+    if: always() && (needs.security-scan.result == 'success' ||
+      needs.security-scan.result == 'skipped')
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
