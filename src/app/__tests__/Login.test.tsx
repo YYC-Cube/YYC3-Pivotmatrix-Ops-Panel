@@ -14,13 +14,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { Login } from "../components/Login";
-import { supabase } from "../lib/supabaseClient";
+import { auth } from "../lib/authClient";
 
-vi.mock("../lib/supabaseClient", () => ({
-  supabase: {
-    auth: {
-      signInWithPassword: vi.fn(),
-    },
+vi.mock("../lib/authClient", () => ({
+  auth: {
+    signInWithPassword: vi.fn(),
   },
 }));
 
@@ -88,7 +86,7 @@ describe("Login Component", () => {
   });
 
   it("should call onLoginSuccess on successful login", async () => {
-    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({
+    vi.mocked(auth.signInWithPassword).mockResolvedValue({
       data: {
         user: { id: "1", email: "test@example.com", role: "admin" as const, name: "Test User" },
         session: {
@@ -116,7 +114,7 @@ describe("Login Component", () => {
   });
 
   it("should show error message on login failure", async () => {
-    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({
+    vi.mocked(auth.signInWithPassword).mockResolvedValue({
       data: null,
       error: { message: "Invalid credentials" },
     });
@@ -138,7 +136,7 @@ describe("Login Component", () => {
 
   it("should disable login button during loading", async () => {
     let resolveLogin: any;
-    vi.mocked(supabase.auth.signInWithPassword).mockImplementation(
+    vi.mocked(auth.signInWithPassword).mockImplementation(
       () => new Promise((resolve) => {
         resolveLogin = resolve;
       })
@@ -195,7 +193,7 @@ describe("Login Component", () => {
   });
 
   it("should clear error when ghost mode is activated", async () => {
-    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue({
+    vi.mocked(auth.signInWithPassword).mockResolvedValue({
       data: null,
       error: { message: "Invalid credentials" },
     });
@@ -228,7 +226,7 @@ describe("Login Component", () => {
   });
 
   it("should show network error on exception", async () => {
-    vi.mocked(supabase.auth.signInWithPassword).mockRejectedValue(new Error("Network error"));
+    vi.mocked(auth.signInWithPassword).mockRejectedValue(new Error("Network error"));
 
     render(<Login onLoginSuccess={mockOnLoginSuccess} />);
 

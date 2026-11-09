@@ -130,7 +130,7 @@ const DEFAULT_TOGGLES: SettingsToggles = {
 };
 
 const DEFAULT_VALUES: SettingsValues = {
-  systemName: "YYC³ Cloud Intelli-Matrix v3.2",
+  systemName: "言语云枢·智能矩阵",
   clusterId: "CN-EAST-PROD-01",
   brandName: "YanYuCloudCube",
   brandSlogan1: "言启象限 | 语枢未来",

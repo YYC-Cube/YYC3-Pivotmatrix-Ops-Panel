@@ -84,7 +84,7 @@ export function ReportExporter() {
   })).filter((_, i) => i % Math.max(1, Math.floor((report?.performanceHistory.length || 1) / 40)) === 0) || [];
 
   return (
-    <div className="space-y-4 max-w-[1400px] mx-auto">
+    <div className="space-y-4 max-w-1400 mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>

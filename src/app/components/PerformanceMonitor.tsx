@@ -9,20 +9,37 @@
  * @tags: [component]
  */
 
-import React, { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import {
-  Activity, Gauge, Cpu, Bell, BellOff,
-  RefreshCw, Download, MonitorSpeaker, Database, Layers,
-  TrendingUp, TrendingDown, Minus, AlertTriangle, RotateCcw,
+  Activity,
+  AlertTriangle,
+  Bell, BellOff,
+  Cpu,
+  Database,
+  Download,
+  Gauge,
+  Layers,
+  Minus,
+  MonitorSpeaker,
+  RefreshCw,
+  RotateCcw,
+  TrendingDown,
+  TrendingUp,
 } from "lucide-react";
-import { GlassCard } from "./GlassCard";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
-  BarChart, Bar, CartesianGrid, ReferenceLine,
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid, ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis, YAxis,
 } from "recharts";
-import { env } from "../lib/env-config";
 import { toast } from "sonner";
+import { env } from "../lib/env-config";
 import { useUIPrefsSlice } from "../store/slices/ui-prefs-slice";
+import { GlassCard } from "./GlassCard";
 
 // ── 样式 ──
 const f = { xs: "0.62rem", sm: "0.72rem", md: "0.82rem", lg: "0.95rem" };
@@ -87,8 +104,8 @@ const DEFAULT_THRESHOLDS: AlertThresholds = {
 // ============================================================
 
 function rateVital(value: number, good: number, poor: number): VitalMetric["rating"] {
-  if (value <= good) {return "good";}
-  if (value <= poor) {return "needs-improvement";}
+  if (value <= good) { return "good"; }
+  if (value <= poor) { return "needs-improvement"; }
   return "poor";
 }
 
@@ -100,8 +117,8 @@ const ratingLabel: Record<VitalMetric["rating"], string> = {
 };
 
 function formatBytes(bytes: number): string {
-  if (bytes < 1024) {return `${bytes}B`;}
-  if (bytes < 1048576) {return `${(bytes / 1024).toFixed(1)}KB`;}
+  if (bytes < 1024) { return `${bytes}B`; }
+  if (bytes < 1048576) { return `${(bytes / 1024).toFixed(1)}KB`; }
   return `${(bytes / 1048576).toFixed(1)}MB`;
 }
 
@@ -136,8 +153,8 @@ function StatCard({ label, value, unit, color, icon, trend, alert }: {
         {trend && (
           <span className="ml-auto">
             {trend === "up" ? <TrendingUp className="w-3.5 h-3.5 text-[#ff3366]" /> :
-             trend === "down" ? <TrendingDown className="w-3.5 h-3.5 text-[#00ff88]" /> :
-             <Minus className="w-3 h-3 text-[rgba(0,212,255,0.3)]" />}
+              trend === "down" ? <TrendingDown className="w-3.5 h-3.5 text-[#00ff88]" /> :
+                <Minus className="w-3 h-3 text-[rgba(0,212,255,0.3)]" />}
           </span>
         )}
       </div>
@@ -150,16 +167,16 @@ function StatCard({ label, value, unit, color, icon, trend, alert }: {
 // ============================================================
 
 const THRESHOLD_FIELDS: Array<{ key: keyof AlertThresholds; label: string; unit: string; type: "number" | "boolean" }> = [
-  { key: "fpsMin",          label: "FPS 最低",       unit: "fps",  type: "number" },
-  { key: "memMaxPercent",   label: "内存上限",       unit: "%",    type: "number" },
-  { key: "clsMax",          label: "CLS 上限",       unit: "",     type: "number" },
-  { key: "fcpMax",          label: "FCP 上限",       unit: "ms",   type: "number" },
-  { key: "lcpMax",          label: "LCP 上限",       unit: "ms",   type: "number" },
-  { key: "ttfbMax",         label: "TTFB 上限",      unit: "ms",   type: "number" },
-  { key: "inpMax",          label: "INP 上限",       unit: "ms",   type: "number" },
-  { key: "storageMaxKB",    label: "存储上限",       unit: "KB",   type: "number" },
-  { key: "alertCooldownSec",label: "冷却间隔",       unit: "秒",   type: "number" },
-  { key: "alertEnabled",    label: "告警总开关",     unit: "",     type: "boolean" },
+  { key: "fpsMin", label: "FPS 最低", unit: "fps", type: "number" },
+  { key: "memMaxPercent", label: "内存上限", unit: "%", type: "number" },
+  { key: "clsMax", label: "CLS 上限", unit: "", type: "number" },
+  { key: "fcpMax", label: "FCP 上限", unit: "ms", type: "number" },
+  { key: "lcpMax", label: "LCP 上限", unit: "ms", type: "number" },
+  { key: "ttfbMax", label: "TTFB 上限", unit: "ms", type: "number" },
+  { key: "inpMax", label: "INP 上限", unit: "ms", type: "number" },
+  { key: "storageMaxKB", label: "存储上限", unit: "KB", type: "number" },
+  { key: "alertCooldownSec", label: "冷却间隔", unit: "秒", type: "number" },
+  { key: "alertEnabled", label: "告警总开关", unit: "", type: "boolean" },
 ];
 
 function ThresholdEditor({ thresholds, onChange, onReset }: {
@@ -186,11 +203,10 @@ function ThresholdEditor({ thresholds, onChange, onReset }: {
             {type === "boolean" ? (
               <button
                 onClick={() => onChange({ ...thresholds, [key]: !thresholds[key] })}
-                className={`px-2 py-1 rounded-lg text-center transition-all ${
-                  thresholds[key]
+                className={`px-2 py-1 rounded-lg text-center transition-all ${thresholds[key]
                     ? "bg-[rgba(0,255,136,0.1)] text-[#00ff88] border border-[rgba(0,255,136,0.2)]"
                     : "bg-[rgba(255,51,102,0.08)] text-[#ff6688] border border-[rgba(255,51,102,0.15)]"
-                }`}
+                  }`}
                 style={{ fontSize: f.xs }}
               >
                 {thresholds[key] ? "已启用" : "已关闭"}
@@ -202,7 +218,7 @@ function ThresholdEditor({ thresholds, onChange, onReset }: {
                   value={thresholds[key] as number}
                   onChange={(e) => {
                     const v = key === "clsMax" ? parseFloat(e.target.value) : parseInt(e.target.value, 10);
-                    if (!isNaN(v)) {onChange({ ...thresholds, [key]: v });}
+                    if (!isNaN(v)) { onChange({ ...thresholds, [key]: v }); }
                   }}
                   step={key === "clsMax" ? 0.01 : 1}
                   className="w-full px-2 py-1 rounded-lg bg-[rgba(0,40,80,0.3)] border border-[rgba(0,180,255,0.1)] text-[#e0f0ff] outline-none focus:border-[#00d4ff] font-mono"
@@ -259,12 +275,12 @@ export function PerformanceMonitor() {
 
   // ── 告警检查 ──
   const checkAlerts = useCallback((fps: number, mem: MemoryInfo | null, storage: { used: number }) => {
-    if (!thresholds.alertEnabled) {return;}
+    if (!thresholds.alertEnabled) { return; }
     const now = Date.now();
     const cooldown = thresholds.alertCooldownSec * 1000;
 
     function fire(key: string, msg: string) {
-      if (now - (lastAlertRef.current[key] || 0) < cooldown) {return;}
+      if (now - (lastAlertRef.current[key] || 0) < cooldown) { return; }
       lastAlertRef.current[key] = now;
       toast.error(msg, { style: toastErrStyle, duration: 6000 });
       setAlertLog((prev) => [{ time: getTimeLabel(), msg, type: key }, ...prev].slice(0, 50));
@@ -285,14 +301,20 @@ export function PerformanceMonitor() {
   const collectVitals = useCallback(() => {
     const entries = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
     const nav = entries[0];
-    const paintEntries = performance.getEntriesByType("paint");
-    const fcp = paintEntries.find((e) => e.name === "first-contentful-paint")?.startTime ?? null;
-    const ttfb = nav ? nav.responseStart - nav.requestStart : null;
     let lcp: number | null = null;
+    let fcp: number | null = null;
+    const ttfb = nav ? nav.responseStart - nav.requestStart : null;
+    // 优先使用 PerformanceObserver 采集，回退观察已收集的条目
+    try {
+      const paintEntries = performance.getEntriesByType("paint");
+      fcp = paintEntries.find((e) => e.name === "first-contentful-paint")?.startTime ?? null;
+    } catch { /* */ }
     try {
       const lcpEntries = performance.getEntriesByType("largest-contentful-paint");
-      if (lcpEntries.length > 0) {lcp = lcpEntries[lcpEntries.length - 1].startTime;}
-    } catch { /* */ }
+      if (lcpEntries.length > 0) { lcp = lcpEntries[lcpEntries.length - 1].startTime; }
+    } catch {
+      // Deprecated API — 静默降级，LCP 可能不可用
+    }
 
     const newVitals: VitalMetric[] = [
       { name: "FCP", value: fcp ? Math.round(fcp) : null, unit: "ms", rating: fcp ? rateVital(fcp, 1800, 3000) : "unknown", threshold: { good: 1800, poor: 3000 } },
@@ -323,7 +345,7 @@ export function PerformanceMonitor() {
   // ── localStorage 用量 ──
   const collectStorage = useCallback(() => {
     let totalSize = 0;
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) {totalSize += (localStorage.getItem(k)?.length || 0) * 2;} }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) { totalSize += (localStorage.getItem(k)?.length || 0) * 2; } }
     setStorageUsage({ used: totalSize, keys: localStorage.length });
     return { used: totalSize, keys: localStorage.length };
   }, []);
@@ -332,9 +354,9 @@ export function PerformanceMonitor() {
   useEffect(() => {
     let running = true;
     function tick(now: number) {
-      if (!running) {return;}
+      if (!running) { return; }
       const delta = now - lastFrameTimeRef.current;
-      if (delta > 0) {fpsAccRef.current.push(1000 / delta);}
+      if (delta > 0) { fpsAccRef.current.push(1000 / delta); }
       lastFrameTimeRef.current = now;
       frameRef.current = requestAnimationFrame(tick);
     }
@@ -357,7 +379,7 @@ export function PerformanceMonitor() {
   // ── 自动刷新 ──
   useEffect(() => {
     collectVitals(); collectMemory(); collectResources(); collectStorage();
-    if (!autoRefresh) {return;}
+    if (!autoRefresh) { return; }
     const interval = setInterval(() => { collectMemory(); collectStorage(); }, 3000);
     return () => clearInterval(interval);
   }, [autoRefresh, collectVitals, collectMemory, collectResources, collectStorage]);
@@ -370,7 +392,7 @@ export function PerformanceMonitor() {
 
   const resourceByType = useMemo(() => {
     const map: Record<string, { count: number; size: number; avgDuration: number }> = {};
-    resources.forEach((r) => { if (!map[r.type]) {map[r.type] = { count: 0, size: 0, avgDuration: 0 };} map[r.type].count++; map[r.type].size += r.size; map[r.type].avgDuration += r.duration; });
+    resources.forEach((r) => { if (!map[r.type]) { map[r.type] = { count: 0, size: 0, avgDuration: 0 }; } map[r.type].count++; map[r.type].size += r.size; map[r.type].avgDuration += r.duration; });
     return Object.entries(map).map(([type, data]) => ({ type, count: data.count, size: data.size, avgDuration: Math.round(data.avgDuration / data.count) }));
   }, [resources]);
 
@@ -402,11 +424,10 @@ export function PerformanceMonitor() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowThresholds((p) => !p)}
-            className={`flex items-center gap-1 px-2.5 py-2 rounded-xl border transition-all ${
-              showThresholds
+            className={`flex items-center gap-1 px-2.5 py-2 rounded-xl border transition-all ${showThresholds
                 ? "bg-[rgba(255,102,51,0.1)] border-[rgba(255,102,51,0.3)] text-[#ff6633]"
                 : "bg-[rgba(0,100,150,0.05)] border-[rgba(0,180,255,0.1)] text-[rgba(0,212,255,0.4)]"
-            }`}
+              }`}
             style={{ fontSize: f.sm }}
           >
             {thresholds.alertEnabled ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}

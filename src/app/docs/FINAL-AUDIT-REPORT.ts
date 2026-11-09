@@ -14,7 +14,7 @@
 // ─────────────────────────────────────────────────────
 
 export const AUDIT_SUMMARY = {
-  projectName: "YYC³ Cloud Intelli-Matrix",
+  projectName: "YYC³ 言语云枢·智能矩阵",
   version: "1.0.0-rc.2",
   auditDate: "2026-03-02",
   overallScore: 98,           // 满分 100
@@ -468,7 +468,7 @@ export const RECOMMENDATIONS = [
 // ─────────────────────────────────────────────────────
 
 export const CONCLUSION = `
-YYC³ Cloud Intelli-Matrix 项目已完成 Guidelines.md 全部 11 章 + 7 大功能延伸建议的实现，
+YYC³ 言语云枢·智能矩阵 项目已完成 Guidelines.md 全部 11 章 + 7 大功能延伸建议的实现，
 综合评分 98/100。
 
 ■ 完成度:

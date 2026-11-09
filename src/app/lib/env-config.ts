@@ -74,7 +74,7 @@ export interface EnvConfig {
 // ============================================================
 
 const DEFAULTS: EnvConfig = {
-  SYSTEM_NAME: "YYC³ Cloud Intelli-Matrix",
+  SYSTEM_NAME: "言语云枢·智能矩阵",
   SYSTEM_VERSION: "3.3.0",
   SYSTEM_BUILD: "2026.04.16",
 

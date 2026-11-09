@@ -215,13 +215,4 @@ describe("AISuggestionPanel", () => {
       expect(screen.getByText("待处理建议")).toBeInTheDocument();
     });
   });
-
-  describe("聊天 Tab", () => {
-    it("切换到聊天 Tab 应该显示 SDKChatPanel", () => {
-      render(React.createElement(AISuggestionPanel));
-      const chatTab = screen.getByText("对话");
-      fireEvent.click(chatTab);
-      expect(screen.getByTestId("sdk-chat-panel")).toBeInTheDocument();
-    });
-  });
 });

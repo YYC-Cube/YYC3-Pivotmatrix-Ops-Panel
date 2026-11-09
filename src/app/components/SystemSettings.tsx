@@ -1115,7 +1115,7 @@ export function SystemSettings() {
                 <select
                   value={values.aiModel}
                   onChange={e => updateValue("aiModel", e.target.value)}
-                  className="px-3 py-1.5 rounded-lg bg-[rgba(0,40,80,0.4)] border border-[rgba(0,180,255,0.15)] text-[#00d4ff] focus:outline-none max-w-[220px]"
+                  className="px-3 py-1.5 rounded-lg bg-[rgba(0,40,80,0.4)] border border-[rgba(0,180,255,0.15)] text-primary focus:outline-none max-w-220"
                   style={{ fontSize: "0.75rem" }}
                 >
                   {availableModels.length > 0 ? (

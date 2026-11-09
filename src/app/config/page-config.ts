@@ -35,7 +35,6 @@ export interface PageConfig {
 export type PageCategory =
   | "monitoring"
   | "operations"
-  | "ai-family"
   | "ide"
   | "settings"
   | "data"
@@ -274,245 +273,6 @@ export const PAGE_REGISTRY: Record<string, PageConfig> = {
     },
     permissions: ["admin", "developer"],
     storageKeys: ["yyc3-service-loop-config"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  // ── AI Family 类 ──
-  "ai-family-home": {
-    id: "ai-family-home",
-    path: "/ai-family/home",
-    title: "家族首页",
-    titleEn: "Family Home",
-    description: "AI Family 家族成员状态、动态展示、空间入口",
-    icon: "Heart" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 20,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-home-config"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-center": {
-    id: "ai-family-center",
-    path: "/ai-family/center",
-    title: "Family中心",
-    titleEn: "Family Center",
-    description: "全景规划、信任公约、家族管理",
-    icon: "Sparkles" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 21,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-center-config"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-chat": {
-    id: "ai-family-chat",
-    path: "/ai-family/chat",
-    title: "家人对话",
-    titleEn: "Family Chat",
-    description: "多轮对话、群聊、消息管理",
-    icon: "MessageCircle" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 22,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-chat-messages"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-music": {
-    id: "ai-family-music",
-    path: "/ai-family/music",
-    title: "音乐空间",
-    titleEn: "Family Music",
-    description: "音乐推荐、情感音乐、行业资讯",
-    icon: "Music" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 23,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-music-config", "yyc3-family-music-playlist"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-voice": {
-    id: "ai-family-voice",
-    path: "/ai-family/voice",
-    title: "语音系统",
-    titleEn: "Voice System",
-    description: "TTS/STT、语音对话、音色配置",
-    icon: "Volume2" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 24,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-voice-profiles", "yyc3-family-voice-conversations"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-models": {
-    id: "ai-family-models",
-    path: "/ai-family/models",
-    title: "模型控制",
-    titleEn: "Model Settings",
-    description: "大模型绑定、API Key 管理、连接测试",
-    icon: "Server" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 25,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin"],
-    storageKeys: ["yyc3-family-model-assignments", "yyc3-family-provider-keys"],
-    editable: true,
-    version: "1.0.0",
-  },
-
-  "ai-family-ui-settings": {
-    id: "ai-family-ui-settings",
-    path: "/ai-family/ui-settings",
-    title: "UI设置",
-    titleEn: "UI Settings",
-    description: "UI偏好、生态链路、智能测通、数据管理",
-    icon: "Settings2" as unknown as ElementType,
-    category: "ai-family",
-    layout: {
-      showHeader: true,
-      showSidebar: true,
-      showBottomNav: false,
-      maxWidth: "full",
-      padding: "md",
-      scrollable: true,
-    },
-    header: {
-      showTitle: true,
-      showBackButton: true,
-      showActions: true,
-      sticky: true,
-      fontSize: "lg",
-    },
-    sidebar: {
-      showInNav: true,
-      navOrder: 26,
-      navGroup: "AI Family",
-    },
-    permissions: ["admin", "developer"],
-    storageKeys: ["yyc3-family-ui-config"],
     editable: true,
     version: "1.0.0",
   },
@@ -961,7 +721,7 @@ export function savePageConfigOverrides(overrides: Record<string, PageConfigOver
 
 export function updatePageConfig(pageId: string, overrides: Partial<PageConfig>): PageConfig | null {
   const baseConfig = PAGE_REGISTRY[pageId];
-  if (!baseConfig) {return null;}
+  if (!baseConfig) { return null; }
 
   const allOverrides = loadPageConfigOverrides();
   allOverrides[pageId] = {
@@ -976,7 +736,7 @@ export function updatePageConfig(pageId: string, overrides: Partial<PageConfig>)
 
 export function getMergedPageConfig(pageId: string): PageConfig | undefined {
   const baseConfig = PAGE_REGISTRY[pageId];
-  if (!baseConfig) {return undefined;}
+  if (!baseConfig) { return undefined; }
 
   const overrides = loadPageConfigOverrides();
   const pageOverride = overrides[pageId];

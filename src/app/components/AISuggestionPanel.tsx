@@ -9,27 +9,29 @@
  * @tags: [component]
  */
 
-import React, { useState, useContext } from "react";
 import {
-  Bot, RefreshCw, Activity, AlertTriangle,
-  CheckCircle, Loader2, ToggleLeft, ToggleRight,
+  Activity, AlertTriangle,
+  Bot,
+  CheckCircle, Loader2,
   MessageSquare,
+  RefreshCw,
+  ToggleLeft, ToggleRight,
 } from "lucide-react";
-import { GlassCard } from "./GlassCard";
-import { PatternAnalyzer } from "./PatternAnalyzer";
-import { ActionRecommender } from "./ActionRecommender";
-import { SDKChatPanel } from "./SDKChatPanel";
+import { useContext, useState } from "react";
 import { useAISuggestion } from "../hooks/useAISuggestion";
 import { useI18n } from "../hooks/useI18n";
 import { ViewContext } from "../lib/view-context";
+import { ActionRecommender } from "./ActionRecommender";
+import { GlassCard } from "./GlassCard";
+import { PatternAnalyzer } from "./PatternAnalyzer";
 
 type AITab = "analysis" | "chat";
 
 function formatTimeAgo(ts: number, t: (key: string, vars?: Record<string, string | number>) => string): string {
   const diff = Date.now() - ts;
   const min = Math.floor(diff / 60000);
-  if (min < 1) {return t("common.justNow");}
-  if (min < 60) {return t("common.minutesAgo", { n: min });}
+  if (min < 1) { return t("common.justNow"); }
+  if (min < 60) { return t("common.minutesAgo", { n: min }); }
   return t("common.hoursAgo", { n: Math.floor(min / 60) });
 }
 
@@ -70,8 +72,8 @@ export function AISuggestionPanel() {
 
   const healthColor =
     overallHealth >= 80 ? "#00ff88" :
-    overallHealth >= 60 ? "#ffaa00" :
-    overallHealth >= 40 ? "#ff6600" : "#ff0044";
+      overallHealth >= 60 ? "#ffaa00" :
+        overallHealth >= 40 ? "#ff6600" : "#ff0044";
 
   return (
     <div className="space-y-4">
@@ -250,10 +252,6 @@ export function AISuggestionPanel() {
         </>
       )}
 
-      {/* ======== Tab: Chat ======== */}
-      {activeTab === "chat" && (
-        <SDKChatPanel />
-      )}
     </div>
   );
 }

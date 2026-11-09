@@ -1,12 +1,12 @@
 ---
 file: CONTRIBUTING.md
-description: YYC³ Cloud Intelli-Matrix 贡献指南 · 如何参与项目开发
-author: YanYuCloudCube Team <admin@0379.email>
+description: 言语云枢·智能矩阵 贡献指南 · 如何参与项目开发
+author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-02-26
 updated: 2026-04-09
 status: stable
-tags: [guide],[contributing],[development]
+tags: [guide, contributing, development]
 category: guide
 language: zh-CN
 audience: developers,contributors
@@ -23,7 +23,7 @@ complexity: intermediate
 
 # 贡献指南
 
-首先，感谢您考虑为 YYC³ Cloud Intelli-Matrix 做出贡献！
+首先，感谢您考虑为 言语云枢·智能矩阵 做出贡献！
 
 本指南旨在帮助您了解如何高效地参与项目开发，无论您是经验丰富的开发者还是第一次参与开源项目。
 
@@ -53,7 +53,7 @@ complexity: intermediate
 
 ### 🐛 报告 Bug
 
-- 在 [Issues](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues) 中创建 Bug 报告
+- 在 [Issues](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues) 中创建 Bug 报告
 - 提供详细的复现步骤和环境信息
 - 附上截图或错误日志
 
@@ -99,8 +99,8 @@ complexity: intermediate
 
 查看标记为以下标签的 Issues：
 
-- [`good first issue`](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - 适合新手
-- [`help wanted`](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) - 需要帮助
+- [`good first issue`](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - 适合新手
+- [`help wanted`](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) - 需要帮助
 
 ### 2️⃣ Fork 仓库
 
@@ -109,8 +109,8 @@ complexity: intermediate
 ### 3️⃣ 克隆仓库
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YYC3-Cloud-Intelli-Matrix.git
-cd YYC3-Cloud-Intelli-Matrix
+git clone https://github.com/YOUR_USERNAME/YYC3-Pivotmatrix-Ops-Panel.git
+cd YYC3-Pivotmatrix-Ops-Panel
 ```
 
 ### 4️⃣ 创建分支
@@ -137,19 +137,19 @@ git checkout -b feature/your-feature-name
 
 ### 前置条件
 
-- Node.js ≥ 18.x (推荐 20.x LTS)
-- pnpm ≥ 8.x
+- Node.js 20.x（与 CI 保持一致）
+- pnpm ≥ 9.x（唯一包管理器，禁止 npm / yarn）
 - Git
 
 ### 安装步骤
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/YOUR_USERNAME/YYC3-Cloud-Intelli-Matrix.git
-cd YYC3-Cloud-Intelli-Matrix
+git clone https://github.com/YOUR_USERNAME/YYC3-Pivotmatrix-Ops-Panel.git
+cd YYC3-Pivotmatrix-Ops-Panel
 
-# 2. 安装依赖
-pnpm install
+# 2. 安装依赖（仅使用 pnpm）
+pnpm install --frozen-lockfile
 
 # 3. 复制环境变量
 cp .env.example .env
@@ -220,11 +220,13 @@ Fixes #456
 
 在提交之前，请确保：
 
-- [ ] 代码通过了 TypeScript 类型检查 (`pnpm type-check`)
-- [ ] 代码通过了 ESLint 检查 (`pnpm lint`)
-- [ ] 所有测试通过 (`pnpm test`)
-- [ ] 测试覆盖率不低于 80% (`pnpm test:coverage`)
-- [ ] 代码格式已格式化 (`pnpm format`)
+- [ ] 代码标头合规 (`pnpm check-headers`)
+- [ ] TypeScript 严格模式零错误 (`pnpm type-check`)
+- [ ] ESLint 无 error (`pnpm lint`)
+- [ ] 所有测试通过 (`pnpm test:ci`)
+- [ ] 覆盖率不低于现有基线（棘轮机制，只升不降）
+- [ ] 代码格式已格式化 (`pnpm exec prettier --write "src/**/*.{ts,tsx}"`)
+- [ ] 无硬编码密钥、节点 IP、令牌
 - [ ] 提交了必要的文档更新
 
 ---
@@ -381,7 +383,7 @@ Closes #123
 ### 联系方式
 
 - **Email**: <admin@0379.email>
-- **GitHub Issues**: [提问与讨论](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues)
+- **GitHub Issues**: [提问与讨论](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues)
 
 ### 常见问题
 
@@ -398,16 +400,26 @@ Closes #123
 
 ## 🙏 致谢
 
-感谢所有为 YYC³ Cloud Intelli-Matrix 做出贡献的开发者！
+感谢所有为 言语云枢·智能矩阵 做出贡献的开发者！
 
 您的每一份贡献，都让这个项目变得更好。✨
 
 ---
 
-<div align="center">
+## 变更历史
 
-**YanYuCloudCube Team**
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-02-26 | 初始贡献指南 | YYC³ Team |
+| v1.1.0 | 2026-11-10 | 同步品牌名与仓库地址；前置条件统一为 Node 20 / pnpm 9；提交前检查清单对齐三道门禁与覆盖率棘轮 | YYC³ Team |
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+---
 
-</div>
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

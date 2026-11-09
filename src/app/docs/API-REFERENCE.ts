@@ -67,7 +67,7 @@
  * AI defaults, security, feature flags, DB pool, SQL safety, and WebGPU inference.
  *
  * interface EnvConfig {
- *   SYSTEM_NAME: string;               // "YYC3 Cloud Intelli-Matrix"
+ *   SYSTEM_NAME: string;               // "YYC3 言语云枢·智能矩阵"
  *   SYSTEM_VERSION: string;            // "3.3.0"
  *   API_BASE_URL: string;              // "http://localhost:3113/api"
  *   WS_ENDPOINT: string;               // "ws://localhost:3113/ws"

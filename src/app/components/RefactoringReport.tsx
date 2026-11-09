@@ -340,7 +340,7 @@ const ISSUES: Issue[] = [
     severity: "low",
     category: "design-debt",
     affectedFiles: [
-      "lib/supabaseClient.ts",
+      "lib/authClient.ts",
       "App.tsx (session type casting)",
     ],
     description:
@@ -352,7 +352,7 @@ const ISSUES: Issue[] = [
       "Mock 层应模拟真实 Supabase SDK 的返回类型结构",
       "创建 adapter 层：toAppSession(supabaseSession) / toAppUser(supabaseUser)",
       "App.tsx 中移除 as AppSession 断言，改用 adapter 函数",
-      "或者：保持当前 Mock 结构不变，但在 supabaseClient.ts 中添加明确的 TODO 注释和迁移指南",
+      "或者：保持当前 Mock 结构不变，但在 authClient.ts 中添加明确的 TODO 注释和迁移指南",
     ],
     effort: "M",
     priority: 12,
@@ -810,7 +810,7 @@ export function RefactoringReport() {
                 { source: "App.tsx (module)", target: "error-handler", type: "监听器重复注册", issue: "RF-003" },
                 { source: "useAlertRules", target: "usePersistedList", type: "功能重复实现", issue: "RF-008" },
                 { source: "useHostFileSystem", target: "api-config", type: "配置源不一致", issue: "RF-007" },
-                { source: "supabaseClient", target: "App.tsx", type: "类型断言风险", issue: "RF-012" },
+                { source: "authClient", target: "App.tsx", type: "类型断言风险", issue: "RF-012" },
               ].map((row) => (
                 <tr key={row.issue} className="border-b border-[rgba(0,180,255,0.05)] hover:bg-[rgba(0,212,255,0.03)]">
                   <td className="py-2 px-3 font-mono text-[rgba(0,255,136,0.5)]">{row.source}</td>

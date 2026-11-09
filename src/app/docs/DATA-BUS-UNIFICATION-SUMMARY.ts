@@ -1054,7 +1054,7 @@ export const CHAPTER_8_CHANGE_LOG = {
 // ============================================================
 
 export const SUMMARY = {
-  project: "YYC³ Cloud Intelli-Matrix — 数据逻辑互通修复",
+  project: "YYC³ 言语云枢·智能矩阵 — 数据逻辑互通修复",
   student: "初源",
   mentor: "YYC³ 标准化审计导师",
   date: "2026-04-15",

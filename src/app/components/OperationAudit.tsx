@@ -9,18 +9,37 @@
  * @tags: [tag1],[tag2],[tag3]
  */
 
-import { GlassCard } from "./GlassCard";
-import { useI18n } from "../hooks/useI18n";
-import React, { useState, useMemo, useCallback } from "react";
 import {
-  Search, Download, ChevronLeft, ChevronRight,
-  CheckCircle2, XCircle, AlertTriangle, Clock, RefreshCw, Eye,
-  User, Shield, Database, Activity, FileJson
+  Activity,
+  AlertTriangle,
+  CheckCircle2,
+  ChevronLeft, ChevronRight,
+  Clock,
+  Database,
+  Download,
+  Eye,
+  FileJson,
+  RefreshCw,
+  Search,
+  Shield,
+  User,
+  XCircle
 } from "lucide-react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
-  AreaChart, Area, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, BarChart, Bar, Cell
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis, YAxis
 } from "recharts";
 import { toast } from "sonner";
+import { useI18n } from "../hooks/useI18n";
+import { GlassCard } from "./GlassCard";
 
 interface AuditLog {
   id: string;
@@ -175,12 +194,12 @@ export function OperationAudit() {
   const getPageNumbers = () => {
     const pages: (number | string)[] = [];
     if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {pages.push(i);}
+      for (let i = 1; i <= totalPages; i++) { pages.push(i); }
     } else {
       pages.push(1);
-      if (currentPage > 3) {pages.push("...");}
-      for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {pages.push(i);}
-      if (currentPage < totalPages - 2) {pages.push("...");}
+      if (currentPage > 3) { pages.push("..."); }
+      for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) { pages.push(i); }
+      if (currentPage < totalPages - 2) { pages.push("..."); }
       pages.push(totalPages);
     }
     return pages;
@@ -305,7 +324,7 @@ export function OperationAudit() {
 
         {/* Table */}
         <div className="overflow-x-auto rounded-lg border border-[rgba(0,180,255,0.08)]">
-          <table className="w-full min-w-[700px]">
+          <table className="w-full min-w-700">
             <thead>
               <tr className="bg-[rgba(0,40,80,0.3)]">
                 {[t("audit.colStatus"), t("audit.colAuditId"), t("audit.colTime"), t("audit.colUser"), t("audit.colRole"), t("audit.colAction"), t("audit.colTarget"), t("audit.colIp"), t("audit.colRisk"), ""].map((h) => (
@@ -324,14 +343,13 @@ export function OperationAudit() {
                     <span className="px-1.5 py-0.5 rounded bg-[rgba(0,212,255,0.06)] text-[rgba(0,212,255,0.5)]" style={{ fontSize: "0.65rem" }}>{log.role}</span>
                   </td>
                   <td className="px-3 py-2.5 text-[#c0dcf0]" style={{ fontSize: "0.75rem" }}>{log.action}</td>
-                  <td className="px-3 py-2.5 text-[rgba(0,212,255,0.5)] max-w-[200px] truncate" style={{ fontSize: "0.72rem" }}>{log.target}</td>
+                  <td className="px-3 py-2.5 text-muted max-w-200 truncate text-caption">{log.target}</td>
                   <td className="px-3 py-2.5 text-[rgba(0,212,255,0.4)]" style={{ fontSize: "0.7rem", fontFamily: "monospace" }}>{log.ip}</td>
                   <td className="px-3 py-2.5">
-                    <span className={`px-1.5 py-0.5 rounded ${
-                      log.risk === "low" ? "bg-[rgba(0,255,136,0.1)] text-[#00ff88]" :
-                      log.risk === "medium" ? "bg-[rgba(255,221,0,0.1)] text-[#ffdd00]" :
-                      "bg-[rgba(255,51,102,0.1)] text-[#ff3366]"
-                    }`} style={{ fontSize: "0.62rem" }}>
+                    <span className={`px-1.5 py-0.5 rounded ${log.risk === "low" ? "bg-[rgba(0,255,136,0.1)] text-[#00ff88]" :
+                        log.risk === "medium" ? "bg-[rgba(255,221,0,0.1)] text-[#ffdd00]" :
+                          "bg-[rgba(255,51,102,0.1)] text-[#ff3366]"
+                      }`} style={{ fontSize: "0.62rem" }}>
                       {log.risk === "low" ? t("audit.riskLow") : log.risk === "medium" ? t("audit.riskMedium") : t("audit.riskHigh")}
                     </span>
                   </td>
@@ -374,9 +392,8 @@ export function OperationAudit() {
                 key={i}
                 onClick={() => typeof p === "number" && setCurrentPage(p)}
                 disabled={typeof p === "string"}
-                className={`px-2.5 py-1 rounded transition-all ${
-                  p === currentPage ? "bg-[rgba(0,212,255,0.15)] text-[#00d4ff]" : typeof p === "string" ? "text-[rgba(0,212,255,0.2)] cursor-default" : "text-[rgba(0,212,255,0.4)] hover:text-[#00d4ff]"
-                }`}
+                className={`px-2.5 py-1 rounded transition-all ${p === currentPage ? "bg-[rgba(0,212,255,0.15)] text-[#00d4ff]" : typeof p === "string" ? "text-[rgba(0,212,255,0.2)] cursor-default" : "text-[rgba(0,212,255,0.4)] hover:text-[#00d4ff]"
+                  }`}
                 style={{ fontSize: "0.72rem" }}
               >
                 {p}
@@ -397,7 +414,7 @@ export function OperationAudit() {
       {detailLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-0" onClick={() => setDetailLog(null)}>
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-sm" />
-          <div className="relative w-full max-w-[500px] max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-500 max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-[#e0f0ff]" style={{ fontSize: "1rem" }}>{t("audit.detailTitle")}</h3>
               <button onClick={() => setDetailLog(null)} className="p-1.5 rounded-lg hover:bg-[rgba(0,212,255,0.1)]">

@@ -1,0 +1,145 @@
+// ============================================================
+// YYC³（YanYuCloudCube™ · 注册商标）
+// 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+// 万象归元于云枢 | 深栈智启新纪元
+// All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
+// ============================================================
+// Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
+// ============================================================
+// @Project : 言语云枢·智能矩阵（YYC³ PivotMatrix Ops）
+// @File    : prisma/schema.prisma
+// @Desc    : PostgreSQL 15 主备数据模型 · 用户 / 会话 / 节点 / 告警 / 审计
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PMO_DB_URL")
+}
+
+/// 角色：管理员 / 开发者
+enum UserRole {
+  ADMIN
+  DEVELOPER
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+/// 节点角色，与团队硬件矩阵一一对应
+enum NodeRole {
+  CONTROL // yyc3-22 开发主控
+  STORAGE // yyc3-45 存储与网关
+  INFERENCE // yyc3-n1 / n2 推理计算
+  GATEWAY // yyc3-33 公网入口
+  TEST // yyc3-77 / yyc3-66 测试与冷备
+}
+
+enum NodeStatus {
+  ONLINE
+  DEGRADED
+  OFFLINE
+  MAINTENANCE
+}
+
+enum AlertLevel {
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  name         String
+  passwordHash String     @map("password_hash")
+  role         UserRole   @default(DEVELOPER)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  sessions  Session[]
+  auditLogs AuditLog[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  userAgent String?  @map("user_agent")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Node {
+  id          String     @id @default(uuid()) @db.Uuid
+  code        String     @unique
+  name        String
+  role        NodeRole
+  status      NodeStatus @default(ONLINE)
+  gpuUtil     Float      @default(0) @map("gpu_util")
+  memUtil     Float      @default(0) @map("mem_util")
+  tempCelsius Float      @default(0) @map("temp_celsius")
+  lastSeenAt  DateTime?  @map("last_seen_at")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  alerts AlertRule[]
+
+  @@index([role])
+  @@index([status])
+  @@map("nodes")
+}
+
+model AlertRule {
+  id          String     @id @default(uuid()) @db.Uuid
+  name        String
+  metric      String
+  operator    String
+  threshold   Float
+  level       AlertLevel @default(WARNING)
+  nodeId      String?    @map("node_id") @db.Uuid
+  enabled     Boolean    @default(true)
+  cooldownSec Int        @default(300) @map("cooldown_sec")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  node Node? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+
+  @@index([enabled])
+  @@index([nodeId])
+  @@map("alert_rules")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String?  @map("actor_id") @db.Uuid
+  action    String
+  resource  String
+  detail    Json?
+  ip        String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

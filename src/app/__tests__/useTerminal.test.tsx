@@ -45,7 +45,7 @@ describe("useTerminal", () => {
     it("history 应有欢迎消息", () => {
       const { result } = renderHook(() => useTerminal());
       expect(result.current.history.length).toBe(1);
-      expect(result.current.history[0].output).toContain("YYC³");
+      expect(result.current.history[0].output).toContain("言语云枢·智能矩阵");
     });
 
     it("inputValue 应为空", () => {

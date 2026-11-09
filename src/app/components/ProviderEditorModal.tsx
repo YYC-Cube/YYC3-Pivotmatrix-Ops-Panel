@@ -157,7 +157,7 @@ export function ProviderEditorModal({
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-[520px] mx-4 max-h-[90vh] overflow-y-auto rounded-2xl bg-[rgba(8,20,45,0.98)] backdrop-blur-xl border border-[rgba(0,180,255,0.25)] shadow-[0_20px_80px_rgba(0,0,0,0.6)]">
+      <div className="relative w-full max-w-520 mx-4 max-h-[90vh] overflow-y-auto rounded-2xl bg-[rgba(8,20,45,0.98)] backdrop-blur-xl border border-[rgba(0,180,255,0.25)] shadow-[0_20px_80px_rgba(0,0,0,0.6)]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-4 sticky top-0 bg-[rgba(8,20,45,0.98)] z-10">
           <div className="flex items-center gap-2">

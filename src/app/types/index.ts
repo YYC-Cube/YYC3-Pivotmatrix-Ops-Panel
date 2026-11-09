@@ -12,198 +12,106 @@
  * @note: 消费者 `import { X } from "../types"` 无需任何改动
  */
 
-// ── AI Family (已有独立文件) ──
-export type {
-  MemberPresenceStatus,
-  MemberPersonality,
-  MemberStats,
-  MemberModelBinding,
-  MemberVoiceProfile,
-  FamilyMemberId,
-  UnifiedFamilyMember,
-} from "./family-member";
-
-export type {
-  MessageContentType,
-  MessagePriority,
-  MessageDeliveryStatus,
-  UnifiedFamilyMessage,
-  FamilyConversation,
-} from "./family-message";
-
 // ── Foundation ──
 export type { BaseSeverity } from "./common-types";
 
 // ── Auth ──
-export type { UserRole, AppUser, AppSession, AuthContextValue } from "./auth-types";
+export type { AppSession, AppUser, AuthContextValue, UserRole } from "./auth-types";
 
 // ── Node & Cluster ──
-export type { NodeStatusType, NodeData, NodeStatusRecord } from "./node-types";
 export { toNodeData } from "./node-types";
+export type { NodeData, NodeStatusRecord, NodeStatusType } from "./node-types";
 
 // ── Model & Agent ──
-export type {
-  ModelTier, Model, Agent,
-  InferenceStatus, InferenceLog, ModelStats,
-} from "./model-agent-types";
+export type { Agent, InferenceLog, InferenceStatus, Model, ModelStats, ModelTier } from "./model-agent-types";
 
 // ── WebSocket ──
-export type {
-  ConnectionState, AlertLevel, AlertData,
-  ThroughputPoint, SystemStats, WSMessage, WebSocketDataState,
-} from "./websocket-types";
+export type { AlertData, AlertLevel, ConnectionState, SystemStats, ThroughputPoint, WebSocketDataState, WSMessage } from "./websocket-types";
 
 // ── Network & API ──
 export type {
-  NetworkInterface, NetworkMode, NetworkConfig,
-  TestStatus, ConnectionTestResult, NetworkConfigState,
-  APIEndpoints,
+  APIEndpoints, ConnectionTestResult, NetworkConfig, NetworkConfigState, NetworkInterface, NetworkMode, TestStatus
 } from "./network-types";
 
 // ── Sync ──
-export type {
-  SyncItemType, SyncItem, SyncQueueStats, SyncProcessResult,
-} from "./sync-types";
+export type { SyncItem, SyncItemType, SyncProcessResult, SyncQueueStats } from "./sync-types";
 
 // ── Error ──
-export type {
-  ErrorCategory, ErrorSeverity, AppError, ErrorStats,
-} from "./error-types";
+export type { AppError, ErrorCategory, ErrorSeverity, ErrorStats } from "./error-types";
 
 // ── Layout ──
 export type {
-  Breakpoint, ViewState, ErrorBoundaryLevel,
+  Breakpoint, ErrorBoundaryLevel, ViewState
 } from "./layout-types";
 
 // ── UI Components ──
-export type {
-  ChatMessage, CommandCategory, BeforeInstallPromptEvent,
-  KeyboardShortcut, CommandPaletteItem, RegisteredShortcut,
-  TerminalHistoryEntry, IDEPanelTab,
-  SWStatus, CacheEntry, PWAState,
-} from "./ui-types";
+export type { BeforeInstallPromptEvent, CacheEntry, ChatMessage, CommandCategory, CommandPaletteItem, IDEPanelTab, KeyboardShortcut, PWAState, RegisteredShortcut, SWStatus, TerminalHistoryEntry } from "./ui-types";
 
 // ── Follow-up ──
-export type {
-  FollowUpSeverity, FollowUpStatus,
-  ChainEventType, ChainEvent,
-  FollowUpItem, QuickAction,
-} from "./followup-types";
+export type { ChainEvent, ChainEventType, FollowUpItem, FollowUpSeverity, FollowUpStatus, QuickAction } from "./followup-types";
 
 // ── Operation Center ──
-export type {
-  OperationCategoryType, OperationCategoryMeta, OperationStatus,
-  OperationItem, OperationTemplateItem, OperationLogEntry, LogFilterType,
-} from "./operation-types";
+export type { LogFilterType, OperationCategoryMeta, OperationCategoryType, OperationItem, OperationLogEntry, OperationStatus, OperationTemplateItem } from "./operation-types";
 
 // ── File System & Logs ──
-export type {
-  FileItemType, FileItem, LogLevel, LogEntry,
-  ReportType, ReportFormat, ReportConfig, ReportResult,
-  RecentFile,
-} from "./filesystem-types";
+export type { FileItem, FileItemType, LogEntry, LogLevel, RecentFile, ReportConfig, ReportFormat, ReportResult, ReportType } from "./filesystem-types";
 
 // ── Service Loop ──
-export type {
-  LoopStage, StageStatus, StageResult, LoopRun,
-  DataFlowNodeType, DataFlowEdge,
-  StageMeta, DataFlowNode,
-} from "./service-loop-types";
+export type { DataFlowEdge, DataFlowNode, DataFlowNodeType, LoopRun, LoopStage, StageMeta, StageResult, StageStatus } from "./service-loop-types";
 
 // ── AI Analysis ──
-export type {
-  AnomalyPatternType, PatternSeverity,
-  DetectedPattern, AIRecommendation, AIAnalysisResult,
-} from "./ai-analysis-types";
+export type { AIAnalysisResult, AIRecommendation, AnomalyPatternType, DetectedPattern, PatternSeverity } from "./ai-analysis-types";
 
 // ── i18n ──
-export type { Locale, LocaleInfo, I18nContextValue } from "./i18n-types";
+export type { I18nContextValue, Locale, LocaleInfo } from "./i18n-types";
 
 // ── Model Provider ──
-export type {
-  ModelProviderId, ModelProviderDef, ConfiguredModel,
-  OllamaModel, OllamaTagsResponse,
-} from "./model-provider-types";
+export type { ConfiguredModel, ModelProviderDef, ModelProviderId, OllamaModel, OllamaTagsResponse } from "./model-provider-types";
 
 // ── SDK ──
 export type {
-  SDKConnectionStatus, ChatRole, ChatSession,
-  SDKCapability, SDKUsageStats, SDKProviderCapabilities,
-  SDKChatRequest, SDKChatResponse,
+  ChatRole, ChatSession,
+  SDKCapability, SDKChatRequest, SDKChatResponse, SDKConnectionStatus, SDKProviderCapabilities, SDKUsageStats
 } from "./sdk-types";
 
 // ── Inference ──
-export type {
-  InferenceBackendType, ModelLoadProgress, InferenceConfig,
-  InferenceBackendStatus, GPUDeviceInfo, WebGPUPreset,
-} from "./inference-types";
+export type { GPUDeviceInfo, InferenceBackendStatus, InferenceBackendType, InferenceConfig, ModelLoadProgress, WebGPUPreset } from "./inference-types";
 
 // ── Host File System ──
-export type { HostFileEntry, FileVersion, HostFSState } from "./host-fs-types";
+export type { FileVersion, HostFileEntry, HostFSState } from "./host-fs-types";
 
 // ── Database ──
 export type {
-  DatabaseType, DBConnectionStatus, DBConnection,
-  DBTable, DBColumn, QueryResult, DBBackup,
-  SQLTemplate,
-  ChangeType, EditableCellChange, CommittedChange,
+  ChangeType, CommittedChange, DatabaseType, DBBackup, DBColumn, DBConnection, DBConnectionStatus, DBTable, EditableCellChange, QueryResult, SQLTemplate
 } from "./database-types";
 
 // ── Patrol ──
-export type {
-  PatrolStatus, CheckStatus, PatrolInterval,
-  PatrolCheckItem, PatrolResult, PatrolSchedule,
-} from "./patrol-types";
+export type { CheckStatus, PatrolCheckItem, PatrolInterval, PatrolResult, PatrolSchedule, PatrolStatus } from "./patrol-types";
 
 // ── Security Monitor ──
 export type {
-  SecurityTab, ScanStatus, RiskLevel, VitalRating,
-  CSPResult, CookieResult, SensitiveDataResult,
-  ResourceEntry, PerformanceResult, MemoryResult,
-  WebVital, DeviceInfo, NetworkInfo,
-  BrowserFeature, BrowserInfo,
-  StorageUsage, DataManagementState, SecurityMonitorState,
+  BrowserFeature, BrowserInfo, CookieResult, CSPResult, DataManagementState, DeviceInfo, MemoryResult, NetworkInfo, PerformanceResult, ResourceEntry, RiskLevel, ScanStatus, SecurityMonitorState, SecurityTab, SensitiveDataResult, StorageUsage, VitalRating, WebVital
 } from "./security-types";
 
 // ── Alert Rules ──
-export type {
-  AlertSeverity, AlertMetric, AlertCondition, EscalationLevel,
-  AlertThreshold, EscalationPolicy, AlertRule, AlertEvent,
-  AlertRulesOptions,
-} from "./alert-rules-types";
+export type { AlertCondition, AlertEvent, AlertMetric, AlertRule, AlertRulesOptions, AlertSeverity, AlertThreshold, EscalationLevel, EscalationPolicy } from "./alert-rules-types";
 
 // ── Report Export ──
-export type {
-  ExportReportType, ExportFormat, TimeRange,
-  ReportMetric, PerformanceSnapshot, SecuritySnapshot,
-  ReportData, ReportHistoryEntry,
-} from "./report-export-types";
+export type { ExportFormat, ExportReportType, PerformanceSnapshot, ReportData, ReportHistoryEntry, ReportMetric, SecuritySnapshot, TimeRange } from "./report-export-types";
 
 // ── AI Diagnostic ──
-export type {
-  DiagnosticStatus, PatternType, ConfidenceLevel, ActionPriority,
-  DiagnosticPattern, AnomalyRecord, SuggestedAction, PredictiveForecast,
-  DiagnosticSession, WsNodeSnapshot, DiagnosticsOptions,
-  DiagnosticHistoryEntry, DiagnosticView,
-} from "./diagnostic-types";
+export type { ActionPriority, AnomalyRecord, ConfidenceLevel, DiagnosticHistoryEntry, DiagnosticPattern, DiagnosticSession, DiagnosticsOptions, DiagnosticStatus, DiagnosticView, PatternType, PredictiveForecast, SuggestedAction, WsNodeSnapshot } from "./diagnostic-types";
 
 // ── Storage Infrastructure ──
 export type {
-  StorageType, StorageConfig, StorageStatus,
-  OfflineQueueItem, SyncData, StorageEvent,
-  StoreName, StorageChangeEvent,
+  OfflineQueueItem, StorageChangeEvent, StorageConfig, StorageEvent, StorageStatus, StorageType, StoreName, SyncData
 } from "./storage";
 
 // ── Design System ──
-export type {
-  ColorToken, TypographyToken, SpacingToken, ShadowToken, AnimationToken,
-  StatusDef, ComponentEntry, InteractionSpec,
-  ChapterStatus, ChapterReview, ProjectStats, AcceptanceItem,
-} from "./design-system-types";
+export type { AcceptanceItem, AnimationToken, ChapterReview, ChapterStatus, ColorToken, ComponentEntry, InteractionSpec, ProjectStats, ShadowToken, SpacingToken, StatusDef, TypographyToken } from "./design-system-types";
 
 // ── Dashboard ──
 export type {
-  ModelPerfEntry, ModelDistEntry, RecentOpEntry, RadarEntry,
-  StoredLogEntry, DeployedModel, WifiNetwork, UserRecord,
-  WifiAutoReconnectSettings, FollowUpRecord,
+  DeployedModel, FollowUpRecord, ModelDistEntry, ModelPerfEntry, PredictionEntry, RadarEntry, RecentOpEntry, StoredLogEntry, UserRecord,
+  WifiAutoReconnectSettings, WifiNetwork
 } from "./dashboard-types";

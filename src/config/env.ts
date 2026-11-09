@@ -12,7 +12,6 @@
 import type { AppConfig } from "./types";
 
 function getEnvVar(key: string, defaultValue?: string): string {
-  // @ts-expect-error - Vite 环境变量在运行时注入
   const value = import.meta.env[key];
   if (value === undefined && defaultValue === undefined) {
     throw new Error(`Environment variable ${key} is not defined`);
@@ -33,7 +32,7 @@ function getEnvBoolean(key: string, defaultValue: boolean): boolean {
 export function loadConfig(): AppConfig {
   return {
     app: {
-      name: getEnvVar("VITE_APP_NAME", "YYC³ Cloud Intelli-Matrix"),
+      name: getEnvVar("VITE_APP_NAME", "言语云枢·智能矩阵"),
       version: getEnvVar("VITE_APP_VERSION", "0.0.1"),
       url: getEnvVar("VITE_APP_URL", "http://localhost:3118"),
     },

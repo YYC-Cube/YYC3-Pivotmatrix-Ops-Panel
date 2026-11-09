@@ -209,7 +209,7 @@ export function ThemeCustomizer() {
       {/* ════ Top dropdowns ════ */}
       <div className="flex items-center gap-3 flex-wrap">
         {/* Preset dropdown */}
-        <div className="relative flex-1 min-w-[200px]" ref={presetDropdownRef}>
+        <div className="relative flex-1 min-w-200" ref={presetDropdownRef}>
           <button
             onClick={() => setPresetDropdownOpen(!presetDropdownOpen)}
             className="w-full flex items-center gap-2 px-3 py-2 rounded-xl border border-[rgba(0,180,255,0.15)] bg-[rgba(0,20,40,0.4)] hover:border-[rgba(0,180,255,0.3)] transition-all"

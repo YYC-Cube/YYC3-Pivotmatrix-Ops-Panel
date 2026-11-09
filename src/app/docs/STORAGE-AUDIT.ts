@@ -59,7 +59,7 @@ export interface LocalStorageKey {
 export const LOCALSTORAGE_REGISTRY: LocalStorageKey[] = [
   {
     key: "yyc3_session",
-    module: "lib/supabaseClient.ts",
+    module: "lib/authClient.ts",
     purpose: "认证会话 (AppSession: user + token + expiresAt)",
     maxSize: "~200B",
     writeFrequency: "登录/登出时",
@@ -67,7 +67,7 @@ export const LOCALSTORAGE_REGISTRY: LocalStorageKey[] = [
   },
   {
     key: "yyc3_ghost",
-    module: "lib/supabaseClient.ts",
+    module: "lib/authClient.ts",
     purpose: "幽灵模式标记 ('1' / 删除)",
     maxSize: "1B",
     writeFrequency: "幽灵登录/登出时",
@@ -267,7 +267,7 @@ export const STORAGE_FEATURES: StorageFeatureAudit[] = [
     guideline: "10.1 双层缓存策略 — localStorage 负责轻量配置",
     status: "DONE",
     implementation: "13 个 key 覆盖认证/语言/网络/模型/会话/统计/同步/错误/快照/PWA",
-    files: ["lib/supabaseClient.ts", "hooks/useI18n.ts", "lib/network-utils.ts", "hooks/useModelProvider.ts", "hooks/useBigModelSDK.ts", "lib/backgroundSync.ts", "lib/error-handler.ts", "hooks/useOfflineMode.ts", "hooks/useInstallPrompt.ts"],
+    files: ["lib/authClient.ts", "hooks/useI18n.ts", "lib/network-utils.ts", "hooks/useModelProvider.ts", "hooks/useBigModelSDK.ts", "lib/backgroundSync.ts", "lib/error-handler.ts", "hooks/useOfflineMode.ts", "hooks/useInstallPrompt.ts"],
   },
   {
     feature: "后台同步队列",

@@ -18,15 +18,15 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { testAIConnection, type AIConnectionConfig } from '../../lib/connection-test-engine';
+import { getOllamaTagsUrl } from '../../lib/ollama-url';
 import type {
-  ModelProviderId,
-  ModelProviderDef,
   ConfiguredModel,
+  ModelProviderDef,
+  ModelProviderId,
   OllamaModel,
   OllamaTagsResponse,
 } from '../../types';
-import { getOllamaTagsUrl } from '../../lib/ollama-url';
-import { testAIConnection, type AIConnectionConfig } from '../../lib/connection-test-engine';
 
 // ============================================================
 // 内置服务商定义（规范来源）
@@ -152,9 +152,60 @@ function migrateProviders(): ModelProviderDef[] {
 function migrateModels(): ConfiguredModel[] {
   try {
     const raw = localStorage.getItem(MODELS_KEY);
-    if (raw) { return JSON.parse(raw); }
+    if (raw) {
+      const saved: ConfiguredModel[] = JSON.parse(raw);
+      if (saved.length > 0) { return saved; }
+    }
   } catch { /* ignore */ }
-  return [];
+  return createDefaultModels();
+}
+
+function createDefaultModels(): ConfiguredModel[] {
+  let zhipuKey = "";
+  try {
+    zhipuKey = (import.meta as any).env?.VITE_ZHIPU_API_KEY || "";
+  } catch { /* ssr */ }
+  const now = Date.now();
+  const models: ConfiguredModel[] = [];
+
+  if (zhipuKey) {
+    models.push({
+      id: "default-zhipu-glm4-flash",
+      providerId: "zhipu",
+      providerLabel: "Z.ai",
+      model: "glm-4-flash",
+      apiKey: zhipuKey,
+      baseUrl: "https://open.bigmodel.cn/api/paas/v4",
+      createdAt: now,
+      lastUsed: null,
+      status: "active",
+    });
+    models.push({
+      id: "default-zhipu-glm4-plus",
+      providerId: "zhipu",
+      providerLabel: "Z.ai",
+      model: "glm-4-plus",
+      apiKey: zhipuKey,
+      baseUrl: "https://open.bigmodel.cn/api/paas/v4",
+      createdAt: now,
+      lastUsed: null,
+      status: "active",
+    });
+  }
+
+  models.push({
+    id: "default-ollama",
+    providerId: "ollama",
+    providerLabel: "Ollama",
+    model: "llama3",
+    apiKey: "",
+    baseUrl: "http://localhost:11434",
+    createdAt: now,
+    lastUsed: null,
+    status: "unchecked",
+  });
+
+  return models;
 }
 
 // ============================================================
@@ -224,10 +275,10 @@ export const useProviderSlice = create<ProviderSlice>()(
           // 同步更新已配置模型中的 providerLabel / baseUrl
           configuredModels: updates.label || updates.baseUrl
             ? s.configuredModels.map((m) =>
-                m.providerId === id
-                  ? { ...m, providerLabel: updates.label ?? m.providerLabel, baseUrl: updates.baseUrl ?? m.baseUrl }
-                  : m
-              )
+              m.providerId === id
+                ? { ...m, providerLabel: updates.label ?? m.providerLabel, baseUrl: updates.baseUrl ?? m.baseUrl }
+                : m
+            )
             : s.configuredModels,
         }));
       },
@@ -438,6 +489,7 @@ export const useProviderSlice = create<ProviderSlice>()(
         providers: state.providers,
         configuredModels: state.configuredModels,
       }),
+      skipHydration: true,
     }
   )
 );

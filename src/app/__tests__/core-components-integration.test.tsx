@@ -86,6 +86,12 @@ vi.mock("../hooks/useModelProvider", () => ({
       { id: "gpt-4", name: "GPT-4", isLocal: false },
       { id: "llama3", name: "LLaMA-3", isLocal: true },
     ],
+    configuredModels: [],
+    configuredProviders: [],
+    activeProvider: "openai",
+    isConnected: true,
+    error: null,
+    selectProvider: vi.fn(),
   }),
 }));
 

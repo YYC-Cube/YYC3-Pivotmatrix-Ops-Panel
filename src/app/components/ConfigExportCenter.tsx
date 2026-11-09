@@ -94,7 +94,7 @@ export function ConfigExportCenter() {
       _meta: {
         version: 2,
         exportedAt: new Date().toISOString(),
-        source: "YYC³ Cloud Intelli-Matrix",
+        source: "言语云枢·智能矩阵",
         modules: Array.from(selectedModules),
       },
     };

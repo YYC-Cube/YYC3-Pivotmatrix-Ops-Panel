@@ -1,12 +1,12 @@
 ---
 file: AGENTS.md
-description: AI 代理工作指南 · YYC³ Cloud Intelli-Matrix 代码库协作规范
-author: YanYuCloudCube Team <admin@0379.email>
-version: v1.0.0
+description: AI 代理工作指南 · 言语云枢·智能矩阵（YYC³ PivotMatrix Ops）代码库协作规范
+author: YYC³ Team <admin@0379.email>
+version: v1.1.0
 created: 2026-02-26
-updated: 2026-04-09
+updated: 2026-11-10
 status: stable
-tags: [guide],[ai-agent],[collaboration]
+tags: [guide, ai-agent, collaboration]
 category: guide
 language: en-US
 audience: developers,ai-agents

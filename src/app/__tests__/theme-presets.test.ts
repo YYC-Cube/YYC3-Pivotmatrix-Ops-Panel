@@ -243,7 +243,7 @@ describe("theme-presets", () => {
     });
 
     it("should have correct system name", () => {
-      expect(DEFAULT_BRANDING.systemName).toBe("YYC³ Cloud Intelli-Matrix");
+      expect(DEFAULT_BRANDING.systemName).toBe("言语云枢·智能矩阵");
     });
 
     it("should have correct tagline", () => {

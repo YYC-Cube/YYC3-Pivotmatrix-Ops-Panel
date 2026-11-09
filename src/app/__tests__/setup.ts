@@ -41,6 +41,7 @@ class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Document | Element | null = null;
   readonly rootMargin: string = "";
   readonly thresholds: ReadonlyArray<number> = [];
+  readonly scrollMargin: string = "";
   constructor() {}
   observe() {}
   unobserve() {}

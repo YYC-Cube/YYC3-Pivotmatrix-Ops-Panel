@@ -46,6 +46,14 @@ export interface RadarEntry {
   B: number;
 }
 
+/** 预测数据条目 */
+export interface PredictionEntry {
+  id: string;
+  time: string;
+  actual: number | null;
+  predicted: number | null;
+}
+
 /** 持久化日志条目 */
 export interface StoredLogEntry {
   id: string;

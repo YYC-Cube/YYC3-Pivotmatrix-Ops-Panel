@@ -1,7 +1,7 @@
 ---
 file: SECURITY.md
-description: YYC³ Cloud Intelli-Matrix · 安全策略与漏洞报告
-author: YanYuCloudCube Team
+description: 言语云枢·智能矩阵 · 安全策略与漏洞报告
+author: YYC³ Team
 version: 1.0.0
 created: 2026-02-27
 updated: 2026-02-27
@@ -17,13 +17,21 @@ tags: [security, vulnerability-reporting, best-practices]
 
 ---
 
-# YYC³ Cloud Intelli-Matrix · 安全策略
+# 言语云枢·智能矩阵 · 安全策略
 
 ## 📋 概述
 
-YYC³ Cloud Intelli-Matrix 非常重视安全性。本文档说明了项目的安全实践、漏洞报告流程以及安全相关的注意事项。
+言语云枢·智能矩阵 非常重视安全性。本文档说明了项目的安全实践、漏洞报告流程以及安全相关的注意事项。
 
 **如果您发现安全漏洞，请通过下述方式负责任地报告。**
+
+## 支持版本
+
+| 版本 | 安全更新 | 说明 |
+| ---- | -------- | ---- |
+| 3.6.x | ✅ 支持 | 当前主线 |
+| 3.0.x ~ 3.5.x | ⚠️ 仅高危修复 | 建议升级至 3.6.x |
+| < 3.0.0 | ❌ 不支持 | 请升级 |
 
 ---
 
@@ -35,7 +43,7 @@ YYC³ Cloud Intelli-Matrix 非常重视安全性。本文档说明了项目的�
 |------|------|
 | **加密邮箱** | security@0379.email |
 | **GitHub Security** | 使用 GitHub 的安全功能（如适用于私有仓库） |
-| **项目 Issues** | 在 [GitHub Issues](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues) 提交时标注 `[security]` |
+| **项目 Issues** | 在 [GitHub Issues](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues) 提交时标注 `[security]` |
 
 ### 报告模板
 
@@ -477,14 +485,14 @@ VITE_GHOST_MODE=false
 | 方式 | 信息 |
 |------|------|
 | **加密邮箱** | security@0379.email |
-| **GitHub Issues** | [提交安全 Issue](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues) |
+| **GitHub Issues** | [提交安全 Issue](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues) |
 
 ### 一般咨询
 
 对于非安全问题，请通过常规渠道联系：
 
-- [GitHub Discussions](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/discussions)
-- [项目 Issues](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/issues)
+- [GitHub Discussions](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/discussions)
+- [项目 Issues](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues)
 
 ---
 
@@ -493,6 +501,7 @@ VITE_GHOST_MODE=false
 | 版本 | 日期 | 变更 |
 |------|------|------|
 | v0.1.0 | 2026-02-27 | 初始安全策略 |
+| v1.1.0 | 2026-11-10 | 同步品牌名「言语云枢·智能矩阵」与仓库地址；新增支持版本矩阵；页脚统一为团队标准标尾 |
 
 ---
 
@@ -502,12 +511,11 @@ VITE_GHOST_MODE=false
 
 ---
 
-<div align="center">
-
-### ***YanYuCloudCube***
-
-> ***<security@0379.email>***」
-> 「***安全是团队的责任，也是社区的信任***」
-> 「***Security is the team's responsibility and the community's trust***」
-
-</div>
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:security@0379.email">security@0379.email</a></sub>
+</p>

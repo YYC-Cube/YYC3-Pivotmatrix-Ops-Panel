@@ -1,5 +1,18 @@
 /**
  * @file: vite-env.d.ts
+ * @description: vite-env.d.ts description
+ * @author: YanYuCloudCube Team
+ * @version: v1.0.0
+ * @created: 2026-11-09
+ * @updated: 2026-11-09
+ * @status: active
+ * @tags: [tag1],[tag2],[tag3]
+ */
+
+/// <reference types="vite/client" />
+
+/**
+ * @file: vite-env.d.ts
  * @description: vite-env.d.ts - YYC³ 功能模块
  * @author: YanYuCloudCube Team
  * @version: v1.0.0
@@ -49,9 +62,7 @@ interface ImportMetaEnv {
   readonly VITE_YYC3_STORAGE_PREFIX: string;
   readonly VITE_YYC3_ENABLE_MOCK: string;
   readonly VITE_YYC3_ENABLE_DEBUG: string;
-  readonly VITE_SUPABASE_URL: string;
-  readonly VITE_SUPABASE_ANON_KEY: string;
-  readonly VITE_USE_MOCK_AUTH: string;
+  readonly VITE_AUTH_MODE: string;
   readonly VITE_MOCK_ADMIN_PASSWORD: string;
   readonly VITE_MOCK_DEV_PASSWORD: string;
   readonly MODE: string;
@@ -140,7 +151,7 @@ declare module "dompurify" {
     ALLOWED_ATTR?: string[];
     ADD_ATTR?: string[];
   }
-  
+
   export default class DOMPurify {
     static sanitize(dirty: string, config?: DOMPurifyConfig): string;
     sanitize(dirty: string, config?: DOMPurifyConfig): string;
@@ -156,3 +167,6 @@ declare module "./app/lib/ai-family-hotel.types" {
     messageType?: "text" | "notification" | "escalation" | "action-request" | "decision";
   }
 }
+
+// CSS 副作用导入声明（main.tsx / ide/Panel.tsx 等）
+declare module "*.css";

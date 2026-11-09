@@ -9,28 +9,55 @@
  * @tags: [component]
  */
 
-import React, { useState, useRef, useEffect } from "react";
 import {
-  Search, Bell, ChevronDown, ChevronRight, Menu, X, LogOut, User, Shield, Ghost,
-  Activity, Wrench, Brain, Code2, ShieldCheck,
-  BarChart3, AlertTriangle, Radar,
-  Settings, FolderOpen, RefreshCcw,
-  Sparkles, Cpu,
-  Palette, BookOpen, Paintbrush, Terminal, Monitor,
-  ClipboardList, Users, Cog,
-  BellRing, FileBarChart, BrainCircuit,
-  HardDrive, Database, GitBranch,
+  Activity,
+  AlertTriangle,
+  BarChart3,
+  Bell,
+  BellRing,
+  BookOpen,
+  Brain,
+  BrainCircuit,
+  ChevronDown, ChevronRight,
+  ClipboardList,
+  Code2,
+  Cog,
+  Cpu,
+  Database,
+  FileBarChart,
+  FolderOpen,
+  Ghost,
+  GitBranch,
+  HardDrive,
+  LogOut,
+  Menu,
+  Monitor,
+  Paintbrush,
+  Palette,
+  Radar,
+  RefreshCcw,
+  Search,
+  Settings,
+  Shield,
+  ShieldCheck,
   Smartphone,
+  Sparkles,
+  Terminal,
+  User,
   UserCircle2,
+  Users,
+  Wrench,
+  X,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
-import { useNavigate, useLocation } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { useI18n } from "../hooks/useI18n";
+import { isGhostMode } from "../lib/authClient";
+import type { ConnectionState } from "../types";
 import { ConnectionStatus } from "./ConnectionStatus";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { YYC3Logo } from "./YYC3Logo";
-import { useI18n } from "../hooks/useI18n";
-import { isGhostMode } from "../lib/supabaseClient";
-import type { ConnectionState } from "../types";
 
 /* ── 移动端导航分类 ── */
 interface MobileNavChild {
@@ -48,29 +75,29 @@ const MOBILE_NAV: MobileNavCategory[] = [
   {
     id: "monitor", labelKey: "nav.catMonitor", icon: Activity,
     children: [
-      { key: "nav.dataMonitor", path: "/",           icon: BarChart3 },
-      { key: "nav.followUp",    path: "/follow-up",   icon: AlertTriangle },
-      { key: "nav.patrol",      path: "/patrol",       icon: Radar },
-      { key: "nav.alertRules",  path: "/alerts",       icon: BellRing },
+      { key: "nav.dataMonitor", path: "/", icon: BarChart3 },
+      { key: "nav.followUp", path: "/follow-up", icon: AlertTriangle },
+      { key: "nav.patrol", path: "/patrol", icon: Radar },
+      { key: "nav.alertRules", path: "/alerts", icon: BellRing },
     ],
   },
   {
     id: "ops", labelKey: "nav.catOps", icon: Wrench,
     children: [
-      { key: "nav.operations",   path: "/operations",  icon: RefreshCcw },
-      { key: "nav.fileManager",  path: "/files",        icon: FolderOpen },
-      { key: "nav.hostFiles",    path: "/host-files",   icon: HardDrive },
-      { key: "nav.database",     path: "/database",     icon: Database },
-      { key: "nav.serviceLoop",  path: "/loop",         icon: Settings },
-      { key: "nav.reportExport", path: "/reports",      icon: FileBarChart },
+      { key: "nav.operations", path: "/operations", icon: RefreshCcw },
+      { key: "nav.fileManager", path: "/files", icon: FolderOpen },
+      { key: "nav.hostFiles", path: "/host-files", icon: HardDrive },
+      { key: "nav.database", path: "/database", icon: Database },
+      { key: "nav.serviceLoop", path: "/loop", icon: Settings },
+      { key: "nav.reportExport", path: "/reports", icon: FileBarChart },
     ],
   },
   {
     id: "ai", labelKey: "nav.catAI", icon: Brain,
     children: [
-      { key: "nav.aiDecision",     path: "/ai",            icon: Sparkles },
-      { key: "modelProvider.title", path: "/models",        icon: Cpu },
-      { key: "nav.aiDiagnostics",  path: "/ai-diagnosis",  icon: BrainCircuit },
+      { key: "nav.aiDecision", path: "/ai", icon: Sparkles },
+      { key: "modelProvider.title", path: "/models", icon: Cpu },
+      { key: "nav.aiDiagnostics", path: "/ai-diagnosis", icon: BrainCircuit },
     ],
   },
   {
@@ -83,21 +110,21 @@ const MOBILE_NAV: MobileNavCategory[] = [
     id: "dev", labelKey: "nav.catDev", icon: Code2,
     children: [
       { key: "nav.designSystem", path: "/design-system", icon: Palette },
-      { key: "nav.devGuide",     path: "/dev-guide",     icon: BookOpen },
-      { key: "nav.theme",        path: "/theme",          icon: Paintbrush },
-      { key: "nav.terminal",     path: "/terminal",       icon: Terminal },
-      { key: "nav.ide",          path: "/ide",             icon: Monitor },
-      { key: "nav.refactoring",  path: "/refactoring",    icon: GitBranch },
+      { key: "nav.devGuide", path: "/dev-guide", icon: BookOpen },
+      { key: "nav.theme", path: "/theme", icon: Paintbrush },
+      { key: "nav.terminal", path: "/terminal", icon: Terminal },
+      { key: "nav.ide", path: "/ide", icon: Monitor },
+      { key: "nav.refactoring", path: "/refactoring", icon: GitBranch },
     ],
   },
   {
     id: "admin", labelKey: "nav.catAdmin", icon: ShieldCheck,
     children: [
-      { key: "nav.audit",           path: "/audit",    icon: ClipboardList },
-      { key: "nav.userMgmt",        path: "/users",    icon: Users },
-      { key: "nav.settings",        path: "/settings", icon: Cog },
+      { key: "nav.audit", path: "/audit", icon: ClipboardList },
+      { key: "nav.userMgmt", path: "/users", icon: Users },
+      { key: "nav.settings", path: "/settings", icon: Cog },
       { key: "nav.securityMonitor", path: "/security", icon: ShieldCheck },
-      { key: "nav.pwa",             path: "/pwa",      icon: Smartphone },
+      { key: "nav.pwa", path: "/pwa", icon: Smartphone },
     ],
   },
 ];
@@ -110,7 +137,7 @@ export const navItems = MOBILE_NAV.flatMap((c) =>
 // 找到当前路由所在分类
 function getActiveCategoryId(pathname: string): string {
   for (const cat of MOBILE_NAV) {
-    if (cat.children.some((c) => c.path === pathname)) {return cat.id;}
+    if (cat.children.some((c) => c.path === pathname)) { return cat.id; }
   }
   return "monitor";
 }
@@ -159,8 +186,8 @@ export function TopBar({
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {setUserMenuOpen(false);}
-      if (notifRef.current && !notifRef.current.contains(e.target as Node)) {setNotifOpen(false);}
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) { setUserMenuOpen(false); }
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) { setNotifOpen(false); }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -204,7 +231,7 @@ export function TopBar({
           {!isDesktop && (
             <button
               onClick={onToggleMobileMenu}
-              className="relative p-2 rounded-lg bg-[rgba(0,40,80,0.2)] border border-[rgba(0,180,255,0.08)] hover:border-[rgba(0,212,255,0.25)] transition-all min-w-[40px] min-h-[40px] flex items-center justify-center"
+              className="relative p-2 rounded-lg bg-[rgba(0,40,80,0.2)] border border-[rgba(0,180,255,0.08)] hover:border-[rgba(0,212,255,0.25)] transition-all min-w-40 min-h-10 flex items-center justify-center"
             >
               {mobileMenuOpen
                 ? <X className="w-5 h-5 text-[#00d4ff]" />
@@ -220,11 +247,11 @@ export function TopBar({
               className="text-[#00d4ff] tracking-[0.15em]"
               style={{ fontFamily: "'Orbitron', sans-serif", fontSize: isDesktop ? "0.88rem" : "0.82rem" }}
             >
-              {isDesktop ? "CP-IM" : "YYC³"}
+              {isDesktop ? "PIVOTMATRIX" : "YYC³"}
             </span>
             {isDesktop && (
               <span className="text-[rgba(0,212,255,0.2)] hidden xl:inline" style={{ fontSize: "0.55rem", letterSpacing: "0.06em" }}>
-                v3.2
+                v3.6
               </span>
             )}
           </div>
@@ -296,7 +323,7 @@ export function TopBar({
           {isDesktop && onToggleTerminal && (
             <button
               onClick={onToggleTerminal}
-              className="p-1.5 rounded-lg hover:bg-[rgba(0,212,255,0.05)] transition-all min-w-[36px] min-h-[36px] flex items-center justify-center group"
+              className="p-1.5 rounded-lg hover:bg-[rgba(0,212,255,0.05)] transition-all min-w-9 min-h-9 flex items-center justify-center group"
               title="集成终端 (Ctrl+`)"
             >
               <Terminal className="w-4 h-4 text-[rgba(0,212,255,0.35)] group-hover:text-[rgba(0,212,255,0.7)] transition-colors" />
@@ -307,7 +334,7 @@ export function TopBar({
           <div className="relative" ref={notifRef}>
             <button
               onClick={() => { setNotifOpen(!notifOpen); setUserMenuOpen(false); }}
-              className="relative p-1.5 rounded-lg hover:bg-[rgba(0,212,255,0.05)] transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
+              className="relative p-1.5 rounded-lg hover:bg-[rgba(0,212,255,0.05)] transition-all min-w-9 min-h-9 flex items-center justify-center"
             >
               <Bell className="w-4 h-4 text-[rgba(0,212,255,0.45)]" />
               <span
@@ -358,10 +385,9 @@ export function TopBar({
                       { msg: "LLaMA-70B 部署完成", time: t("common.minutesAgo", { n: 15 }), type: "success" },
                       { msg: "存储集群 C2 容量预警 (85%)", time: t("common.hoursAgo", { n: 1 }), type: "error" },
                     ].map((n, i) => (
-                      <div key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[rgba(0,180,255,0.04)] cursor-pointer mb-0.5 transition-colors min-h-[48px]">
-                        <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
-                          n.type === "warn" ? "bg-[#ffdd00]" : n.type === "success" ? "bg-[#00ff88]" : "bg-[#ff3366]"
-                        }`} />
+                      <div key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-[rgba(0,180,255,0.04)] cursor-pointer mb-0.5 transition-colors min-h-12">
+                        <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.type === "warn" ? "bg-[#ffdd00]" : n.type === "success" ? "bg-[#00ff88]" : "bg-[#ff3366]"
+                          }`} />
                         <div className="flex-1 min-w-0">
                           <p className="text-[#c0dcf0]" style={{ fontSize: "0.78rem" }}>{n.msg}</p>
                           <p className="text-[rgba(0,212,255,0.3)]" style={{ fontSize: "0.62rem" }}>{n.time}</p>
@@ -383,9 +409,8 @@ export function TopBar({
             <button
               data-testid="user-avatar-btn"
               onClick={() => { setUserMenuOpen(!userMenuOpen); setNotifOpen(false); }}
-              className={`flex items-center gap-1.5 rounded-lg transition-all min-h-[36px] px-1.5 ${
-                userMenuOpen ? "bg-[rgba(0,212,255,0.06)]" : "hover:bg-[rgba(0,212,255,0.04)]"
-              }`}
+              className={`flex items-center gap-1.5 rounded-lg transition-all min-h-9 px-1.5 ${userMenuOpen ? "bg-[rgba(0,212,255,0.06)]" : "hover:bg-[rgba(0,212,255,0.04)]"
+                }`}
             >
               <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#00d4ff] to-[#7b2ff7] flex items-center justify-center">
                 <span data-testid="user-initials" className="text-white" style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.5rem" }}>{initials}</span>
@@ -526,7 +551,7 @@ export function TopBar({
                       <button
                         onClick={() => setExpandedCatId(isExpanded ? null : cat.id)}
                         className={`
-                          w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all min-h-[44px]
+                          w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all min-h-11
                           ${hasActive
                             ? "text-[#00d4ff]"
                             : "text-[rgba(0,212,255,0.4)]"
@@ -568,7 +593,7 @@ export function TopBar({
                                       onToggleMobileMenu();
                                     }}
                                     className={`
-                                      w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all min-h-[44px] my-0.5
+                                      w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all min-h-11 my-0.5
                                       ${isActive
                                         ? "bg-[rgba(0,212,255,0.1)] text-[#00d4ff] border border-[rgba(0,212,255,0.15)]"
                                         : "text-[rgba(0,212,255,0.4)] active:bg-[rgba(0,212,255,0.04)] border border-transparent"
@@ -601,7 +626,7 @@ export function TopBar({
                 </div>
                 <button
                   onClick={() => { onToggleMobileMenu(); onLogout(); }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#ff3366] active:bg-[rgba(255,51,102,0.06)] transition-all min-h-[44px]"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#ff3366] active:bg-[rgba(255,51,102,0.06)] transition-all min-h-11"
                   style={{ fontSize: "0.82rem" }}
                 >
                   <LogOut className="w-4 h-4" />

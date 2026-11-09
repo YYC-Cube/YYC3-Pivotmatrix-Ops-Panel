@@ -9,10 +9,12 @@
  * @tags: [component]
  */
 
-import React from "react";
-import { useNavigate } from "react-router";
-import { AlertTriangle, XCircle, ChevronRight,
+import {
+  AlertTriangle,
+  ChevronRight,
+  XCircle,
 } from "lucide-react";
+import { useNavigate } from "react-router";
 import { useAlerts } from "../stores/global-store";
 
 interface AlertBannerProps {
@@ -27,7 +29,7 @@ export function AlertBanner({ compact = false }: AlertBannerProps) {
   const errorCount = followUps.filter((f) => f.severity === "error").length;
   const warningCount = followUps.filter((f) => f.severity === "warning").length;
   const activeCount = followUps.filter((f) => f.status === "active").length;
-  
+
   const latestCritical = followUps
     .filter((f) => f.severity === "critical" || f.severity === "error")
     .sort((a, b) => b.timestamp - a.timestamp)[0];
@@ -49,8 +51,8 @@ export function AlertBanner({ compact = false }: AlertBannerProps) {
         ${hasCritical
           ? "bg-[rgba(255,51,102,0.04)] border border-[rgba(255,51,102,0.2)] hover:border-[rgba(255,51,102,0.4)] hover:shadow-[0_0_25px_rgba(255,51,102,0.08)]"
           : hasWarnings
-          ? "bg-[rgba(255,170,0,0.04)] border border-[rgba(255,170,0,0.15)] hover:border-[rgba(255,170,0,0.3)]"
-          : "bg-[rgba(0,212,255,0.03)] border border-[rgba(0,180,255,0.1)] hover:border-[rgba(0,180,255,0.25)]"
+            ? "bg-[rgba(255,170,0,0.04)] border border-[rgba(255,170,0,0.15)] hover:border-[rgba(255,170,0,0.3)]"
+            : "bg-[rgba(0,212,255,0.03)] border border-[rgba(0,180,255,0.1)] hover:border-[rgba(0,180,255,0.25)]"
         }
       `}
     >
@@ -73,41 +75,21 @@ export function AlertBanner({ compact = false }: AlertBannerProps) {
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[#e0f0ff]" style={{ fontSize: "0.78rem" }}>
-              {latestCritical?.title || `${followUps.length} 条告警待处理`}
-            </span>
-            {latestCritical?.metric && (
-              <span
-                className="px-1.5 py-0.5 rounded"
-                style={{
-                  fontSize: "0.58rem",
-                  backgroundColor: "rgba(255,51,102,0.12)",
-                  color: "#ff3366",
-                }}
-              >
-                {latestCritical.metric}
-              </span>
+            {latestCritical?.source && (
+              <span className="badge-critical text-micro">{latestCritical.source}</span>
             )}
           </div>
           {!compact && (
-            <div className="flex items-center gap-3 mt-0.5">
-              <span className="text-[rgba(0,212,255,0.4)]" style={{ fontSize: "0.68rem" }}>
-                {followUps.length} 条告警 · {activeCount} 活跃
-              </span>
+            <div className="flex items-center gap-3 mt-0.5 text-muted text-caption">
+              {followUps.length} 条告警 · {activeCount} 活跃
               {criticalCount > 0 && (
-                <span className="text-[#ff3366]" style={{ fontSize: "0.62rem" }}>
-                  {criticalCount} 严重
-                </span>
+                <span className="text-destructive text-micro">{criticalCount} 严重</span>
               )}
               {errorCount > 0 && (
-                <span className="text-[#ff6600]" style={{ fontSize: "0.62rem" }}>
-                  {errorCount} 错误
-                </span>
+                <span className="text-warning text-micro">{errorCount} 错误</span>
               )}
               {warningCount > 0 && (
-                <span className="text-[#ffaa00]" style={{ fontSize: "0.62rem" }}>
-                  {warningCount} 警告
-                </span>
+                <span className="text-warning text-micro">{warningCount} 警告</span>
               )}
             </div>
           )}
@@ -123,6 +105,6 @@ export function AlertBanner({ compact = false }: AlertBannerProps) {
           <ChevronRight className="w-4 h-4 text-[rgba(0,212,255,0.4)] group-hover:text-[#00d4ff] group-hover:translate-x-0.5 transition-all" />
         </div>
       </div>
-    </div>
+    </div >
   );
 }

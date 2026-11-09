@@ -119,7 +119,7 @@ function SecurityTabContent({ state, t }: { state: ReturnType<typeof useSecurity
           {csp.directives.map((d) => (
             <div key={d.name} className="flex items-center gap-2" style={{ fontSize: "0.75rem" }}>
               {statusIcon(d.status)}
-              <span className="text-[rgba(0,212,255,0.6)] min-w-[100px]">{d.name}</span>
+              <span className="text-muted min-w-100">{d.name}</span>
               <span className="text-[rgba(224,240,255,0.5)] truncate">{d.value}</span>
             </div>
           ))}
@@ -630,7 +630,7 @@ export function SecurityMonitor() {
   const { activeTab, setActiveTab, scanStatus, startScan, lastScanTime, overallScore, overallRisk } = state;
 
   return (
-    <div className="space-y-4 max-w-[1400px] mx-auto">
+    <div className="space-y-4 max-w-1400 mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>

@@ -12,8 +12,9 @@
  * v4 migration: strip theme/locale/sidebarCollapsed from persisted state
  */
 
+import React from 'react';
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { useShallow } from 'zustand/shallow';
 import type {
   ChatSession,
@@ -21,7 +22,6 @@ import type {
   FollowUpRecord,
   FollowUpSeverity,
   FollowUpStatus,
-  DBConnection,
 } from '../types';
 
 // ============================================================
@@ -158,8 +158,8 @@ export const useChat = () => useGlobalStore(useShallow((state) => ({
 // 聚合选择器 — 从 Slice 读取
 // ============================================================
 
-import { useFollowUpSlice } from '../store/slices/follow-up-slice';
 import { useDbConnSlice } from '../store/slices/db-conn-slice';
+import { useFollowUpSlice } from '../store/slices/follow-up-slice';
 
 /** 从 follow-up-slice 聚合读取告警数据 + 暴露操作方法 */
 export const useAlerts = () => {
@@ -170,71 +170,67 @@ export const useAlerts = () => {
     removeFollowUp: s.removeFollowUp,
   })));
 
-  const items: FollowUpItem[] = slice.followUps.map((fu) => ({
-    id: fu.id,
-    title: fu.taskName,
-    severity: (fu.priority === "critical" ? "critical" : fu.priority === "high" ? "error" : "warning") as FollowUpSeverity,
-    status: (fu.status === "completed" ? "resolved" : fu.status === "cancelled" ? "ignored" : "active") as FollowUpStatus,
-    source: fu.category,
-    timestamp: fu.createdAt,
-    chain: [],
-    assignee: fu.assigneeName,
-  }));
+  return React.useMemo(() => {
+    const items = slice.followUps.map((fu) => ({
+      id: fu.id,
+      title: fu.taskName,
+      severity: (fu.priority === "critical" ? "critical" : fu.priority === "high" ? "error" : "warning") as FollowUpSeverity,
+      status: (fu.status === "completed" ? "resolved" : fu.status === "cancelled" ? "ignored" : "active") as FollowUpStatus,
+      source: fu.category,
+      timestamp: fu.createdAt,
+      chain: [],
+      assignee: fu.assigneeName,
+    }));
 
-  return {
-    followUps: items,
-    addFollowUp: (item: FollowUpItem) => {
-      slice.addFollowUp({
-        taskId: item.id,
-        taskName: item.title,
-        assigneeName: item.assignee ?? "",
-        priority: item.severity === "critical" ? "critical" : item.severity === "error" ? "high" : "medium",
-        status: "pending",
-        dueDate: Date.now() + 86400000,
-        notes: "",
-        category: "maintenance",
-        assignee: "",
-        updatedAt: Date.now(),
-      });
-    },
-    updateFollowUp: (id: string, updates: Partial<FollowUpItem>) => {
-      const mapped: Partial<FollowUpRecord> = { updatedAt: Date.now() };
-      if (updates.status) {
-        mapped.status = ({
-          active: "pending",
-          investigating: "in_progress",
-          resolved: "completed",
-          ignored: "cancelled",
-        } as Record<string, FollowUpRecord["status"]>)[updates.status] ?? "pending";
-      }
-      if (updates.severity) {
-        mapped.priority = ({
-          critical: "critical",
-          error: "high",
-          warning: "medium",
-        } as Record<string, FollowUpRecord["priority"]>)[updates.severity] ?? "medium";
-      }
-      if (updates.title) { mapped.taskName = updates.title; }
-      if (updates.assignee) { mapped.assigneeName = updates.assignee; }
-      slice.updateFollowUp(id, mapped);
-    },
-    removeFollowUp: slice.removeFollowUp,
-    clearFollowUps: () => {
-      slice.followUps.forEach((fu) => slice.removeFollowUp(fu.id));
-    },
-  };
+    return {
+      followUps: items,
+      addFollowUp: (item: FollowUpItem) => {
+        slice.addFollowUp({
+          taskId: item.id,
+          taskName: item.title,
+          assigneeName: item.assignee ?? "",
+          priority: item.severity === "critical" ? "critical" : item.severity === "error" ? "high" : "medium",
+          status: "pending",
+          dueDate: Date.now() + 86400000,
+          notes: "",
+          category: "maintenance",
+          assignee: "",
+          updatedAt: Date.now(),
+        });
+      },
+      updateFollowUp: (id: string, updates: Partial<FollowUpItem>) => {
+        const mapped: Partial<FollowUpRecord> = { updatedAt: Date.now() };
+        if (updates.status) {
+          mapped.status = ({
+            active: "pending",
+            investigating: "in_progress",
+            resolved: "completed",
+            ignored: "cancelled",
+          } as Record<string, FollowUpRecord["status"]>)[updates.status] ?? "pending";
+        }
+        if (updates.severity) {
+          mapped.priority = ({
+            critical: "critical",
+            error: "high",
+            warning: "medium",
+          } as Record<string, FollowUpRecord["priority"]>)[updates.severity] ?? "medium";
+        }
+        if (updates.title) { mapped.taskName = updates.title; }
+        if (updates.assignee) { mapped.assigneeName = updates.assignee; }
+        slice.updateFollowUp(id, mapped);
+      },
+      removeFollowUp: slice.removeFollowUp,
+      clearFollowUps: () => {
+        slice.followUps.forEach((fu) => slice.removeFollowUp(fu.id));
+      },
+    };
+  }, [slice.followUps, slice.addFollowUp, slice.updateFollowUp, slice.removeFollowUp]);
 };
 
 /** 从 db-conn-slice 聚合读取数据库连接数据 */
 export const useDatabase = () => {
   return useDbConnSlice(useShallow((state) => ({
     connections: state.connections,
-    activeConnectionId: null as string | null,
-    setConnections: (_connections: DBConnection[]) => {},
-    addConnection: (_conn: DBConnection) => {},
-    updateConnection: (_id: string, _updates: Partial<DBConnection>) => {},
-    removeConnection: (_id: string) => {},
-    setActiveConnection: (_id: string | null) => {},
   })));
 };
 

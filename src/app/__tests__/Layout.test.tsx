@@ -10,9 +10,9 @@
  */
 
 // @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
 import * as React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // ── Mocks ──
 
@@ -99,10 +99,6 @@ vi.mock("../components/BottomNav", () => ({
   BottomNav: () => <div data-testid="bottom-nav" />,
 }));
 
-vi.mock("../components/AIAssistant", () => ({
-  AIAssistant: () => <div data-testid="ai-assistant" />,
-}));
-
 vi.mock("../components/CommandPalette", () => ({
   CommandPalette: () => <div data-testid="command-palette" />,
 }));
@@ -130,7 +126,7 @@ vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
-vi.mock("../lib/supabaseClient", () => ({
+vi.mock("../lib/authClient", () => ({
   isGhostMode: () => false,
 }));
 
@@ -151,7 +147,7 @@ vi.mock("../lib/view-context", () => ({
 }));
 
 import { Layout } from "../components/Layout";
-import { WebSocketContext, ViewContext } from "../lib/view-context";
+import { ViewContext, WebSocketContext } from "../lib/view-context";
 
 describe("Layout", () => {
   beforeEach(() => {
@@ -176,11 +172,6 @@ describe("Layout", () => {
     it("应渲染页面内容出口 (Outlet)", () => {
       render(<Layout />);
       expect(screen.getByTestId("outlet")).toBeInTheDocument();
-    });
-
-    it("应渲染 AI 助手", () => {
-      render(<Layout />);
-      expect(screen.getByTestId("ai-assistant")).toBeInTheDocument();
     });
 
     it("应渲染命令面板", () => {

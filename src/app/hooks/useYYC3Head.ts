@@ -17,7 +17,7 @@ export function useYYC3Head() {
     // ----------------------------------------------------------
     // 页面标题
     // ----------------------------------------------------------
-    document.title = "YYC³ Cloud Intelli-Matrix · 数据看盘";
+    document.title = "言语云枢·智能矩阵";
 
     // ----------------------------------------------------------
     // 辅助: 创建或更新 <link> 标签
@@ -82,14 +82,15 @@ export function useYYC3Head() {
     upsertMeta("theme-color", "#060e1f");
     upsertMeta("apple-mobile-web-app-status-bar-style", "black-translucent");
     upsertMeta("apple-mobile-web-app-capable", "yes");
-    upsertMeta("apple-mobile-web-app-title", "YYC³ Cloud");
+    upsertMeta("apple-mobile-web-app-title", "言语云枢·智能矩阵");
 
     // ----------------------------------------------------------
     // SEO / OG 基础 (本地系统用不上, 但规范化)
     // ----------------------------------------------------------
-    upsertMeta("description", "YYC³ Cloud Intelli-Matrix — 本地多端推理矩阵数据库数据看盘 — M4 Max + iMac + NAS 集群实时监控");
-    upsertMeta("og:title", "YYC³ Cloud Intelli-Matrix");
-    upsertMeta("og:description", "本地闭环多端推理矩阵数据看盘系统");
+    upsertMeta("description", "言语云枢·智能矩阵（YYC³ PivotMatrix Ops）— 异构算力矩阵统一运维面板，M4 Max + DGX + NAS + ECS 多节点实时监控");
+    upsertMeta("og:site_name", "言语云枢·智能矩阵");
+    upsertMeta("og:title", "言语云枢·智能矩阵 | YYC³ PivotMatrix Ops");
+    upsertMeta("og:description", "异构算力矩阵统一运维面板 — 监控、巡检、告警、审计、工单闭环");
     upsertMeta("og:image", icons.webAppChrome512);
     upsertMeta("og:type", "website");
 

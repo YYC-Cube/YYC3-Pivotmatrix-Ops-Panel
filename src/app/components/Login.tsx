@@ -9,9 +9,9 @@
  * @tags: [component]
  */
 
-import React, { useState, useCallback } from "react";
-import { Lock, Mail, Eye, EyeOff, AlertCircle, Zap, Ghost } from "lucide-react";
-import { supabase } from "../lib/supabaseClient";
+import { AlertCircle, Eye, EyeOff, Ghost, Lock, Mail, Zap } from "lucide-react";
+import React, { useCallback, useState } from "react";
+import { auth } from "../lib/authClient";
 import { YYC3Logo } from "./YYC3Logo";
 
 interface LoginProps {
@@ -34,7 +34,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
     setLoading(true);
 
     try {
-      const { data, error: authError } = await supabase.auth.signInWithPassword({
+      const { data, error: authError } = await auth.signInWithPassword({
         email,
         password,
       });
@@ -56,7 +56,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
   };
 
   const handleGhostLogin = useCallback(() => {
-    if (!onGhostLogin || ghostActivating) {return;}
+    if (!onGhostLogin || ghostActivating) { return; }
     setGhostActivating(true);
     setError("");
     // Brief visual delay for the activation effect
@@ -78,9 +78,9 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
           `,
           backgroundSize: "60px 60px",
         }} />
-        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full opacity-[0.08]"
+        <div className="absolute top-[-20%] right-[-10%] w-150 h-150 rounded-full opacity-[0.08]"
           style={{ background: "radial-gradient(circle, #00d4ff, transparent 70%)" }} />
-        <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-[0.06]"
+        <div className="absolute bottom-[-20%] left-[-10%] w-125 h-125 rounded-full opacity-[0.06]"
           style={{ background: "radial-gradient(circle, #7b2ff7, transparent 70%)" }} />
       </div>
 
@@ -93,13 +93,13 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
             <span className="text-[rgba(0,212,255,0.7)] tracking-[0.3em]" style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.85rem" }}>
               GHOST MODE
             </span>
-            <div className="w-32 h-0.5 rounded-full bg-gradient-to-r from-transparent via-[#00d4ff] to-transparent animate-pulse" />
+            <div className="w-32 h-0.5 rounded-full bg-linear-to-r from-transparent via-[#00d4ff] to-transparent animate-pulse" />
           </div>
         </div>
       )}
 
       {/* Login Card */}
-      <div className="relative z-10 w-full max-w-[420px] mx-4">
+      <div className="relative z-10 w-full max-w-420 mx-4">
         <div className="rounded-2xl bg-[rgba(8,25,55,0.7)] backdrop-blur-2xl border border-[rgba(0,180,255,0.15)] shadow-[0_0_60px_rgba(0,180,255,0.08)] p-8 md:p-10">
 
           {/* Logo & Title */}
@@ -107,19 +107,19 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
             <div className="flex justify-center mb-4">
               <YYC3Logo size="xl" glow showStatus={false} className="shadow-[0_0_30px_rgba(0,180,255,0.4)]" />
             </div>
-            <h1 
-              className="text-[#00d4ff] tracking-[0.3em] mb-1" 
+            <h1
+              className="text-[#00d4ff] tracking-[0.3em] mb-1"
               style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "1.4rem" }}
               data-testid="login-title"
             >
-              YYC³ CP-IM
+              YYC³ PIVOTMATRIX
             </h1>
-            <p 
-              className="text-[rgba(0,212,255,0.4)]" 
+            <p
+              className="text-[rgba(0,212,255,0.4)]"
               style={{ fontSize: "0.75rem", letterSpacing: "0.15em" }}
               data-testid="login-subtitle"
             >
-              Cloud Intelli-Matrix · 数据看盘
+              言语云枢·智能矩阵 · 异构算力运维
             </p>
           </div>
 
@@ -188,7 +188,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
               type="submit"
               disabled={loading}
               data-testid="login-submit-button"
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#0066ff] text-white transition-all hover:shadow-[0_0_25px_rgba(0,180,255,0.4)] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden min-h-[48px]"
+              className="w-full py-3 rounded-xl btn-gradient-primary relative overflow-hidden min-h-12"
               style={{ fontSize: "0.9rem", letterSpacing: "0.1em" }}
             >
               {loading ? (
@@ -217,7 +217,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
               disabled={ghostActivating}
               onMouseEnter={() => setGhostHover(true)}
               onMouseLeave={() => setGhostHover(false)}
-              className="group w-full relative overflow-hidden rounded-xl transition-all duration-300 min-h-[48px]"
+              className="group w-full relative overflow-hidden rounded-xl transition-all duration-300 min-h-12"
               style={{
                 background: ghostHover
                   ? "linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(123,47,247,0.08) 100%)"
@@ -242,7 +242,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
 
               <div className="relative flex items-center justify-center gap-2.5 py-3 px-4">
                 <Ghost
-                  className="w-[18px] h-[18px] transition-all duration-300"
+                  className="w-4.5 h-4.5 transition-all duration-300"
                   style={{
                     color: ghostHover ? "#00d4ff" : "rgba(0,212,255,0.3)",
                     filter: ghostHover ? "drop-shadow(0 0 8px rgba(0,212,255,0.5))" : "none",

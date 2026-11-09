@@ -595,7 +595,7 @@ export function UnifiedSettingsPanel() {
               <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#0066ff] flex items-center justify-center">
                 <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-white">YYC³ Cloud Intelli-Matrix</h3>
+              <h3 className="text-xl font-bold text-white">言语云枢·智能矩阵</h3>
               <p className="text-[rgba(0,180,255,0.6)] text-sm mt-1">v1.0.0</p>
             </div>
 

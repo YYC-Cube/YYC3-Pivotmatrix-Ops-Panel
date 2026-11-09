@@ -77,7 +77,7 @@ export const HA_TEST_CASES: HATestCase[] = [
     testMethod: "Mock supabase.auth.getSession() 超时 → 验证 Ghost 按钮 → 验证角色 developer",
     priority: "P0",
     status: "IMPLEMENTED",
-    relatedFiles: ["App.tsx", "Login.tsx", "lib/supabaseClient.ts"],
+    relatedFiles: ["App.tsx", "Login.tsx", "lib/authClient.ts"],
   },
   {
     id: "HA-AUTH-002",
@@ -88,7 +88,7 @@ export const HA_TEST_CASES: HATestCase[] = [
     testMethod: "模拟 expiresAt < Date.now() → 验证状态重置",
     priority: "P0",
     status: "IMPLEMENTED",
-    relatedFiles: ["App.tsx", "lib/supabaseClient.ts"],
+    relatedFiles: ["App.tsx", "lib/authClient.ts"],
   },
   {
     id: "HA-AUTH-003",

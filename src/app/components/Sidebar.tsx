@@ -9,26 +9,44 @@
  * @tags: [component]
  */
 
-import * as React from "react";
-import { useState, useRef, useEffect, useCallback } from "react";
 import {
-  Activity, Wrench, Brain, Code2, ShieldCheck,
+  Activity,
+  AlertTriangle,
+  BarChart3,
+  BellRing,
+  BookOpen,
+  BrainCircuit,
   ChevronLeft, ChevronRight,
-  BarChart3, AlertTriangle, Radar,
-  Settings as SettingsIcon, FolderOpen, RefreshCcw,
-  Sparkles, Cpu, House,
-  Palette, BookOpen, Paintbrush, Terminal, Monitor,
-  ClipboardList, Users, Cog,
-  BellRing, FileBarChart, BrainCircuit,
-  HardDrive, Database, GitBranch,
-  Smartphone, Package, Gauge, ServerCog,
+  ClipboardList,
+  Cog,
+  Cpu,
+  Database,
+  FileBarChart,
+  FolderOpen,
+  Gauge,
+  GitBranch,
+  HardDrive,
   Layers,
-  UserCircle2,
+  Monitor,
+  Package,
+  Paintbrush,
+  Palette,
+  Radar,
+  RefreshCcw,
+  ServerCog,
+  Settings2,
+  Settings as SettingsIcon,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Terminal,
+  Users,
+  Wrench,
   Zap,
-  MessageCircle, Share2, Music, TrendingUp, Phone, Gamepad2, Mic, MessageSquare, FileText, Trophy, Settings2,
-  Building2, Radio,
 } from "lucide-react";
-import { useNavigate, useLocation } from "react-router";
+import * as React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { useI18n } from "../hooks/useI18n";
 import { YYC3Logo } from "./YYC3Logo";
 
@@ -48,15 +66,27 @@ interface NavCategory {
 
 const NAV_CATEGORIES: NavCategory[] = [
   {
+    id: "devices",
+    labelKey: "nav.catDevices",
+    icon: Monitor,
+    children: [
+      { key: "nav.dashboard", path: "/", icon: BarChart3 },
+      { key: "nav.connectionMonitor", path: "/connection-monitor", icon: Zap },
+      { key: "nav.hostFiles", path: "/host-files", icon: HardDrive },
+      { key: "nav.connectionTest", path: "/connection-test", icon: Zap },
+      { key: "nav.performance", path: "/performance", icon: Gauge },
+    ],
+  },
+  {
     id: "monitor",
     labelKey: "nav.catMonitor",
     icon: Activity,
     children: [
-      { key: "nav.dataMonitor", path: "/",           icon: BarChart3 },
-      { key: "nav.followUp",    path: "/follow-up",   icon: AlertTriangle },
+      { key: "nav.followUp", path: "/follow-up", icon: AlertTriangle },
       { key: "nav.followUpManager", path: "/follow-up-manager", icon: ClipboardList },
-      { key: "nav.patrol",      path: "/patrol",       icon: Radar },
-      { key: "nav.alertRules",  path: "/alerts",       icon: BellRing },
+      { key: "nav.patrol", path: "/patrol", icon: Radar },
+      { key: "nav.alertRules", path: "/alerts", icon: BellRing },
+      { key: "nav.securityMonitor", path: "/security", icon: ShieldCheck },
     ],
   },
   {
@@ -64,66 +94,26 @@ const NAV_CATEGORIES: NavCategory[] = [
     labelKey: "nav.catOps",
     icon: Wrench,
     children: [
-      { key: "nav.operations",  path: "/operations",  icon: RefreshCcw },
-      { key: "nav.fileManager", path: "/files",        icon: FolderOpen },
-      { key: "nav.hostFiles",   path: "/host-files",   icon: HardDrive },
-      { key: "nav.database",    path: "/database",     icon: Database },
-      { key: "nav.dbConnections", path: "/db-connections", icon: Database },
-      { key: "nav.connectionTest", path: "/connection-test", icon: Zap },
-      { key: "nav.serviceLoop", path: "/loop",         icon: SettingsIcon },
-      { key: "nav.reportExport", path: "/reports",     icon: FileBarChart },
+      { key: "nav.operations", path: "/operations", icon: RefreshCcw },
+      { key: "nav.terminal", path: "/terminal", icon: Terminal },
+      { key: "nav.fileManager", path: "/files", icon: FolderOpen },
+      { key: "nav.serviceLoop", path: "/loop", icon: SettingsIcon },
+      { key: "nav.reportExport", path: "/reports", icon: FileBarChart },
       { key: "nav.exportCenter", path: "/export-center", icon: Package },
+      { key: "nav.database", path: "/database", icon: Database },
+      { key: "nav.dbConnections", path: "/db-connections", icon: Database },
     ],
   },
   {
-    id: "ai",
-    labelKey: "nav.catAI",
-    icon: Brain,
+    id: "gateway",
+    labelKey: "nav.catGateway",
+    icon: Layers,
     children: [
-      { key: "nav.aiDecision",      path: "/ai",            icon: Sparkles },
-      { key: "modelProvider.title",  path: "/models",        icon: Cpu },
-      { key: "nav.aiDiagnostics",    path: "/ai-diagnosis",  icon: BrainCircuit },
-      { key: "nav.sdkChat",          path: "/sdk-chat",       icon: MessageCircle },
-    ],
-  },
-  {
-    id: "ai-family",
-    labelKey: "nav.catAIFamily",
-    icon: UserCircle2,
-    children: [
-      { key: "nav.aiFamily",       path: "/ai-family",        icon: UserCircle2 },
-      { key: "nav.aiFamilyHome",  path: "/ai-family/home",   icon: House },
-      { key: "nav.aiFamilyCenter",path: "/ai-family/center",  icon: Sparkles },
-      { key: "nav.aiFamilyPlanning",path: "/ai-family/planning",icon: FileText },
-      { key: "nav.aiFamilyChatCenter", path: "/ai-family/chat", icon: MessageCircle },
-      { key: "nav.aiFamilyShare", path: "/ai-family/share",   icon: Share2 },
-      { key: "nav.aiFamilyLearn", path: "/ai-family/learn",   icon: BookOpen },
-      { key: "nav.aiFamilyMusic", path: "/ai-family/music",   icon: Music },
-      { key: "nav.aiFamilyGrowth",path: "/ai-family/growth",  icon: TrendingUp },
-      { key: "nav.aiFamilyPhone", path: "/ai-family/phone",   icon: Phone },
-      { key: "nav.aiFamilyFun",   path: "/ai-family/fun",     icon: Gamepad2 },
-      { key: "nav.aiFamilyActivities", path: "/ai-family/activities", icon: Trophy },
-      { key: "nav.aiFamilyModels", path: "/ai-family/models",  icon: Cpu },
-      { key: "nav.aiFamilyVoice", path: "/ai-family/voice",   icon: Mic },
-      { key: "nav.aiFamilyData",  path: "/ai-family/data",    icon: Database },
-      { key: "nav.aiFamilyComm",  path: "/ai-family/comm",    icon: MessageSquare },
-      { key: "nav.aiFamilySettings", path: "/ai-family/settings", icon: Settings2 },
-      { key: "nav.aiFamilyHotel", path: "/ai-family/hotel",   icon: Building2 },
-      { key: "nav.aiFamilyCluster",path: "/ai-family/cluster", icon: Radio },
-    ],
-  },
-  {
-    id: "dev",
-    labelKey: "nav.catDev",
-    icon: Code2,
-    children: [
-      { key: "nav.designSystem", path: "/design-system", icon: Palette },
-      { key: "nav.devGuide",     path: "/dev-guide",     icon: BookOpen },
-      { key: "nav.theme",        path: "/theme",          icon: Paintbrush },
-      { key: "nav.terminal",     path: "/terminal",       icon: Terminal },
-      { key: "nav.ide",          path: "/ide",             icon: Monitor },
-      { key: "nav.refactoring",  path: "/refactoring",    icon: GitBranch },
-      { key: "nav.architecture", path: "/architecture",   icon: Layers },
+      { key: "nav.aiDecision", path: "/ai", icon: Sparkles },
+      { key: "modelProvider.title", path: "/models", icon: Cpu },
+      { key: "nav.aiDiagnostics", path: "/ai-diagnosis", icon: BrainCircuit },
+      { key: "nav.architecture", path: "/architecture", icon: Layers },
+      { key: "nav.envConfig", path: "/env-config", icon: ServerCog },
     ],
   },
   {
@@ -131,15 +121,20 @@ const NAV_CATEGORIES: NavCategory[] = [
     labelKey: "nav.catAdmin",
     icon: ShieldCheck,
     children: [
-      { key: "nav.audit",   path: "/audit",    icon: ClipboardList },
-      { key: "nav.userMgmt", path: "/users",    icon: Users },
+      { key: "nav.audit", path: "/audit", icon: ClipboardList },
+      { key: "nav.userMgmt", path: "/users", icon: Users },
       { key: "nav.settings", path: "/settings", icon: Cog },
       { key: "nav.unifiedSettings", path: "/unified-settings", icon: Settings2 },
-      { key: "nav.securityMonitor", path: "/security", icon: ShieldCheck },
-      { key: "nav.pwa",     path: "/pwa",      icon: Smartphone },
+      { key: "nav.pwa", path: "/pwa", icon: Smartphone },
       { key: "nav.dataEditor", path: "/data-editor", icon: Package },
-      { key: "nav.performance", path: "/performance", icon: Gauge },
-      { key: "nav.envConfig", path: "/env-config", icon: ServerCog },
+      { key: "nav.storage", path: "/storage", icon: HardDrive },
+      { key: "nav.configCenter", path: "/config-center", icon: Settings2 },
+      { key: "nav.variables", path: "/variables", icon: ServerCog },
+      { key: "nav.designSystem", path: "/design-system", icon: Palette },
+      { key: "nav.devGuide", path: "/dev-guide", icon: BookOpen },
+      { key: "nav.theme", path: "/theme", icon: Paintbrush },
+      { key: "nav.ide", path: "/ide", icon: Monitor },
+      { key: "nav.refactoring", path: "/refactoring", icon: GitBranch },
     ],
   },
 ];
@@ -152,7 +147,7 @@ export const navItems = NAV_CATEGORIES.flatMap((c) =>
 /* ── 辅助函数 ──────────────────────────────── */
 function getActiveCategoryId(pathname: string): string {
   for (const cat of NAV_CATEGORIES) {
-    if (cat.children.some((c) => c.path === pathname)) {return cat.id;}
+    if (cat.children.some((c) => c.path === pathname)) { return cat.id; }
   }
   return "monitor";
 }
@@ -178,7 +173,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   // debounced hover
   const handleMouseEnter = useCallback((catId: string) => {
-    if (hoverTimerRef.current) {clearTimeout(hoverTimerRef.current);}
+    if (hoverTimerRef.current) { clearTimeout(hoverTimerRef.current); }
     setHoverCatId(catId);
   }, []);
 
@@ -188,7 +183,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   // keep flyout open while hovering it
   const handleFlyoutEnter = useCallback(() => {
-    if (hoverTimerRef.current) {clearTimeout(hoverTimerRef.current);}
+    if (hoverTimerRef.current) { clearTimeout(hoverTimerRef.current); }
   }, []);
 
   // close on navigate
@@ -217,7 +212,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           </div>
           {!collapsed && (
             <span
-              className="text-[#00d4ff] tracking-[0.15em] whitespace-nowrap overflow-hidden"
+              className="text-primary tracking-[0.15em] whitespace-nowrap overflow-hidden font-display"
               style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.82rem", opacity: 0.9 }}
             >
               YYC³
@@ -245,7 +240,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                   onClick={() => {
                     // 点击分类：导航到第一个子项
                     const firstChild = cat.children[0];
-                    if (firstChild) {navigate(firstChild.path);}
+                    if (firstChild) { navigate(firstChild.path); }
                   }}
                   className="w-full relative group"
                   style={{ padding: collapsed ? "8px 0" : "6px 10px" }}
@@ -263,7 +258,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                     {/* 左侧激活指示条 */}
                     {isCatActive && (
                       <div
-                        className="absolute left-0 w-[2px] rounded-r-full bg-[#00d4ff]"
+                        className="absolute left-0 w-0_5 rounded-r-full bg-primary"
                         style={{
                           top: "50%",
                           transform: "translateY(-50%)",
@@ -273,7 +268,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                       />
                     )}
 
-                    <CatIcon className="w-[18px] h-[18px] shrink-0" />
+                    <CatIcon className="w-4_5 h-4_5 shrink-0" />
 
                     {!collapsed && (
                       <span
@@ -288,7 +283,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
                 {/* ── 展开模式下直接显示子项 ── */}
                 {!collapsed && (
-                  <div className="ml-[18px] pl-3 border-l border-[rgba(0,180,255,0.06)]">
+                  <div className="ml-4_5 pl-3 border-l border-[rgba(0,180,255,0.06)]">
                     {cat.children.map((child) => {
                       const ChildIcon = child.icon;
                       const isActive = location.pathname === child.path;
@@ -333,10 +328,10 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                         className="flex items-center gap-2 px-3 border-b border-[rgba(0,180,255,0.06)]"
                         style={{ padding: "10px 14px 8px" }}
                       >
-                        <CatIcon className="w-3.5 h-3.5 text-[rgba(0,212,255,0.4)]" />
+                        <CatIcon className="w-3.5 h-3.5 text-muted" />
                         <span
-                          className="text-[rgba(0,212,255,0.5)]"
-                          style={{ fontSize: "0.65rem", letterSpacing: "0.08em", textTransform: "uppercase" }}
+                          className="text-muted text-caption"
+                          style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}
                         >
                           {t(cat.labelKey)}
                         </span>
@@ -355,14 +350,14 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                               className={`
                                 w-full flex items-center gap-2.5 text-left transition-all duration-100
                                 ${isActive
-                                  ? "bg-[rgba(0,212,255,0.08)] text-[#00d4ff]"
-                                  : "text-[rgba(0,212,255,0.5)] hover:text-[#00d4ff] hover:bg-[rgba(0,212,255,0.04)]"
+                                  ? "bg-[rgba(0,212,255,0.08)] text-primary"
+                                  : "text-muted hover:text-primary hover:bg-[rgba(0,212,255,0.04)]"
                                 }
                               `}
                               style={{ padding: "8px 14px", fontSize: "0.74rem" }}
                             >
                               {isActive && (
-                                <div className="w-[3px] h-3.5 rounded-full bg-[#00d4ff] shadow-[0_0_6px_rgba(0,212,255,0.5)] shrink-0" />
+                                <div className="w-0_75 h-3.5 rounded-full bg-primary shadow-[0_0_6px_rgba(0,212,255,0.5)] shrink-0" />
                               )}
                               <ChildIcon className="w-3.5 h-3.5 shrink-0" style={{ opacity: isActive ? 1 : 0.5 }} />
                               <span>{t(child.key)}</span>

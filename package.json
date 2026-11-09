@@ -1,10 +1,37 @@
 {
-  "name": "yyc3-cloudpivot-intelli-matrix",
-  "version": "3.4.1",
-  "description": "YYC³ Family 本地闭环多端推理矩阵数据看盘系统",
+  "name": "yyc3-pivotmatrix-ops-panel",
+  "version": "3.6.0",
+  "description": "言语云枢·智能矩阵 — YYC³ PivotMatrix Ops 异构算力矩阵运维面板",
   "main": "dist-electron/main.js",
-  "author": "YanYuCloudCube Team <admin@0379.email>",
+  "author": "YYC³ Team <admin@0379.email>",
   "license": "MIT",
+  "homepage": "https://ops.yyc3.top",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/issues"
+  },
+  "keywords": [
+    "yyc3",
+    "pivotmatrix",
+    "ops",
+    "operations-panel",
+    "heterogeneous-cluster",
+    "gpu-monitoring",
+    "dgx",
+    "apple-silicon",
+    "nas",
+    "tailscale",
+    "postgresql",
+    "redis",
+    "electron",
+    "pwa",
+    "react19",
+    "typescript",
+    "vite"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -p electron/tsconfig.json && vite build",
@@ -13,6 +40,14 @@
     "build:win": "tsc -p electron/tsconfig.json && vite build && electron-builder --win",
     "build:linux": "tsc -p electron/tsconfig.json && vite build && electron-builder --linux",
     "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:3218 && electron .\"",
+    "server:dev": "tsx watch server/index.ts",
+    "server:start": "tsx server/index.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "pmo": "node scripts/pmo-cli.mjs",
     "electron:build": "tsc -p electron/tsconfig.json && vite build && electron-builder",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
@@ -49,10 +84,12 @@
     "@codemirror/view": "^6.39.16",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@hono/node-server": "2.1.6",
     "@mlc-ai/web-llm": "^0.2.82",
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
     "@popperjs/core": "^2.11.8",
+    "@prisma/client": "6.19.3",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.8",
@@ -79,7 +116,6 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
-    "@supabase/supabase-js": "^2.98.0",
     "@uiw/react-codemirror": "^4.25.8",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-web-links": "^0.12.0",
@@ -93,8 +129,10 @@
     "electron-store": "^8.1.0",
     "electron-updater": "^6.1.0",
     "embla-carousel-react": "^8.6.0",
+    "hono": "4.13.17",
     "immer": "^11.1.4",
     "input-otp": "^1.4.2",
+    "ioredis": "6.0.0",
     "lucide-react": "^1.8.0",
     "motion": "^12.34.5",
     "next-themes": "^0.4.6",
@@ -146,8 +184,10 @@
     "fake-indexeddb": "^6.2.5",
     "globals": "^17.4.0",
     "jsdom": "^29.0.2",
+    "prisma": "6.19.3",
     "rollup-plugin-visualizer": "^7.0.1",
     "tailwindcss": "^4.2.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.0.9",
@@ -157,19 +197,15 @@
     "vitest-axe": "^0.1.0",
     "wait-on": "^7.2.0"
   },
-  "pnpm": {
-    "overrides": {
-      "lodash": "^4.18.0",
-      "lodash-es": "^4.18.0",
-      "tmp": "^0.2.4",
-      "@tootallnate/once": "^3.0.1",
-      "brace-expansion": "^2.0.2",
-      "tar": "^7.5.11"
-    }
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "bin": {
+    "pmo": "./scripts/pmo-cli.mjs"
   },
   "build": {
-    "appId": "com.yyc3.cloud.intelli-matrix",
-    "productName": "YYC³ Cloud",
+    "appId": "com.yyc3.pivotmatrix.ops",
+    "productName": "YYC³ PivotMatrix Ops",
     "directories": {
       "output": "dist-electron",
       "buildResources": "resources"
@@ -253,7 +289,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "YYC³ Cloud",
+      "shortcutName": "言语云枢·智能矩阵",
       "license": "LICENSE",
       "installerIcon": "public/yyc3-icons/macOS/512.png",
       "uninstallerIcon": "public/yyc3-icons/macOS/512.png",
@@ -263,8 +299,8 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "YanYuCloudCube",
-      "repo": "YYC3-Cloud-Intelli-Matrix",
+      "owner": "YYC-Cube",
+      "repo": "YYC3-Pivotmatrix-Ops-Panel",
       "private": false
     }
   }

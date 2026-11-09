@@ -90,9 +90,10 @@ describe("AlertBanner", () => {
     cleanup();
   });
 
-  it("should render alert banner with latest title", () => {
+  it("should render alert banner with latest alert source", () => {
     render(<AlertBanner />);
-    expect(screen.getByText("GPU-A100-03 推理延迟异常")).toBeInTheDocument();
+    expect(screen.getByTestId("alert-banner")).toBeInTheDocument();
+    expect(screen.getByText("GPU-A100-03")).toBeInTheDocument();
   });
 
   it("should display alert count", () => {
@@ -115,9 +116,9 @@ describe("AlertBanner", () => {
     expect(screen.getByText("2 警告")).toBeInTheDocument();
   });
 
-  it("should display latest metric", () => {
+  it("should display latest source", () => {
     render(<AlertBanner />);
-    expect(screen.getByText("2,450ms > 2,000ms (阈值)")).toBeInTheDocument();
+    expect(screen.getByText("GPU-A100-03")).toBeInTheDocument();
   });
 
   it("should navigate to follow-up page when clicked", () => {
@@ -130,7 +131,8 @@ describe("AlertBanner", () => {
   it("should render compact mode without detailed counts", () => {
     render(<AlertBanner compact={true} />);
     expect(screen.getByTestId("alert-banner")).toBeInTheDocument();
-    expect(screen.getByText("GPU-A100-03 推理延迟异常")).toBeInTheDocument();
+    expect(screen.getByText("GPU-A100-03")).toBeInTheDocument();
+    expect(screen.queryByText(/条告警/)).not.toBeInTheDocument();
   });
 
   it("should show follow-up CTA text", () => {

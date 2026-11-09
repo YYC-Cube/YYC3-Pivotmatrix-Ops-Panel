@@ -17,7 +17,7 @@ import { useTerminal } from "../hooks/useTerminal";
 vi.mock("../lib/env-config", () => ({
   env: vi.fn((key) => {
     const defaults: Record<string, string> = {
-      SYSTEM_NAME: "CP-IM Cloud",
+      SYSTEM_NAME: "言语云枢·智能矩阵",
       SYSTEM_VERSION: "1.0.0",
       WS_ENDPOINT: "ws://localhost:8080",
       OLLAMA_BASE_URL: "http://localhost:11434",
@@ -27,7 +27,7 @@ vi.mock("../lib/env-config", () => ({
     return defaults[key] || "";
   }),
   getEnvConfig: vi.fn(() => ({
-    SYSTEM_NAME: "CP-IM Cloud",
+    SYSTEM_NAME: "言语云枢·智能矩阵",
     SYSTEM_VERSION: "1.0.0",
     WS_ENDPOINT: "ws://localhost:8080",
     OLLAMA_BASE_URL: "http://localhost:11434",
@@ -38,7 +38,7 @@ vi.mock("../lib/env-config", () => ({
   })),
   setEnvConfig: vi.fn((updates) => ({ ...updates })),
   resetEnvConfig: vi.fn(() => ({})),
-  exportEnvConfig: vi.fn(() => JSON.stringify({ SYSTEM_NAME: "CP-IM Cloud" }, null, 2)),
+  exportEnvConfig: vi.fn(() => JSON.stringify({ SYSTEM_NAME: "言语云枢·智能矩阵" }, null, 2)),
 }));
 
 import { env, getEnvConfig, setEnvConfig, resetEnvConfig, exportEnvConfig } from "../lib/env-config";
@@ -53,7 +53,7 @@ describe("useTerminal", () => {
       const { result } = renderHook(() => useTerminal());
 
       expect(result.current.history).toHaveLength(1);
-      expect(result.current.history[0].output).toContain("CP-IM Cloud CLI");
+      expect(result.current.history[0].output).toContain("言语云枢·智能矩阵 CLI");
       expect(result.current.inputValue).toBe("");
       expect(result.current.completions).toEqual([]);
     });

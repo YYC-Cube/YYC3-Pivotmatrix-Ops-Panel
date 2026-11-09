@@ -39,7 +39,7 @@
 
 export const QUICK_START = `
 ┌──────────────────────────────────────────────────────────┐
-│  YYC³ Cloud Intelli-Matrix — 本地跑通指南           │
+│  言语云枢·智能矩阵 — 本地跑通指南           │
 │  ────────────────────────────────────────────────────── │
 │                                                          │
 │  前置条件:                                               │
@@ -98,7 +98,7 @@ export const QUICK_START = `
 
 export const ARCHITECTURE = `
 ┌─────────────────────────────────────────────────────────────┐
-│                  YYC³ CP-IM 架构总览                        │
+│                  YYC³ PIVOTMATRIX 架构总览                        │
 │                                                             │
 │  ┌─────────────┐  ┌──────────────┐  ┌─────────────────┐   │
 │  │ React 18    │  │ TypeScript   │  │ Tailwind CSS v4 │   │
@@ -130,7 +130,7 @@ export const ARCHITECTURE = `
 │  │                                                        │ │
 │  │  useWebSocketData.ts  ← 模拟 WebSocket 实时数据推送    │ │
 │  │  useBigModelSDK.ts    ← AI SDK Bridge (Z.ai/OpenAI)   │ │
-│  │  supabaseClient.ts    ← 认证 + Ghost Mode              │ │
+│  │  authClient.ts        ← 认证 + Ghost Mode              │ │
 │  │  localStorage         ← 会话/配置/主题持久化            │ │
 │  │  IndexedDB (planned)  ← 大量数据本地缓存               │ │
 │  │                                                        │ │
@@ -225,7 +225,7 @@ export const DIRECTORY_STRUCTURE = `
 │   │   │   └── en-US.ts            # English (US)
 │   │   │
 │   │   ├── /lib                    # 工具库
-│   │   │   ├── supabaseClient.ts   # Supabase 客户端 + Ghost Mode
+│   │   │   ├── authClient.ts       # 自研认证客户端 + Ghost Mode
 │   │   │   ├── error-handler.ts    # 全局错误处理
 │   │   │   ├── db-queries.ts       # 数据库查询工具
 │   │   │   ├── network-utils.ts    # 网络工具

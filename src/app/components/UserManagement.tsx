@@ -9,18 +9,33 @@
  * @tags: [tag1],[tag2],[tag3]
  */
 
-import React, { useState, useCallback, useMemo } from "react";
 import {
-  Users, UserPlus, Search, Shield, ShieldCheck, ShieldAlert, Crown,
-  Edit2, Trash2, Lock, Unlock, Activity,
-  Eye, XCircle, Save, X, Plus, Check, RotateCcw
+  Activity,
+  Check,
+  Crown,
+  Edit2,
+  Eye,
+  Lock,
+  Plus,
+  RotateCcw,
+  Save,
+  Search, Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+  Unlock,
+  UserPlus,
+  Users,
+  X,
+  XCircle
 } from "lucide-react";
-import { GlassCard } from "./GlassCard";
-import { useI18n } from "../hooks/useI18n";
+import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { UserRecord } from "../types";
-import { useUserMgmtSlice } from "../store/slices/user-mgmt-slice";
 import { useShallow } from "zustand/shallow";
+import { useI18n } from "../hooks/useI18n";
+import { useUserMgmtSlice } from "../store/slices/user-mgmt-slice";
+import type { UserRecord } from "../types";
+import { GlassCard } from "./GlassCard";
 
 const ROLE_LIST = ["超级管理员", "运维工程师", "开发者", "数据分析师", "测试工程师", "AI 研究员", "系统服务", "自动化运维"];
 
@@ -168,8 +183,8 @@ export function UserManagement() {
                 <s.icon className="w-4 h-4" style={{ color: s.color }} />
               </div>
             </div>
-            <div style={{ fontSize: "1.4rem", color: s.color, fontFamily: "'Orbitron', sans-serif" }}>{s.value}</div>
-            <div className="text-[rgba(0,212,255,0.5)]" style={{ fontSize: "0.72rem" }}>{s.label}</div>
+            <div className="text-h1" style={{ color: s.color, fontFamily: "'Orbitron', sans-serif" }}>{s.value}</div>
+            <div className="text-muted text-caption">{s.label}</div>
           </GlassCard>
         ))}
       </div>
@@ -179,8 +194,8 @@ export function UserManagement() {
         <GlassCard className="lg:col-span-8 p-3 md:p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#00d4ff]" />
-              <h3 className="text-[#e0f0ff]" style={{ fontSize: "0.9rem" }}>{t("userMgmt.userList")}</h3>
+              <Users className="w-4 h-4 text-primary" />
+              <h3 className="text-foreground card-title">{t("userMgmt.userList")}</h3>
             </div>
             <div className="flex items-center gap-2">
               <div className="relative">
@@ -189,22 +204,20 @@ export function UserManagement() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("userMgmt.searchUser")}
-                  className="pl-8 pr-3 py-1.5 rounded-lg bg-[rgba(0,40,80,0.4)] border border-[rgba(0,180,255,0.15)] text-[#e0f0ff] placeholder-[rgba(0,212,255,0.3)] focus:outline-none focus:border-[rgba(0,212,255,0.4)]"
-                  style={{ fontSize: "0.75rem", width: "180px" }}
+                  className="input-field"
+                  style={{ width: "180px" }}
                 />
               </div>
               <button
                 onClick={openAdd}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[rgba(0,212,255,0.12)] border border-[rgba(0,212,255,0.25)] text-[#00d4ff] hover:bg-[rgba(0,212,255,0.2)] transition-all"
-                style={{ fontSize: "0.75rem" }}
+                className="btn-primary"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 {t("userMgmt.addUser")}
               </button>
               <button
                 onClick={handleResetUsers}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[rgba(0,40,80,0.3)] border border-[rgba(0,180,255,0.1)] text-[rgba(0,212,255,0.5)] hover:text-[#00d4ff] hover:bg-[rgba(0,212,255,0.08)] transition-all"
-                style={{ fontSize: "0.75rem" }}
+                className="btn-ghost"
                 title="重置为默认用户列表"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -214,11 +227,11 @@ export function UserManagement() {
           </div>
 
           <div className="overflow-x-auto rounded-lg border border-[rgba(0,180,255,0.08)]">
-            <table className="w-full min-w-[600px]">
+            <table className="w-full min-w-600">
               <thead>
                 <tr className="bg-[rgba(0,40,80,0.3)]">
                   {[t("userMgmt.colStatus"), t("userMgmt.colUser"), t("userMgmt.colRole"), t("userMgmt.colLastLogin"), t("userMgmt.colSessions"), t("userMgmt.colApiCalls"), t("userMgmt.colActions")].map((h) => (
-                    <th key={h} className="px-3 py-2.5 text-left text-[rgba(0,212,255,0.5)]" style={{ fontSize: "0.7rem" }}>{h}</th>
+                    <th key={h} className="table-header">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -226,14 +239,13 @@ export function UserManagement() {
                 {filteredUsers.map((user) => (
                   <tr key={user.id} className="border-t border-[rgba(0,180,255,0.05)] hover:bg-[rgba(0,180,255,0.03)] transition-colors">
                     <td className="px-3 py-2.5">
-                      <div className={`w-2.5 h-2.5 rounded-full ${
-                        user.locked ? "bg-[#ff3366] shadow-[0_0_6px_rgba(255,51,102,0.5)]" :
+                      <div className={`w-2.5 h-2.5 rounded-full ${user.locked ? "bg-[#ff3366] shadow-[0_0_6px_rgba(255,51,102,0.5)]" :
                         user.status === "online" ? "bg-[#00ff88] shadow-[0_0_6px_rgba(0,255,136,0.5)]" : "bg-[rgba(0,212,255,0.2)]"
-                      }`} />
+                        }`} />
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[rgba(0,212,255,0.3)] to-[rgba(170,85,255,0.3)] flex items-center justify-center border border-[rgba(0,180,255,0.15)]">
+                        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[rgba(0,212,255,0.3)] to-[rgba(170,85,255,0.3)] flex items-center justify-center border border-[rgba(0,180,255,0.15)]">
                           <span className="text-[#e0f0ff]" style={{ fontSize: "0.7rem" }}>{user.name.slice(0, 1)}</span>
                         </div>
                         <div>
@@ -246,13 +258,12 @@ export function UserManagement() {
                       </div>
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className={`px-2 py-0.5 rounded ${
-                        user.role === "超级管理员" ? "bg-[rgba(255,51,102,0.1)] text-[#ff3366]" :
+                      <span className={`px-2 py-0.5 rounded ${user.role === "超级管理员" ? "bg-[rgba(255,51,102,0.1)] text-[#ff3366]" :
                         user.role === "运维工程师" || user.role === "自动化运维" ? "bg-[rgba(255,102,0,0.1)] text-[#ff6600]" :
-                        user.role === "开发者" || user.role === "AI 研究员" || user.role === "测试工程师" ? "bg-[rgba(0,212,255,0.1)] text-[#00d4ff]" :
-                        user.role === "系统服务" ? "bg-[rgba(170,85,255,0.1)] text-[#aa55ff]" :
-                        "bg-[rgba(0,255,136,0.1)] text-[#00ff88]"
-                      }`} style={{ fontSize: "0.65rem" }}>
+                          user.role === "开发者" || user.role === "AI 研究员" || user.role === "测试工程师" ? "bg-[rgba(0,212,255,0.1)] text-[#00d4ff]" :
+                            user.role === "系统服务" ? "bg-[rgba(170,85,255,0.1)] text-[#aa55ff]" :
+                              "bg-[rgba(0,255,136,0.1)] text-[#00ff88]"
+                        }`} style={{ fontSize: "0.65rem" }}>
                         {user.role}
                       </span>
                     </td>
@@ -326,11 +337,10 @@ export function UserManagement() {
             </button>
             <button
               onClick={() => setShowPermMatrix(!showPermMatrix)}
-              className={`w-full py-2.5 rounded-xl border transition-all ${
-                showPermMatrix
-                  ? "bg-[rgba(0,212,255,0.1)] border-[rgba(0,212,255,0.25)] text-[#00d4ff]"
-                  : "bg-[rgba(0,40,80,0.2)] border-[rgba(0,180,255,0.08)] text-[rgba(0,212,255,0.5)] hover:text-[#00d4ff]"
-              }`}
+              className={`w-full py-2.5 rounded-xl border transition-all ${showPermMatrix
+                ? "bg-[rgba(0,212,255,0.1)] border-[rgba(0,212,255,0.25)] text-[#00d4ff]"
+                : "bg-[rgba(0,40,80,0.2)] border-[rgba(0,180,255,0.08)] text-[rgba(0,212,255,0.5)] hover:text-[#00d4ff]"
+                }`}
               style={{ fontSize: "0.78rem" }}
             >
               {t("userMgmt.permMatrix")}
@@ -380,7 +390,7 @@ export function UserManagement() {
       {modalMode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-0" onClick={closeModal}>
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-sm" />
-          <div className="relative w-full max-w-[480px] max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-480 max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-[#e0f0ff]" style={{ fontSize: "1rem" }}>
                 {modalMode === "add" ? "添加用户" : modalMode === "edit" ? "编辑用户" : t("userMgmt.userDetail")}
@@ -394,7 +404,7 @@ export function UserManagement() {
             {modalMode === "view" && selectedUser && (
               <>
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[rgba(0,212,255,0.4)] to-[rgba(170,85,255,0.4)] flex items-center justify-center border border-[rgba(0,180,255,0.2)]">
+                  <div className="w-14 h-14 rounded-xl bg-linear-to-br from-[rgba(0,212,255,0.4)] to-[rgba(170,85,255,0.4)] flex items-center justify-center border border-[rgba(0,180,255,0.2)]">
                     <span className="text-[#e0f0ff]" style={{ fontSize: "1.2rem" }}>{selectedUser.name.slice(0, 1)}</span>
                   </div>
                   <div>

@@ -9,23 +9,23 @@
  * @tags: [tag1],[tag2],[tag3]
  */
 
-import React, { useState, useContext, Suspense, useMemo, useCallback } from "react";
+import { AIAssistant } from "@/app/ai-assistant";
+import { Suspense, useCallback, useContext, useMemo, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import { Toaster } from "sonner";
-import { TopBar } from "./TopBar";
-import { Sidebar } from "./Sidebar";
-import { BottomNav } from "./BottomNav";
-import { AIAssistant } from "./AIAssistant";
-import { PWAInstallPrompt } from "./PWAInstallPrompt";
-import { OfflineIndicator } from "./OfflineIndicator";
-import { ErrorBoundary } from "./ErrorBoundary";
-import { CommandPalette } from "./CommandPalette";
-import { IntegratedTerminal } from "./IntegratedTerminal";
-import { useWebSocketData } from "../hooks/useWebSocketData";
-import { useMobileView } from "../hooks/useMobileView";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
+import { useMobileView } from "../hooks/useMobileView";
+import { useWebSocketData } from "../hooks/useWebSocketData";
 import { AuthContext } from "../lib/authContext";
-import { WebSocketContext, ViewContext } from "../lib/view-context";
+import { ViewContext, WebSocketContext } from "../lib/view-context";
+import { BottomNav } from "./BottomNav";
+import { CommandPalette } from "./CommandPalette";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { IntegratedTerminal } from "./IntegratedTerminal";
+import { OfflineIndicator } from "./OfflineIndicator";
+import { PWAInstallPrompt } from "./PWAInstallPrompt";
+import { Sidebar } from "./Sidebar";
+import { TopBar } from "./TopBar";
 
 /**
  * 路由懒加载 Suspense fallback — 赛博朋克风格加载指示器
@@ -91,9 +91,9 @@ export function Layout() {
             {/* Gradient orbs */}
             <div className="absolute top-[-20%] right-[-10%] w-[400px] md:w-[600px] h-[400px] md:h-[600px] rounded-full opacity-[0.06]"
               style={{ background: "radial-gradient(circle, #00d4ff, transparent 70%)" }} />
-            <div className="absolute bottom-[-20%] left-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full opacity-[0.04]"
+            <div className="absolute bottom-[-20%] left-[-10%] w-150 md:w-125 h-150 md:h-125 rounded-full opacity-[0.04]"
               style={{ background: "radial-gradient(circle, #7b2ff7, transparent 70%)" }} />
-            <div className="absolute top-[40%] left-[50%] w-[250px] md:w-[400px] h-[250px] md:h-[400px] rounded-full opacity-[0.03]"
+            <div className="absolute top-[40%] left-[50%] w-64 md:w-125 h-64 md:h-125 rounded-full opacity-[0.03]"
               style={{ background: "radial-gradient(circle, #00ff88, transparent 70%)" }} />
             {/* Scan line */}
             <div className="absolute w-full h-[2px] opacity-[0.03] animate-[scanline_8s_linear_infinite]"
@@ -128,11 +128,10 @@ export function Layout() {
               )}
 
               {/* Page content */}
-              <div className={`flex-1 overflow-auto ${
-                location.pathname.startsWith("/ai-family")
+              <div className={`flex-1 overflow-auto ${location.pathname.startsWith("/ai-family")
                   ? ""
                   : view.isMobile ? "px-3 pt-2 pb-[72px]" : view.isTablet ? "px-4 pt-3 pb-[72px]" : "p-4"
-              }`}>
+                }`}>
                 <ErrorBoundary level="module" source="PageContent">
                   <Suspense fallback={<RouteFallback />}>
                     <Outlet />

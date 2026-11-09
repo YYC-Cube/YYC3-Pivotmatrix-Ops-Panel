@@ -22,21 +22,18 @@
  * @notes: 所有上下文提供者都在此组件中初始化
  */
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { RouterProvider } from "react-router";
-import { router } from "./routes";
-import { Login } from "./components/Login";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { installGlobalErrorListeners } from "./lib/error-handler";
-import { supabase, ghostSignIn, isGhostMode } from "./lib/supabaseClient";
+import { Login } from "./components/Login";
+import { I18nContext, useI18nProvider } from "./hooks/useI18n";
 import { useYYC3Head } from "./hooks/useYYC3Head";
-import { useI18nProvider, I18nContext } from "./hooks/useI18n";
 import { AuthContext } from "./lib/authContext";
+import { installGlobalErrorListeners } from "./lib/error-handler";
 import { isFigmaPlatformError } from "./lib/figma-error-filter";
-import { FamilyDataAccessor } from "./lib/family-data-accessor";
-import { useFamilyMemberSlice } from "./store";
-import { refreshFromStore } from "./components/ai-family/shared";
-import type { UserRole, AppSession } from "./types";
+import { auth, ghostSignIn, isGhostMode } from "./lib/authClient";
+import { router } from "./routes";
+import type { AppSession, UserRole } from "./types";
 
 // ────────────────────────────────────────────────────────────────
 // RF-003: Figma 平台 iframe 通信错误静默拦截
@@ -68,7 +65,7 @@ if (typeof window !== "undefined") {
 
   // Layer 0: legacy window.onerror — return true to fully swallow the error
   const _prevOnerror = window.onerror;
-   
+
   window.onerror = function (this: Window & typeof globalThis, message, source, _lineno, _colno, error) {
     const name = error?.name || error?.constructor?.name || "";
     const msg = String(message || "");
@@ -119,13 +116,9 @@ export default function App() {
   // 注入 YYC3 品牌 <head> 标签 (favicon / manifest / theme-color / title)
   useYYC3Head();
 
-  // 安装全局错误监听器 + 初始化非 React 服务层
+  // 安装全局错误监听器
   useEffect(() => {
     installGlobalErrorListeners();
-    // 注入 store 成员数据到 FamilyDataAccessor（供非 React 库读取）
-    FamilyDataAccessor.initialize(useFamilyMemberSlice.getState().members);
-    // 刷新 shared.ts 的 FAMILY_MEMBERS 为 store-backed 数据
-    refreshFromStore();
   }, []);
 
   useEffect(() => {
@@ -135,7 +128,7 @@ export default function App() {
       setAuthenticated((prev) => (prev === null ? false : prev));
     }, 3000);
 
-    supabase.auth
+    auth
       .getSession()
       .then(({ data }) => {
         clearTimeout(timeout);
@@ -156,7 +149,7 @@ export default function App() {
   }, []);
 
   const handleLoginSuccess = useCallback(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    auth.getSession().then(({ data }) => {
       const session = data.session as AppSession | null;
       setUserEmail(session?.user?.email ?? "admin@cloudpivot.local");
       setUserRole(session?.user?.role ?? "admin");
@@ -176,7 +169,7 @@ export default function App() {
   }, []);
 
   const handleLogout = useCallback(async () => {
-    await supabase.auth.signOut();
+    await auth.signOut();
     setAuthenticated(false);
     setUserEmail("");
     setUserRole("");

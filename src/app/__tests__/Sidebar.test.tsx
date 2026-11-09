@@ -10,11 +10,11 @@
  */
 
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import * as React from "react";
 import { BrowserRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
 import { Sidebar } from "../components/Sidebar";
 
 vi.mock("../hooks/useI18n", () => ({
@@ -59,8 +59,8 @@ describe("Sidebar Component", () => {
     // Category labels appear in both the category header and child items
     expect(screen.getAllByText(/nav.catMonitor/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.catOps/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.catAI/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.catDev/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.catDevices/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.catGateway/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.catAdmin/i).length).toBeGreaterThan(0);
   });
 
@@ -76,21 +76,21 @@ describe("Sidebar Component", () => {
     renderWithRouter(<Sidebar collapsed={true} onToggle={mockOnToggle} />);
 
     // Use getAllByTestId since there might be multiple matching elements
-    const monitorCats = screen.getAllByTestId("nav-cat-monitor");
-    fireEvent.mouseEnter(monitorCats[0]);
+    const devicesCats = screen.getAllByTestId("nav-cat-devices");
+    fireEvent.mouseEnter(devicesCats[0]);
 
-    // After hovering, the flyout should show nav.dataMonitor
-    expect(screen.getByTestId("flyout-nav-item-nav.dataMonitor")).toBeInTheDocument();
+    // After hovering, the flyout should show nav.dashboard
+    expect(screen.getByTestId("flyout-nav-item-nav.dashboard")).toBeInTheDocument();
   });
 
   it("should hide navigation items when category is not hovered", () => {
     renderWithRouter(<Sidebar collapsed={true} onToggle={mockOnToggle} />);
 
-    const monitorCats = screen.getAllByTestId("nav-cat-monitor");
-    fireEvent.mouseEnter(monitorCats[0]);
-    expect(screen.getByTestId("flyout-nav-item-nav.dataMonitor")).toBeInTheDocument();
+    const devicesCats = screen.getAllByTestId("nav-cat-devices");
+    fireEvent.mouseEnter(devicesCats[0]);
+    expect(screen.getByTestId("flyout-nav-item-nav.dashboard")).toBeInTheDocument();
 
-    fireEvent.mouseLeave(monitorCats[0]);
+    fireEvent.mouseLeave(devicesCats[0]);
     // Items should be hidden after mouse leave (tested implicitly - no crash = pass)
   });
 
@@ -98,7 +98,7 @@ describe("Sidebar Component", () => {
     renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
 
     // In expanded mode, child items are shown directly
-    expect(screen.getAllByText(/nav.dataMonitor/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.dashboard/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.followUp/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.patrol/i).length).toBeGreaterThan(0);
   });
@@ -106,9 +106,9 @@ describe("Sidebar Component", () => {
   it("should highlight active navigation item", () => {
     renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
 
-    // The dashboard route "/" should be active by default - nav.dataMonitor points to "/"
-    const dataMonitorLinks = screen.getAllByText(/nav.dataMonitor/i);
-    expect(dataMonitorLinks.length).toBeGreaterThan(0);
+    // The dashboard route "/" should be active by default - nav.dashboard points to "/"
+    const dashboardLinks = screen.getAllByText(/nav.dashboard/i);
+    expect(dashboardLinks.length).toBeGreaterThan(0);
   });
 
   it("should navigate to correct path when navigation item is clicked", () => {
@@ -124,7 +124,7 @@ describe("Sidebar Component", () => {
   it("should render all monitor category items", () => {
     renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
 
-    expect(screen.getAllByText(/nav.dataMonitor/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.dashboard/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.followUp/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.patrol/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.alertRules/i).length).toBeGreaterThan(0);
@@ -135,26 +135,17 @@ describe("Sidebar Component", () => {
 
     expect(screen.getAllByText(/nav.operations/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.fileManager/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.hostFiles/i).length).toBeGreaterThan(0);
-    // nav.database appears in both nav.database and nav.dbConnections child items
+    expect(screen.getAllByText(/nav.terminal/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.database/i).length).toBeGreaterThan(0);
   });
 
-  it("should render all AI category items", () => {
+  it("should render all gateway category items", () => {
     renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
 
     expect(screen.getAllByText(/nav.aiDecision/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/modelProvider.title/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.aiDiagnostics/i).length).toBeGreaterThan(0);
-  });
-
-  it("should render all dev category items", () => {
-    renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
-
-    expect(screen.getAllByText(/nav.designSystem/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.devGuide/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.theme/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.terminal/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.architecture/i).length).toBeGreaterThan(0);
   });
 
   it("should render all admin category items", () => {
@@ -162,20 +153,12 @@ describe("Sidebar Component", () => {
 
     expect(screen.getAllByText(/nav.audit/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.userMgmt/i).length).toBeGreaterThan(0);
-    // nav.settings appears as a category child and also as nav.aiFamilySettings
     expect(screen.getAllByText(/nav.settings/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.securityMonitor/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.designSystem/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.devGuide/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.theme/i).length).toBeGreaterThan(0);
   });
 
-  it("should render AI family category items", () => {
-    renderWithRouter(<Sidebar collapsed={false} onToggle={mockOnToggle} />);
-
-    // nav.aiFamily is the key for the first child in the ai-family category
-    expect(screen.getAllByText(/nav.aiFamily$/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.aiFamilyHome/i).length).toBeGreaterThan(0);
-    // The actual key is nav.aiFamilyChatCenter, not nav.aiFamilyChat
-    expect(screen.getAllByText(/nav.aiFamilyChatCenter/i).length).toBeGreaterThan(0);
-  });
 
   it("should apply correct width style based on collapsed state", () => {
     const { container } = renderWithRouter(
@@ -204,7 +187,7 @@ describe("Sidebar Component", () => {
 
     expect(screen.getAllByText(/nav.catMonitor/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.catOps/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/nav.catAI/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/nav.catDevices/i).length).toBeGreaterThan(0);
   });
 
   it("should render navigation icons", () => {

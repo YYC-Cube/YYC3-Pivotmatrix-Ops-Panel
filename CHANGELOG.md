@@ -1,12 +1,12 @@
 ---
 file: CHANGELOG.md
-description: YYC³ Cloud Intelli-Matrix 版本更新日志 · 记录所有重要变更
-author: YanYuCloudCube Team <admin@0379.email>
+description: 言语云枢·智能矩阵 版本更新日志 · 记录所有重要变更
+author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-02-26
 updated: 2026-04-09
 status: stable
-tags: [changelog],[version],[release]
+tags: [changelog, version, release]
 category: general
 language: zh-CN
 ---
@@ -21,9 +21,37 @@ language: zh-CN
 
 # 更新日志 (CHANGELOG)
 
-本文件记录 YYC³ Cloud Intelli-Matrix 项目的所有重要更改。
+本文件记录 言语云枢·智能矩阵 项目的所有重要更改。
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+---
+
+## [3.6.0] - 2026-11-10
+
+### Added
+
+- 文档中心总索引 `docs/README.md`：串联团队标规、十六阶段闭环、开发者文档与治理归档四层架构
+- 全套开发者文档 `docs/16-YYC3-PMO-开发者-全套文档/`：快速入门、架构总纲、编码规范、测试策略、部署运维、贡献发布
+- 项目治理目录 `docs/17-YYC3-PMO-项目治理-开源运营/`：仓库根目录规范、开源运营方案、交付验收报告
+- 归档目录 `docs/90-YYC3-PMO-归档-历史遗留/`：历史 CI 副本，只读留档
+- `package.json` 新增 `keywords` / `repository` / `homepage` / `bugs` 元数据
+
+### Changed
+
+- **品牌全端同步**：Web 标签、PWA 名称、Electron 窗口标题、登录页、报告导出统一为「言语云枢·智能矩阵」（命名规范升级 v1.1.0）
+- `package.json`：`name` → `yyc3-pivotmatrix-ops-panel`，`productName` → `YYC³ Pivotmatrix Ops`，`appId` → `com.yyc3.pivotmatrix.ops`，发布目标仓库更正为 `YYC-Cube/YYC3-Pivotmatrix-Ops-Panel`
+- `docker-compose.yml` / `docker-compose.prod.yml`：统一 Compose 项目名 `yyc3-pivotmatrix`，镜像与容器名对齐新仓库，移除 Supabase 环境变量
+- CI：质量门禁改用 `pnpm type-check`，Lighthouse 改用 `vite preview` 产物预览，Docker 镜像增加 sha / semver 标签，工作流补齐最小权限与并发控制
+- Pages：移除硬编码域名覆盖，改为校验 `public/CNAME` 与 `CUSTOM_DOMAIN` 一致后发布，修复域名漂移
+- Release：发布说明与 Docker 拉取示例改用 `${{ github.repository }}`，Slack 通知统一为 `slackapi/slack-github-action`
+- 社区健康文件：LICENSE / CODE_OF_CONDUCT / CONTRIBUTING / SECURITY 同步品牌、仓库地址与门禁要求
+
+### Removed
+
+- 根目录 `OPEN_SOURCE_OPTIMIZATION.md`、`VERIFICATION-REPORT.md` 下沉至 `docs/17`
+- 根目录 `workflows/ci.yml`（与 `.github/workflows/ci.yml` 重复）移入 `docs/90` 归档
+- `package-lock.json`、`bunfig.toml` 移入本地 `archives/2026-11-10/`，仓库仅维护 `pnpm-lock.yaml`
 
 ---
 
@@ -31,7 +59,7 @@ language: zh-CN
 
 ### Changed
 
-- GitHub Pages 自定义域名迁移: `cpim.yyccube.xin` / `cp.yyccube.xin` / `yyc-cube.github.io` → **`matrix.yyc3.top`**
+- GitHub Pages 自定义域名迁移: `cpim.yyccube.xin` / `cp.yyccube.xin` / `yyc-cube.github.io` → **`ops.yyc3.top`**
   - CNAME 文件、deploy-pages.yml CUSTOM_DOMAIN、README.md Demo 链接、scripts/README.md 文档链接全部同步
 - Dependabot 自动合并: Actions 版本升级（pnpm/action-setup@v6, upload-pages-artifact@v5, deploy-pages@v5 等）
 - pnpm-lock.yaml 同步修复: dependabot 合并后 lockfile 与 package.json 版本不一致问题
@@ -291,24 +319,24 @@ language: zh-CN
 
 ## 贡献者
 
-感谢所有为 YYC³ Cloud Intelli-Matrix 做出贡献的开发者！
+感谢所有为 言语云枢·智能矩阵 做出贡献的开发者！
 
-[贡献者列表](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/graphs/contributors)
+[贡献者列表](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/graphs/contributors)
 
 ---
 
 ## 链接
 
-- [GitHub Releases](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/releases)
-- [提交历史](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix/commits/main)
+- [GitHub Releases](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/releases)
+- [提交历史](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/commits/main)
 - [项目看板](https://github.com/orgs/YYC-Cube/projects/1)
 
 ---
 
 <div align="center">
 
-**YanYuCloudCube Team**
+**YYC³ Team**
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel)
 
 </div>

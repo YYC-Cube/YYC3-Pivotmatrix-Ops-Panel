@@ -9,9 +9,9 @@
  * @tags: [tag1],[tag2],[tag3]
  */
 
-import React, { useState } from "react";
-import { X, Cpu, Thermometer, HardDrive, Activity, Clock, Server, Check, AlertTriangle, FileText, RotateCcw, Trash2 } from "lucide-react";
-import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
+import { Activity, AlertTriangle, Check, Clock, Cpu, FileText, HardDrive, RotateCcw, Server, Thermometer, Trash2, X } from "lucide-react";
+import { useState } from "react";
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import type { NodeData } from "../types";
 
@@ -112,7 +112,7 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-0" onClick={onClose}>
       <div className="absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-[600px] max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6"
+        className="relative w-full max-w-600 max-h-[85vh] overflow-auto rounded-2xl bg-[rgba(8,25,55,0.9)] backdrop-blur-2xl border border-[rgba(0,180,255,0.2)] shadow-[0_0_60px_rgba(0,180,255,0.1)] p-4 md:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -124,10 +124,9 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
             <div>
               <h2 className="text-[#e0f0ff]" style={{ fontSize: "1.1rem" }}>{node.id}</h2>
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${
-                  node.status === "active" ? "bg-[#00ff88]" :
+                <div className={`w-2 h-2 rounded-full ${node.status === "active" ? "bg-[#00ff88]" :
                   node.status === "warning" ? "bg-[#ffdd00]" : "bg-[#ff3366]"
-                }`} />
+                  }`} />
                 <span className="text-[rgba(0,212,255,0.5)]" style={{ fontSize: "0.75rem" }}>
                   {node.status === "active" ? "运行中" : node.status === "warning" ? "预警" : "离线"}
                 </span>
@@ -199,14 +198,13 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
                 <X className="w-3.5 h-3.5 text-[rgba(0,212,255,0.4)]" />
               </button>
             </div>
-            <div className="space-y-1 font-mono max-h-[160px] overflow-y-auto" style={{ fontSize: "0.68rem" }}>
+            <div className="font-mono max-h-40 overflow-y-auto mb-4 space-y-1.5 pr-1" style={{ fontSize: "0.68rem" }}>
               {MOCK_LOGS.map((log, i) => (
-                <div key={i} className={`py-0.5 ${
-                  log.includes("WARN") ? "text-[#ffdd00]" :
+                <div key={i} className={`py-0.5 ${log.includes("WARN") ? "text-[#ffdd00]" :
                   log.includes("ERROR") ? "text-[#ff3366]" :
-                  log.includes("DEBUG") ? "text-[rgba(0,212,255,0.4)]" :
-                  "text-[rgba(180,200,220,0.6)]"
-                }`}>
+                    log.includes("DEBUG") ? "text-[rgba(0,212,255,0.4)]" :
+                      "text-[rgba(180,200,220,0.6)]"
+                  }`}>
                   {log}
                 </div>
               ))}
@@ -282,11 +280,10 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
         <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3 mt-6">
           <button
             onClick={handleViewLogs}
-            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-[44px] flex items-center justify-center gap-2 ${
-              showLogs
-                ? "bg-[rgba(0,212,255,0.2)] border-[rgba(0,212,255,0.4)] text-[#00d4ff]"
-                : "bg-[rgba(0,212,255,0.12)] border-[rgba(0,212,255,0.25)] text-[#00d4ff] hover:bg-[rgba(0,212,255,0.2)]"
-            }`}
+            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-11 flex items-center justify-center gap-2 ${showLogs
+              ? "bg-[rgba(0,212,255,0.2)] border-[rgba(0,212,255,0.4)] text-[#00d4ff]"
+              : "bg-[rgba(0,212,255,0.12)] border-[rgba(0,212,255,0.25)] text-[#00d4ff] hover:bg-[rgba(0,212,255,0.2)]"
+              }`}
             style={{ fontSize: "0.85rem" }}
             data-testid="view-logs-btn"
           >
@@ -296,13 +293,12 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
           <button
             onClick={handleRestartClick}
             disabled={restarting}
-            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-[44px] flex items-center justify-center gap-2 ${
-              restarting
-                ? "bg-[rgba(0,255,136,0.05)] border-[rgba(0,255,136,0.1)] text-[rgba(0,255,136,0.4)] cursor-not-allowed"
-                : restartConfirm
+            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-11 flex items-center justify-center gap-2 ${restarting
+              ? "bg-[rgba(0,255,136,0.05)] border-[rgba(0,255,136,0.1)] text-[rgba(0,255,136,0.4)] cursor-not-allowed"
+              : restartConfirm
                 ? "bg-[rgba(0,255,136,0.18)] border-[rgba(0,255,136,0.35)] text-[#00ff88]"
                 : "bg-[rgba(0,255,136,0.1)] border-[rgba(0,255,136,0.2)] text-[#00ff88] hover:bg-[rgba(0,255,136,0.18)]"
-            }`}
+              }`}
             style={{ fontSize: "0.85rem" }}
             data-testid="restart-node-btn"
           >
@@ -312,11 +308,10 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
           <button
             onClick={handleRemoveClick}
             disabled={restarting}
-            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-[44px] flex items-center justify-center gap-2 ${
-              removeConfirm
-                ? "bg-[rgba(255,51,102,0.15)] border-[rgba(255,51,102,0.3)] text-[#ff3366]"
-                : "bg-[rgba(255,51,102,0.08)] border-[rgba(255,51,102,0.2)] text-[#ff3366] hover:bg-[rgba(255,51,102,0.15)]"
-            }`}
+            className={`flex-1 py-2.5 rounded-xl border transition-all min-h-11 flex items-center justify-center gap-2 ${removeConfirm
+              ? "bg-[rgba(255,51,102,0.15)] border-[rgba(255,51,102,0.3)] text-[#ff3366]"
+              : "bg-[rgba(255,51,102,0.08)] border-[rgba(255,51,102,0.2)] text-[#ff3366] hover:bg-[rgba(255,51,102,0.15)]"
+              }`}
             style={{ fontSize: "0.85rem" }}
             data-testid="remove-node-btn"
           >
@@ -325,6 +320,6 @@ export function NodeDetailModal({ node, onClose, onNodeRemoved }: NodeDetailModa
           </button>
         </div>
       </div>
-    </div>
+    </div >
   );
 }

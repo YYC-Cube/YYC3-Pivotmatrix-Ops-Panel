@@ -21,20 +21,20 @@
  * @exports: useWebSocketData, WebSocketContext
  */
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type {
+  AlertData,
   ConnectionState,
   NodeData,
-  AlertData,
   ThroughputPoint,
   WSMessage,
   WebSocketDataState,
 } from "../types";
 
 import { getAPIConfig } from "../lib/api-config";
-import { useNodeSlice } from "../store/slices/node-slice";
 import { dataBus } from "../lib/data-bus";
+import { useNodeSlice } from "../store/slices/node-slice";
 
 // ============================================================
 // Simulated Data Generator — 从 useNodeSlice 读取初始数据
@@ -75,6 +75,7 @@ function generateThroughputPoint(): ThroughputPoint {
 const MAX_THROUGHPUT_HISTORY = 60;
 const SIMULATE_INTERVAL_MS = 2000;
 const RECONNECT_DELAY_MS = 5000;
+const MAX_RECONNECT_ATTEMPTS = 3;
 
 export function useWebSocketData(): WebSocketDataState {
   const [connectionState, setConnectionState] = useState<ConnectionState>("connecting");
@@ -206,10 +207,20 @@ export function useWebSocketData(): WebSocketDataState {
         if (!simulateTimerRef.current) {
           simulateTimerRef.current = setInterval(runSimulation, SIMULATE_INTERVAL_MS);
         }
-        reconnectTimerRef.current = setTimeout(() => {
-          setReconnectCount((c) => c + 1);
-          connectWSRef.current?.();
-        }, RECONNECT_DELAY_MS);
+        // 指数退避重连，最多尝试 MAX_RECONNECT_ATTEMPTS 次
+        setReconnectCount((c) => {
+          const next = c + 1;
+          if (next <= MAX_RECONNECT_ATTEMPTS) {
+            const delay = Math.min(RECONNECT_DELAY_MS * Math.pow(2, next - 1), 30000);
+            console.info(`[WebSocket] 重连 ${next}/${MAX_RECONNECT_ATTEMPTS}，延迟 ${delay}ms`);
+            reconnectTimerRef.current = setTimeout(() => {
+              connectWSRef.current?.();
+            }, delay);
+          } else {
+            console.info(`[WebSocket] 已达最大重连次数 (${MAX_RECONNECT_ATTEMPTS})，切换为模拟模式`);
+          }
+          return next;
+        });
       };
 
       ws.onerror = () => {

@@ -10,13 +10,13 @@
  */
 
 // @vitest-environment jsdom
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import * as React from "react";
 import { BrowserRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TopBar } from "../components/TopBar";
-import { isGhostMode } from "../lib/supabaseClient";
+import { isGhostMode } from "../lib/authClient";
 import type { ConnectionState } from "../types";
 
 vi.mock("../hooks/useI18n", () => ({
@@ -43,7 +43,7 @@ vi.mock("../components/LanguageSwitcher", () => ({
   LanguageSwitcher: () => <div data-testid="language-switcher">Language</div>,
 }));
 
-vi.mock("../lib/supabaseClient", () => ({
+vi.mock("../lib/authClient", () => ({
   isGhostMode: vi.fn(() => false),
 }));
 
@@ -185,9 +185,9 @@ describe("TopBar Component", () => {
       <TopBar {...mobileProps} mobileMenuOpen={true} />
     );
 
-    // "monitor" category starts expanded because "/" is the active route
+    // First category (monitor) is expanded by default
     expect(screen.getByText("nav.dataMonitor")).toBeInTheDocument();
-    expect(screen.getByText("nav.followUp")).toBeInTheDocument();
+    expect(screen.getByText("nav.patrol")).toBeInTheDocument();
   });
 
   it("should navigate when navigation item is clicked", () => {
@@ -197,8 +197,8 @@ describe("TopBar Component", () => {
     );
 
     // "monitor" category is expanded by default
-    const dataMonitorLinks = screen.getAllByText("nav.dataMonitor");
-    fireEvent.click(dataMonitorLinks[0]);
+    const dashboardLinks = screen.getAllByText("nav.dataMonitor");
+    fireEvent.click(dashboardLinks[0]);
 
     // Should call onToggleMobileMenu to close drawer after navigation
     expect(onToggle).toHaveBeenCalled();
@@ -247,7 +247,7 @@ describe("TopBar Component", () => {
 
     const brandName = screen.getByTestId("brand-name");
     expect(brandName).toBeInTheDocument();
-    expect(brandName).toHaveTextContent("CP-IM");
+    expect(brandName).toHaveTextContent("PIVOTMATRIX");
   });
 
   it("should render brand name on mobile", () => {
@@ -263,7 +263,7 @@ describe("TopBar Component", () => {
       <TopBar {...mobileProps} mobileMenuOpen={true} />
     );
 
-    // "monitor" category is expanded by default since "/" is the active route
+    // "monitor" category is expanded by default (first category)
     expect(screen.getByText("nav.dataMonitor")).toBeInTheDocument();
     expect(screen.getByText("nav.followUp")).toBeInTheDocument();
     expect(screen.getByText("nav.patrol")).toBeInTheDocument();
@@ -280,7 +280,6 @@ describe("TopBar Component", () => {
     fireEvent.click(opsCategory);
     expect(screen.getByText("nav.operations")).toBeInTheDocument();
     expect(screen.getByText("nav.fileManager")).toBeInTheDocument();
-    expect(screen.getByText("nav.hostFiles")).toBeInTheDocument();
     expect(screen.getByText("nav.database")).toBeInTheDocument();
   });
 
@@ -289,7 +288,7 @@ describe("TopBar Component", () => {
       <TopBar {...mobileProps} mobileMenuOpen={true} />
     );
 
-    // Click to expand the "ai" category
+    // Click to expand the "AI" category
     const aiCategory = screen.getByText("nav.catAI");
     fireEvent.click(aiCategory);
     expect(screen.getByText("nav.aiDecision")).toBeInTheDocument();

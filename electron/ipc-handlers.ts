@@ -257,7 +257,7 @@ export function registerSystemMonitorHandlers(): void {
       return createSuccessResponse([
         {
           pid: process.pid,
-          name: "YYC3-Cloud-Intelli-Matrix",
+          name: "YYC3-Pivotmatrix-Ops-Panel",
           cpu: 0,
           memory: process.memoryUsage().heapUsed,
           status: "running",

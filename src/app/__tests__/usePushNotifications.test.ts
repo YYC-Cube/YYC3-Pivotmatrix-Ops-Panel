@@ -218,7 +218,7 @@ describe("usePushNotifications", () => {
       result.current.sendAlert("info", "Test Message", "Test Detail");
 
       expect(mockCreate).toHaveBeenCalledWith(
-        "CP-IM 信息",
+        "言语云枢·智能矩阵 信息",
         expect.objectContaining({
           body: "Test Message\nTest Detail",
           tag: "cpim-alert-info",
@@ -236,7 +236,7 @@ describe("usePushNotifications", () => {
       result.current.sendAlert("warning", "Test Warning");
 
       expect(mockCreate).toHaveBeenCalledWith(
-        "CP-IM 告警",
+        "言语云枢·智能矩阵 告警",
         expect.objectContaining({
           body: "Test Warning",
           tag: "cpim-alert-warning",
@@ -254,7 +254,7 @@ describe("usePushNotifications", () => {
       result.current.sendAlert("error", "Test Error", "Error Detail");
 
       expect(mockCreate).toHaveBeenCalledWith(
-        "CP-IM 错误",
+        "言语云枢·智能矩阵 错误",
         expect.objectContaining({
           body: "Test Error\nError Detail",
           tag: "cpim-alert-error",
@@ -272,7 +272,7 @@ describe("usePushNotifications", () => {
       result.current.sendAlert("critical", "Critical Alert");
 
       expect(mockCreate).toHaveBeenCalledWith(
-        "CP-IM 严重告警",
+        "言语云枢·智能矩阵 严重告警",
         expect.objectContaining({
           body: "Critical Alert",
           tag: "cpim-alert-critical",
@@ -301,7 +301,7 @@ describe("usePushNotifications", () => {
       result.current.sendAlert("info", "Test Message");
 
       expect(mockCreate).toHaveBeenCalledWith(
-        "CP-IM 信息",
+        "言语云枢·智能矩阵 信息",
         expect.objectContaining({
           body: "Test Message",
         })

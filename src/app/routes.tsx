@@ -9,11 +9,11 @@
  * @tags: [module],[routes]
  */
 
-import { createHashRouter } from "react-router";
 import { lazy, Suspense, type ComponentType } from "react";
+import { createHashRouter } from "react-router";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Layout } from "./components/Layout";
 import { NotFound } from "./components/NotFound";
-import { ErrorBoundary } from "./components/ErrorBoundary";
 
 // ============================================================
 //  Loading 占位组件
@@ -148,12 +148,6 @@ const StorageManager = lazy(() =>
 const ArchitectureAudit = lazy(() =>
   import("./components/ArchitectureAudit").then((m) => ({ default: m.ArchitectureAudit })),
 );
-const AIFamilyPage = lazy(() =>
-  import("./components/AIFamilyPage").then((m) => ({ default: m.AIFamilyPage })),
-);
-const AIFamilyRouter = lazy(() =>
-  import("./components/ai-family/AIFamilyRouter").then((m) => ({ default: m.AIFamilyRouter })),
-);
 const ServiceConnectionTest = lazy(() =>
   import("./components/ServiceConnectionTest").then((m) => ({ default: m.ServiceConnectionTest })),
 );
@@ -168,12 +162,6 @@ const VariableCenter = lazy(() =>
 );
 const UnifiedSettingsPanel = lazy(() =>
   import("./components/UnifiedSettingsPanel").then((m) => ({ default: m.UnifiedSettingsPanel })),
-);
-const HotelDashboard = lazy(() =>
-  import("./components/HotelDashboard").then((m) => ({ default: m.HotelDashboard })),
-);
-const SDKChatPanel = lazy(() =>
-  import("./components/SDKChatPanel").then((m) => ({ default: m.SDKChatPanel })),
 );
 const ConfigExportCenter = lazy(() =>
   import("./components/ConfigExportCenter").then((m) => ({ default: m.ConfigExportCenter })),
@@ -219,15 +207,11 @@ export const router = createHashRouter([
       { path: "db-connections", Component: withSuspense(DatabaseConnectionPanel) },
       { path: "connection-monitor", Component: withSuspense(ConnectionMonitorPanel) },
       { path: "architecture", Component: withSuspense(ArchitectureAudit) },
-      { path: "ai-family", Component: withSuspense(AIFamilyPage) },
-      { path: "ai-family/:subpage", Component: withSuspense(AIFamilyRouter) },
       { path: "connection-test", Component: withSuspense(ServiceConnectionTest) },
       { path: "storage", Component: withSuspense(StorageManager) },
       { path: "config-center", Component: withSuspense(ConfigCenter) },
       { path: "variables", Component: withSuspense(VariableCenter) },
       { path: "unified-settings", Component: withSuspense(UnifiedSettingsPanel) },
-      { path: "hotel-dashboard", Component: withSuspense(HotelDashboard) },
-      { path: "sdk-chat", Component: withSuspense(SDKChatPanel) },
       { path: "export-center", Component: withSuspense(ConfigExportCenter) },
       { path: "*", Component: NotFound },
     ],

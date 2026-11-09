@@ -16,56 +16,25 @@
  * - 未来可在此添加跨 Slice 操作 (thunks / 中间件)
  */
 
-export { useNodeSlice } from './slices/node-slice';
-export { useMetricsSlice } from './slices/metrics-slice';
+export { useAISuggestionSlice } from './slices/ai-suggestion-slice';
 export { useAppSlice } from './slices/app-slice';
-export { useLogSlice } from './slices/log-slice';
 export { useDbConnSlice } from './slices/db-conn-slice';
 export type { PoolConfig } from './slices/db-conn-slice';
-export { useUserMgmtSlice } from './slices/user-mgmt-slice';
-export { useNetworkSlice } from './slices/network-slice';
 export { useFollowUpSlice } from './slices/follow-up-slice';
-export { useModelSlice } from './slices/model-slice';
-export { useFamilyMemberSlice } from './slices/family-member-slice';
-export { useFamilyMessageSlice } from './slices/family-message-slice';
-export { useProviderSlice } from './slices/provider-slice';
-export { useFamilySettingsSlice } from './slices/family-settings-slice';
-export { useAISuggestionSlice } from './slices/ai-suggestion-slice';
+export { useFSSlice } from './slices/fs-slice';
 export { useIDESettingsSlice } from './slices/ide-settings-slice';
+export { useLogSlice } from './slices/log-slice';
+export { useMetricsSlice } from './slices/metrics-slice';
+export { useModelSlice } from './slices/model-slice';
+export { useNetworkSlice } from './slices/network-slice';
+export { useNodeSlice } from './slices/node-slice';
+export { useOfflineSlice } from './slices/offline-slice';
+export { useOperationSlice } from './slices/operation-slice';
+export { useProviderSlice } from './slices/provider-slice';
+export { useSDKSessionSlice } from './slices/sdk-session-slice';
 export { useUIPrefsSlice } from './slices/ui-prefs-slice';
 export type { AlertThresholds } from './slices/ui-prefs-slice';
-export { useOfflineSlice } from './slices/offline-slice';
-export { useFSSlice } from './slices/fs-slice';
-export { useSDKSessionSlice } from './slices/sdk-session-slice';
-export type { VoiceProfile, VoiceConversation, FamilyMessage, FamilyUIConfig, MemberModelAssignment, CreatedWork } from './slices/family-settings-slice';
+export { useUserMgmtSlice } from './slices/user-mgmt-slice';
 
 export type { NodeData } from '../types';
-export type { ModelPerfEntry, ModelDistEntry, RadarEntry } from './slices/metrics-slice';
-
-import { useNodeSlice } from './slices/node-slice';
-import { useMetricsSlice } from './slices/metrics-slice';
-import { useAppSlice } from './slices/app-slice';
-import { useFamilyMemberSlice } from './slices/family-member-slice';
-import { useFamilyMessageSlice } from './slices/family-message-slice';
-
-/**
- * 组合 Hook — 一次性获取多个 Slice 状态（按需使用）
- *
- * 用法：
- * const { nodes, derived, modelPerf, alerts } = useUnifiedStore();
- */
-export function useUnifiedStore() {
-  const nodeState = useNodeSlice();
-  const metricsState = useMetricsSlice();
-  const appState = useAppSlice();
-  const familyState = useFamilyMemberSlice();
-  const messageState = useFamilyMessageSlice();
-
-  return {
-    ...nodeState,
-    ...metricsState,
-    ...appState,
-    members: familyState.members,
-    messages: messageState.messages,
-  };
-}
+export type { ModelDistEntry, ModelPerfEntry, PredictionEntry, RadarEntry } from './slices/metrics-slice';

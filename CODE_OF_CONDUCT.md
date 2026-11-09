@@ -1,12 +1,12 @@
 ---
 file: CODE_OF_CONDUCT.md
-description: YYC³ Cloud Intelli-Matrix 行为准则 · 社区行为规范
-author: YanYuCloudCube Team <admin@0379.email>
+description: 言语云枢·智能矩阵 行为准则 · 社区行为规范
+author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-02-26
 updated: 2026-04-09
 status: stable
-tags: [policy],[code-of-conduct],[community]
+tags: [policy, code-of-conduct, community]
 category: policy
 language: zh-CN
 audience: all
@@ -99,10 +99,20 @@ complexity: basic
 
 ---
 
-<div align="center">
+## 变更历史
 
-**YanYuCloudCube Team**
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-02-26 | 初始行为准则（基于 Contributor Covenant 2.1） | YYC³ Team |
+| v1.1.0 | 2026-11-10 | 同步品牌名「言语云枢·智能矩阵」与仓库地址；页脚统一为团队标准标尾 | YYC³ Team |
 
-[Words Initiate Quadrants, Language Serves as Core for Future](https://github.com/YYC-Cube/YYC3-Cloud-Intelli-Matrix)
+---
 
-</div>
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

@@ -53,7 +53,7 @@ export function OperationChain({ events, compact = false }: OperationChainProps)
             {/* Vertical line */}
             {!isLast && (
               <div
-                className="absolute left-[13px] top-[28px] w-[2px]"
+                className="absolute left-[13px] top-[28px] w-0_5"
                 style={{
                   height: compact ? "24px" : "32px",
                   background: event.isCurrent
@@ -66,7 +66,7 @@ export function OperationChain({ events, compact = false }: OperationChainProps)
             {/* Node dot */}
             <div
               className={`
-                relative shrink-0 w-[28px] h-[28px] rounded-full flex items-center justify-center
+                relative shrink-0 w-7 h-7 rounded-full flex items-center justify-center
                 ${event.isCurrent
                   ? `ring-2 ring-offset-1 ring-offset-[#060e1f] ring-[${config.color}]`
                   : ""
