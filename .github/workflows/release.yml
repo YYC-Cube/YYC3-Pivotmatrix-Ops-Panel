@@ -23,6 +23,10 @@ permissions:
   contents: read
 
 env:
+  # 依赖中的 git@github.com: 形式 URL 在 CI 无 SSH 凭据，统一重写为 HTTPS
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: "url.https://github.com/.insteadOf"
+  GIT_CONFIG_VALUE_0: "git@github.com:"
   NODE_VERSION: '20.x'
 
 concurrency:
