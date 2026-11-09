@@ -14,8 +14,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/ci.yml?branch=main&style=flat-square&logo=github&label=CI)](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/actions/workflows/ci.yml)
 [![Deploy Pages](https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/deploy-pages.yml?branch=main&style=flat-square&logo=githubpages&label=Pages)](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/actions/workflows/deploy-pages.yml)
-[![Release](https://img.shields.io/github/v/release/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel?style=flat-square&logo=github&label=Release)](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/releases)
-[![License](https://img.shields.io/github/license/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel?style=flat-square&color=blue)](./LICENSE)
+[![Version](https://img.shields.io/github/package-json/v/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel?style=flat-square&logo=github&label=Version&color=orange)](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/releases)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
 [![Stars](https://img.shields.io/github/stars/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel?style=flat-square&logo=github)](https://github.com/YYC-Cube/YYC3-Pivotmatrix-Ops-Panel/stargazers)
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
