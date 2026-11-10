@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  // Vite 冷启动需预构建依赖，首屏可能超过默认 30s；放宽单测超时避免硬门禁抖动
+  timeout: 120_000,
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -35,6 +38,6 @@ export default defineConfig({
     command: 'pnpm dev',
     url: 'http://localhost:3218',
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 180_000,
   },
 });

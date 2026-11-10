@@ -177,7 +177,10 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
 
             {/* Error */}
             {error && (
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[rgba(255,51,102,0.08)] border border-[rgba(255,51,102,0.2)]">
+              <div
+                data-testid="login-error"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[rgba(255,51,102,0.08)] border border-[rgba(255,51,102,0.2)]"
+              >
                 <AlertCircle className="w-4 h-4 text-[#ff3366] shrink-0" />
                 <span className="text-[#ff3366]" style={{ fontSize: "0.75rem" }}>{error}</span>
               </div>
@@ -213,6 +216,7 @@ export function Login({ onLoginSuccess, onGhostLogin }: LoginProps) {
           {onGhostLogin && (
             <button
               type="button"
+              data-testid="ghost-login-button"
               onClick={handleGhostLogin}
               disabled={ghostActivating}
               onMouseEnter={() => setGhostHover(true)}

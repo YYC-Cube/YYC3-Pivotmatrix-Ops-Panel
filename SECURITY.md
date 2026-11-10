@@ -2,9 +2,9 @@
 file: SECURITY.md
 description: 言语云枢·智能矩阵 · 安全策略与漏洞报告
 author: YYC³ Team
-version: 1.0.0
+version: 1.2.0
 created: 2026-02-27
-updated: 2026-02-27
+updated: 2026-11-10
 status: published
 tags: [security, vulnerability-reporting, best-practices]
 ---
@@ -163,12 +163,24 @@ pnpm audit fix
 pnpm update
 ```
 
+#### CI 供应链门禁
+
+- `security-scan` 任务执行 Trivy `fs` 扫描，范围锁定**随包分发的生产依赖**，`severity: HIGH,CRITICAL`、`ignore-unfixed: true`，`exit-code: 1` 直接阻断流水线。
+- 2026-11-10 基线为 0：已通过 `pnpm overrides`（`js-yaml` / `fast-uri` / `ws` / `builder-util-runtime` / `deepmerge-ts`）与 `react-router` 升级至 7.18.5 清理全部生产依赖 HIGH。
+- 已知误报或暂不可修项通过根目录 `.trivyignore`（支持 `exp:` 过期时间）登记，必须注明原因与复核日期。
+- 开发工具链（electron-builder / lighthouse 等）漏洞不进入阻断门禁，由 Dependabot 月度 PR 跟踪；可按需本地执行 `trivy fs --include-dev-deps` 复核。
+
+#### 发布签名凭据
+
+桌面安装包签名与公证所需的 Secrets（`MAC_CERTIFICATE`、`MAC_CERTIFICATE_PASSWORD`、`APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID`、`WIN_CERTIFICATE`、`WIN_CERTIFICATE_PASSWORD`）仅在 Release 流水线读取，缺失时自动降级为未签名产物，不产出明文证书。完整清单见 `docs/16-YYC3-PMO-开发者-全套文档/YYC3-PMO-开发者-部署运维.md`。
+
 #### 使用可信的依赖
 
 | 依赖 | 用途 | 来源 |
 |------|------|------|
 | React | UI 框架 | [reactjs.org](https://reactjs.org/) |
-| Supabase | 后端服务 | [supabase.com](https://supabase.com/) |
+| Hono | 自研 API 网关 | [hono.dev](https://hono.dev/) |
+| Prisma | PostgreSQL 数据访问 | [prisma.io](https://www.prisma.io/) |
 | Vite | 构建工具 | [vitejs.dev](https://vitejs.dev/) |
 
 ---
@@ -177,27 +189,30 @@ pnpm update
 
 ### Ghost Mode
 
-Ghost Mode 是一个开发便捷功能，仅用于开发环境：
+Ghost Mode 是仅用于开发与 E2E 的免认证入口，生产构建中由代码硬性关闭：
 
 ```typescript
-// 检查是否在 Ghost Mode
-if (import.meta.env.VITE_GHOST_MODE === 'true') {
-  // 跳过 Supabase 认证
-  // 使用本地数据
+// src/app/lib/authClient.ts
+export function ghostSignIn(): AppSession | null {
+  if (env.PROD) {
+    console.error("[Auth] Ghost mode is disabled in production builds");
+    return null;
+  }
+  // 非生产构建：创建 admin 级本地会话
 }
 ```
 
 **重要**：
-- ⚠️ Ghost Mode 不应在生产环境使用
-- ⚠️ Ghost Mode 的所有数据仅存储在 localStorage
-- ⚠️ 生产部署时必须禁用 Ghost Mode
+- ⚠️ 生产构建（`vite build`）下 Ghost Mode 不可用，无需额外配置
+- ⚠️ Ghost Mode 会话与标记仅存储在 localStorage（`yyc3_session` / `yyc3_ghost`）
+- ⚠️ 不得为线上环境构建开启绕过认证的定制分支
 
 ### 数据加密
 
 项目使用以下安全措施：
 
 - ✅ HTTPS 通信（生产环境）
-- ✅ Supabase 提供的加密认证
+- ✅ 服务端 scrypt 口令散列 + SHA-256 令牌指纹，明文令牌不落库
 - ✅ 敏感信息不记录到日志
 - ✅ WebSocket 连接验证
 
@@ -285,36 +300,31 @@ const apiKey = import.meta.env.VITE_API_KEY;
 
 ## 🔐 认证与授权
 
-### Supabase 认证
+### 自研 API 认证（Hono + PostgreSQL 15 + Redis）
 
-项目使用 Supabase 进行身份验证：
+前端通过 `src/app/lib/authClient.ts` 统一访问认证能力，`VITE_AUTH_MODE=server` 时走 `/api/v1/auth/*`：
 
 ```typescript
-// 登录
-const { data, error } = await supabase.auth.signInWithPassword({
-  email: 'user@example.com',
-  password: 'secure-password',
+import { auth } from "../lib/authClient";
+
+// 登录：服务端校验 scrypt 口令散列，签发 Bearer 会话令牌
+const { data, error } = await auth.signInWithPassword({
+  email: "user@example.com",
+  password: "secure-password",
 });
 
-// 注册
-const { data, error } = await supabase.auth.signUp({
-  email: 'user@example.com',
-  password: 'secure-password',
-});
+// 会话校验（服务端比对令牌 SHA-256 指纹）
+const valid = await auth.verifySession();
 
 // 登出
-await supabase.auth.signOut();
+await auth.signOut();
 ```
 
 ### 会话管理
 
-```typescript
-// 会话存储在 localStorage
-const SESSION_KEY = 'yyc3-session';
-
-// 会话自动过期
-const MAX_SESSION_AGE = 24 * 60 * 60 * 1000; // 24 小时
-```
+- 会话存于 localStorage `yyc3_session`，服务端仅在 Redis / PostgreSQL 中保存令牌指纹，不落明文令牌。
+- 令牌具备过期时间，过期后 `authClient` 自动清理，服务端 `requireAuth` 拒绝失效会话。
+- Ghost Mode 仅非生产构建可用（`ghostSignIn` 内 `env.PROD` 直接拒绝），不可用于线上绕过认证。
 
 ---
 
@@ -429,15 +439,17 @@ add_header 'Access-Control-Max-Age' 3600;
 # .env.example
 # 不要将此文件提交到版本控制
 
-# Supabase 配置
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key-here
+# 自研 API（服务端）
+PMO_DB_URL=postgresql://user:password@yyc3-22:5432/pivotmatrix
+PMO_REDIS_URL=redis://yyc3-22:6379
+PMO_SESSION_SECRET=change-me
+
+# 前端认证模式：local（Mock）| server（自研 API）
+VITE_AUTH_MODE=server
+VITE_API_BASE_URL=https://ops.yyc3.top
 
 # WebSocket 配置
 VITE_WS_URL=wss://yourdomain.com/ws
-
-# Ghost Mode（仅开发）
-VITE_GHOST_MODE=false
 ```
 
 ### TypeScript 安全配置
@@ -501,6 +513,7 @@ VITE_GHOST_MODE=false
 | 版本 | 日期 | 变更 |
 |------|------|------|
 | v0.1.0 | 2026-02-27 | 初始安全策略 |
+| v1.2.0 | 2026-11-10 | 认证章节改为自研 Hono + PG15 + Redis；新增 Trivy 供应链门禁与发布签名凭据说明 |
 | v1.1.0 | 2026-11-10 | 同步品牌名「言语云枢·智能矩阵」与仓库地址；新增支持版本矩阵；页脚统一为团队标准标尾 |
 
 ---

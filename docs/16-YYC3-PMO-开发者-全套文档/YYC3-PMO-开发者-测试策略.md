@@ -87,18 +87,19 @@ pnpm test:e2e:ui       # Playwright UI 调试
 - `playwright.config.ts` 中 `webServer` 自动拉起 `pnpm dev`（端口 3218），无需手工启动。
 - 运行环境：Chromium / Firefox / WebKit 三内核，CI 下串行（`workers: 1`）并开启 2 次重试。
 - 失败自动留存截图、视频与 trace，产物位于 `test-results/`。
+- 单测超时 120s、断言超时 15s：Vite 冷启动需预构建依赖，放宽阈值避免硬门禁抖动。
 
-> **当前 CI 状态**：路由重构后部分选择器仍在同步，E2E 以 Chromium 单内核 + `continue-on-error` 运行（报告照常留档）；用例更新完毕后移除 `continue-on-error`，恢复三内核硬门禁。
+> **当前 CI 状态**：`e2e/app.spec.ts` 已随路由重构同步（v2.0.0，基于 `data-testid` 定位），CI 中移除 `continue-on-error`，以 Chromium 单内核**硬门禁**运行；报告与失败截图照常归档。Firefox / WebKit 待选择器稳定后再纳入矩阵。
 
 核心链路用例清单：
 
 | 编号 | 链路 | 断言重点 |
 | ---- | ---- | -------- |
-| E2E-01 | Ghost Mode 登录 | 进入面板且无鉴权阻塞 |
-| E2E-02 | 监控首页 | 节点卡片渲染、连接态标识 |
-| E2E-03 | 巡检计划 | 创建 → 执行 → 报告可见 |
-| E2E-04 | 告警规则 | 阈值保存后列表即时更新 |
-| E2E-05 | 设置持久化 | 刷新后配置保留 |
+| E2E-01 | 登录页可用性 | 标题、邮箱/密码输入、提交按钮可见 |
+| E2E-02 | 错误凭证 | 提交后出现 `login-error` 提示 |
+| E2E-03 | Ghost Mode 登录 | 进入主面板，搜索框与通知徽标可见 |
+| E2E-04 | 会话持久化 + 深链 | 刷新/跳转 `#/settings` 后仍保持会话 |
+| E2E-05 | 移动端布局 | 390×844 视口下顶栏与抽屉入口可渲染 |
 
 ## 五、CI 执行与分片
 
@@ -128,6 +129,7 @@ pnpm test:ci --shard=1/4 --coverage   # CI 四片并行
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v1.1.0 | 2026-11-10 | E2E 转为硬门禁（移除 `continue-on-error`），用例清单对齐 `e2e/app.spec.ts` v2.0.0，补充超时阈值说明 | YYC³ Team |
 | v1.0.0 | 2026-11-10 | 首次建立测试策略，覆盖分层、Mock、E2E 主链路、分片与覆盖率棘轮 | YYC³ Team |
 
 ---

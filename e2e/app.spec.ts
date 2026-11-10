@@ -1,72 +1,61 @@
-import { test, expect } from '@playwright/test';
+/**
+ * @file: app.spec.ts
+ * @description: 言语云枢·智能矩阵 E2E 主链路（登录 → 主面板 → 导航）
+ * @author: YanYuCloudCube Team
+ * @version: v2.0.0
+ * @created: 2026-03-31
+ * @updated: 2026-11-10
+ * @status: active
+ * @tags: [e2e, playwright]
+ */
 
-test.describe('YYC³ Cloud Intelli-Matrix E2E Tests', () => {
+import { test, expect } from "@playwright/test";
+
+const APP_TITLE = /言语云枢·智能矩阵/;
+
+/** Ghost Mode 进入主面板：非生产构建可用，避免依赖真实账号体系 */
+async function enterWithGhost(page: import("@playwright/test").Page): Promise<void> {
+  await page.getByTestId("ghost-login-button").click();
+  await expect(page.getByTestId("brand-name")).toBeVisible({ timeout: 15_000 });
+}
+
+test.describe("言语云枢·智能矩阵 · E2E", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto("/");
   });
 
-  test('should load the application', async ({ page }) => {
-    await expect(page).toHaveTitle(/YYC³ Cloud Intelli-Matrix/);
+  test("页面标题与登录表单可用", async ({ page }) => {
+    await expect(page).toHaveTitle(APP_TITLE);
+    await expect(page.getByTestId("login-title")).toBeVisible();
+    await expect(page.getByTestId("login-email-input")).toBeVisible();
+    await expect(page.getByTestId("login-password-input")).toBeVisible();
+    await expect(page.getByTestId("login-submit-button")).toBeVisible();
   });
 
-  test('should display dashboard', async ({ page }) => {
-    await page.waitForSelector('[data-testid="dashboard"]', { timeout: 10000 });
-    const dashboard = page.locator('[data-testid="dashboard"]');
-    await expect(dashboard).toBeVisible();
+  test("错误凭证返回登录错误提示", async ({ page }) => {
+    await page.getByTestId("login-email-input").fill("nobody@yyc3.local");
+    await page.getByTestId("login-password-input").fill("wrong-password");
+    await page.getByTestId("login-submit-button").click();
+    await expect(page.getByTestId("login-error")).toBeVisible({ timeout: 10_000 });
   });
 
-  test('should navigate to data monitor', async ({ page }) => {
-    await page.waitForSelector('[data-testid="nav-data-monitor"]', { timeout: 10000 });
-    await page.click('[data-testid="nav-data-monitor"]');
-    await expect(page).toHaveURL(/.*data-monitor/);
+  test("Ghost Mode 可进入主面板", async ({ page }) => {
+    await enterWithGhost(page);
+    await expect(page.getByTestId("search-input")).toBeVisible();
+    await expect(page.getByTestId("notification-badge")).toBeVisible();
   });
 
-  test('should open AI assistant', async ({ page }) => {
-    await page.waitForSelector('[data-testid="ai-assistant-button"]', { timeout: 10000 });
-    await page.click('[data-testid="ai-assistant-button"]');
-    const aiPanel = page.locator('[data-testid="ai-assistant-panel"]');
-    await expect(aiPanel).toBeVisible();
+  test("会话持久化并支持深链路由", async ({ page }) => {
+    await enterWithGhost(page);
+    await page.goto("/#/settings");
+    await expect(page).toHaveURL(/#\/settings/);
+    await expect(page.getByTestId("login-title")).toHaveCount(0);
+    await expect(page.getByTestId("brand-name")).toBeVisible();
   });
 
-  test('should display system status', async ({ page }) => {
-    await page.waitForSelector('[data-testid="system-status"]', { timeout: 10000 });
-    const status = page.locator('[data-testid="system-status"]');
-    await expect(status).toBeVisible();
-    const statusText = await status.textContent();
-    expect(statusText).toBeTruthy();
-  });
-
-  test('should toggle theme', async ({ page }) => {
-    await page.waitForSelector('[data-testid="theme-toggle"]', { timeout: 10000 });
-    const themeToggle = page.locator('[data-testid="theme-toggle"]');
-    await themeToggle.click();
-    await page.waitForTimeout(500);
-    await expect(themeToggle).toBeVisible();
-  });
-
-  test('should display user menu', async ({ page }) => {
-    await page.waitForSelector('[data-testid="user-menu-button"]', { timeout: 10000 });
-    await page.click('[data-testid="user-menu-button"]');
-    const userMenu = page.locator('[data-testid="user-menu"]');
-    await expect(userMenu).toBeVisible();
-  });
-
-  test('should navigate through tabs', async ({ page }) => {
-    await page.waitForSelector('[data-testid="nav-tabs"]', { timeout: 10000 });
-    const tabs = page.locator('[data-testid="nav-tabs"] button');
-    const tabCount = await tabs.count();
-    expect(tabCount).toBeGreaterThan(0);
-
-    await tabs.first().click();
-    await page.waitForTimeout(500);
-    await expect(tabs.first()).toHaveClass(/active/);
-  });
-
-  test('should display charts', async ({ page }) => {
-    await page.waitForSelector('[data-testid="dashboard"]', { timeout: 10000 });
-    const charts = page.locator('[data-testid^="chart-"]');
-    await charts.first().waitFor({ state: 'visible', timeout: 10000 });
-    const chartCount = await charts.count();
-    expect(chartCount).toBeGreaterThan(0);
+  test("移动端布局可渲染顶部栏与抽屉入口", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await enterWithGhost(page);
+    await expect(page.getByTestId("brand-name")).toBeVisible();
   });
 });

@@ -42,10 +42,14 @@ language: zh-CN
 - 新增统一运维 CLI `pmo`（doctor / dev / build / db / ssh / deploy / health）
 - 新增 `deploy/ssh/config.example`：MagicDNS 别名、跳板与保活，零硬编码 IP
 - Git hooks 改为 `core.hooksPath` 版本化管理；`check-headers` 全量 631 文件通过
+- 新增桌面安装包发布流水线：`build-electron` 三平台矩阵构建 DMG（arm64 + x64）/ NSIS / AppImage + deb，`attach-installers` 自动附加至同版本 Release
+- 新增发布签名 Secrets 清单（`MAC_CERTIFICATE`、`APPLE_ID`、`WIN_CERTIFICATE` 等），证书缺失时降级为未签名产物并输出告警
 
 ### Changed
 
 - **品牌全端同步**：Web 标签、PWA 名称、Electron 窗口标题、登录页、报告导出统一为「言语云枢·智能矩阵」（命名规范升级 v1.1.0）
+- **CI 门禁收紧**：E2E 移除 `continue-on-error` 转为 Chromium 硬门禁；Trivy `exit-code` 改为 `1`，生产依赖 HIGH/CRITICAL 基线清零（`pnpm overrides` 修复 `js-yaml` / `fast-uri` / `ws` / `builder-util-runtime` / `deepmerge-ts`，`react-router` 升级至 7.18.5）
+- Playwright 超时放宽至 120s、断言 15s，规避 Vite 冷启动导致的硬门禁抖动
 - `package.json`：`name` → `yyc3-pivotmatrix-ops-panel`，`productName` → `YYC³ Pivotmatrix Ops`，`appId` → `com.yyc3.pivotmatrix.ops`，发布目标仓库更正为 `YYC-Cube/YYC3-Pivotmatrix-Ops-Panel`
 - `docker-compose.yml` / `docker-compose.prod.yml`：统一 Compose 项目名 `yyc3-pivotmatrix`，镜像与容器名对齐新仓库，移除 Supabase 环境变量
 - CI：质量门禁改用 `pnpm type-check`，Lighthouse 改用 `vite preview` 产物预览，Docker 镜像增加 sha / semver 标签，工作流补齐最小权限与并发控制

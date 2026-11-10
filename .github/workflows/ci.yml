@@ -56,6 +56,11 @@ jobs:
         uses: actions/checkout@v6
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
+        env:
+          # 固定漏洞库源，避免 mirror.gcr.io 在部分网络环境超时
+          TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db
+          # 归档目录含历史 npm lockfile、构建产物无需扫描
+          TRIVY_SKIP_DIRS: "archives,dist,dist-electron,coverage,playwright-report,test-results,.pnpm-store"
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -63,8 +68,9 @@ jobs:
           output: "trivy-results.sarif"
           severity: "HIGH,CRITICAL"
           ignore-unfixed: true
-          # 先以报告模式运行，待高危漏洞基线梳理完成后改为 "1" 转为硬门禁
-          exit-code: "0"
+          # 2026-11-10 基线梳理：生产依赖 HIGH/CRITICAL 已清零（pnpm overrides + react-router 升级），
+          # 转为硬门禁；开发工具链漏洞由 Dependabot 跟踪，不进入本门禁
+          exit-code: "1"
       # 代码扫描（Code Scanning）需在仓库设置中开启；未开启时仅归档 SARIF，不阻断流水线
       - name: Upload Trivy results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v4
@@ -169,9 +175,7 @@ jobs:
       - name: Build project
         run: pnpm build
       - name: Run E2E tests
-        # 选择器仍在随路由重构同步：暂以 Chromium 单内核 + 非阻断运行，
-        # 用例更新完成后移除 continue-on-error 转为硬门禁
-        continue-on-error: true
+        # 选择器已随路由重构同步（e2e/app.spec.ts v2.0.0），Chromium 单内核硬门禁
         run: pnpm test:e2e --project=chromium
       - name: Upload Playwright report
         if: always()
