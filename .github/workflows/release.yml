@@ -129,6 +129,111 @@ jobs:
             release-${{ needs.validate-tag.outputs.version }}.zip
           retention-days: 30
 
+  build-electron:
+    name: Package Desktop (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    needs: [validate-tag]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: mac
+          - os: windows-latest
+            platform: win
+          - os: ubuntu-24.04
+            platform: linux
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ── macOS：证书存在时签名 + 公证，缺失时降级为未签名 DMG ──
+      - name: Build macOS installers (DMG · arm64 + x64)
+        if: matrix.platform == 'mac'
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            EXTRA_ARGS="--config.mac.notarize=true"
+          else
+            echo "::warning::APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID 未配置，跳过公证"
+          fi
+          if [ -z "$CSC_LINK" ]; then
+            echo "::warning::MAC_CERTIFICATE 未配置，产物为未签名 DMG（用户需手动放行 Gatekeeper）"
+          fi
+          pnpm build:mac $EXTRA_ARGS
+
+      # ── Windows：证书存在时签名 NSIS，缺失时降级为未签名安装包 ──
+      - name: Build Windows installer (NSIS · x64)
+        if: matrix.platform == 'win'
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CERTIFICATE }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CERTIFICATE_PASSWORD }}
+        run: |
+          if [ -z "$WIN_CSC_LINK" ]; then
+            echo "::warning::WIN_CERTIFICATE 未配置，产物为未签名 NSIS 安装包"
+          fi
+          pnpm build:win
+
+      # ── Linux：AppImage + deb ──
+      - name: Build Linux packages (AppImage + deb)
+        if: matrix.platform == 'linux'
+        run: pnpm build:linux
+
+      - name: Upload desktop artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.platform }}
+          path: |
+            dist-electron/*.dmg
+            dist-electron/*.exe
+            dist-electron/*.AppImage
+            dist-electron/*.deb
+            dist-electron/*.blockmap
+            dist-electron/latest*.yml
+          retention-days: 30
+          if-no-files-found: error
+
+  attach-installers:
+    name: Attach Desktop Installers to Release
+    runs-on: ubuntu-24.04
+    needs: [validate-tag, create-release, build-electron]
+    permissions:
+      contents: write
+    steps:
+      - name: Download desktop artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: installers
+          pattern: desktop-*
+          merge-multiple: true
+
+      - name: Upload installers to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ needs.validate-tag.outputs.version }}" installers/* \
+            --clobber --repo "${{ github.repository }}"
+
+      - name: Summarize installers
+        run: ls -lh installers
+
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-24.04
@@ -173,12 +278,16 @@ jobs:
 
             ### Installation
             ```bash
-            # Download and extract
+            # Web 静态产物
             tar -xzf release-${{ needs.validate-tag.outputs.version }}.tar.gz
-            
+
             # Or use zip
             unzip release-${{ needs.validate-tag.outputs.version }}.zip
             ```
+
+            ### 桌面安装包
+            DMG（macOS arm64/x64）、NSIS（Windows x64）、AppImage / deb（Linux x64）由 `build-electron` 构建完成后附加到本 Release。
+            未配置签名证书时产物未签名，macOS 需在「系统设置 → 隐私与安全性」中手动放行。
 
             ### Docker
             ```bash
@@ -271,14 +380,15 @@ jobs:
   notify-release:
     name: Notify Release
     runs-on: ubuntu-24.04
-    needs: [validate-tag, create-release, publish-docker]
+    needs: [validate-tag, create-release, build-electron, attach-installers, publish-docker]
     if: always()
     steps:
       - name: Send notification
         run: |
           echo "Release ${{ needs.validate-tag.outputs.version }} completed!"
           echo "Status: ${{ needs.create-release.result }} / ${{ needs.publish-docker.result }}"
-          
+          echo "Desktop: ${{ needs.build-electron.result }} / ${{ needs.attach-installers.result }}"
+
       - name: Slack notification (optional)
         if: always() && env.SLACK_WEBHOOK_URL != ''
         uses: slackapi/slack-github-action@v3

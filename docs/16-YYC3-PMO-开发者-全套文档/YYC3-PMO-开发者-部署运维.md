@@ -124,10 +124,50 @@ Git 标签 / 合并 main
 
 ---
 
+## 八、桌面安装包与签名发布
+
+`release.yml` 在版本标签（`v*`）或手动触发时构建三平台安装包，并附加到同版本 Release：
+
+| 平台 | 产物 | Runner | 类型 |
+| ---- | ---- | ------ | ---- |
+| macOS | `yyc3-pivotmatrix-ops-<版本>-mac-<arch>.dmg` | `macos-latest` | DMG（arm64 + x64） |
+| Windows | `yyc3-pivotmatrix-ops-<版本>-win-x64.exe` | `windows-latest` | NSIS |
+| Linux | `yyc3-pivotmatrix-ops-<版本>-linux-x64.AppImage` / `.deb` | `ubuntu-24.04` | AppImage + deb |
+
+### 签名与公证（配置后自动生效）
+
+| Secret | 用途 | 缺失时行为 |
+| ------ | ---- | ---------- |
+| `MAC_CERTIFICATE` | Developer ID Application 证书（base64 编码 `.p12`） | 输出未签名 DMG |
+| `MAC_CERTIFICATE_PASSWORD` | 证书口令 | 同上 |
+| `APPLE_ID` | 公证账号 | 跳过公证 |
+| `APPLE_APP_SPECIFIC_PASSWORD` | App 专用密码 | 跳过公证 |
+| `APPLE_TEAM_ID` | 团队 ID | 跳过公证 |
+| `WIN_CERTIFICATE` | Windows 代码签名证书（base64 编码 `.pfx`） | 输出未签名 NSIS |
+| `WIN_CERTIFICATE_PASSWORD` | 证书口令 | 同上 |
+
+- 证书以 base64 存入 Secrets，工作流通过 `CSC_LINK` / `WIN_CSC_LINK` 注入，electron-builder 自动完成签名；三项 Apple 凭据齐备时追加 `--config.mac.notarize=true` 完成公证。
+- 证书缺失时流水线**不失败**，仅输出 `::warning::` 并产出未签名安装包，供内部验证使用。
+- 资产上传使用内置 `GITHUB_TOKEN`（`contents: write`）；如需推送到其他仓库或外部存储，再配置个人访问令牌 `GH_TOKEN`。
+- CI 验证阶段（`ci.yml`）统一使用 `--dir` 打包，只校验可构建性，不产出安装包、不签名，规避无证书环境限制。
+
+### 安全门禁现状
+
+| 门禁 | 阈值 | 状态 |
+| ---- | ---- | ---- |
+| Trivy（`fs`，生产依赖） | HIGH / CRITICAL，忽略未修复 | 阻断（`exit-code: 1`）；2026-11-10 基线为 0 |
+| Trivy（开发工具链） | 同上 | 不阻断，由 Dependabot 跟踪 |
+| E2E（Playwright · Chromium） | 全用例通过 | 阻断 |
+
+> 漏洞库源固定为 `ghcr.io/aquasecurity/trivy-db`，避免部分网络下 `mirror.gcr.io` 超时；归档目录与构建产物通过 `TRIVY_SKIP_DIRS` 排除。
+
+---
+
 ## 变更历史
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v1.1.0 | 2026-11-10 | 新增桌面安装包签名发布章节、Secrets 清单与安全门禁现状（E2E / Trivy 转硬门禁） | YYC³ Team |
 | v1.0.0 | 2026-11-10 | 首次建立部署运维文档，覆盖节点分配、容器化、发布、回滚、监控与容灾 | YYC³ Team |
 
 ---
