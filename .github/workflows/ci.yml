@@ -56,25 +56,28 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.3.1
+        with:
+          version: v0.76.2
+          cache: true
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
         env:
           # 固定漏洞库源，避免 mirror.gcr.io 在部分网络环境超时
           TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db
-          # 归档目录含历史 npm lockfile、构建产物无需扫描
-          TRIVY_SKIP_DIRS: "archives,dist,dist-electron,coverage,playwright-report,test-results,.pnpm-store"
-          # 生产依赖与开发工具链均纳入扫描（2026-11-10 基线已清零）
-          TRIVY_INCLUDE_DEV_DEPS: "true"
-        with:
-          scan-type: "fs"
-          scan-ref: "."
-          format: "sarif"
-          output: "trivy-results.sarif"
-          severity: "HIGH,CRITICAL"
-          ignore-unfixed: true
-          # 基线梳理：生产依赖 + 开发工具链 HIGH/CRITICAL 均已清零（工具链批次升级 + pnpm overrides），
-          # 转为硬门禁；新增漏洞将直接阻断流水线
-          exit-code: "1"
+        # 直接调用 CLI：trivy-action 传入的 severity/exit-code 在新版本中被忽略，
+        # 会把 LOW/MEDIUM 一并计入退出码，导致门禁语义失真
+        run: |
+          trivy fs \
+            --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --include-dev-deps \
+            --skip-dirs archives,dist,dist-electron,coverage,playwright-report,test-results,.pnpm-store \
+            --format sarif \
+            --output trivy-results.sarif \
+            --exit-code 1 \
+            .
       # 代码扫描（Code Scanning）需在仓库设置中开启；未开启时仅归档 SARIF，不阻断流水线
       - name: Upload Trivy results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v4
