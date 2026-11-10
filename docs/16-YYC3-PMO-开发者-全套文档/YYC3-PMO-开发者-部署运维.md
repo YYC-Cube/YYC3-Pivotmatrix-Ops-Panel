@@ -155,11 +155,13 @@ Git 标签 / 合并 main
 
 | 门禁 | 阈值 | 状态 |
 | ---- | ---- | ---- |
-| Trivy（`fs`，生产依赖） | HIGH / CRITICAL，忽略未修复 | 阻断（`exit-code: 1`）；2026-11-10 基线为 0 |
-| Trivy（开发工具链） | 同上 | 不阻断，由 Dependabot 跟踪 |
+| Trivy（`fs`） | HIGH / CRITICAL，忽略未修复 | 阻断（`exit-code: 1`） |
+| └ 生产依赖 | 同上 | 0 项；`pnpm overrides` 清理 `js-yaml` / `fast-uri` / `ws` / `builder-util-runtime` / `deepmerge-ts` / `basic-ftp` 等 |
+| └ 开发工具链 | 同上 | 0 项（`TRIVY_INCLUDE_DEV_DEPS=true`）；工具链已升级至 electron 42.11.18、electron-builder 26.18.0、vite 8.3.7、@playwright/test 1.65.0、@lhci/cli 0.16.0 |
 | E2E（Playwright · Chromium） | 全用例通过 | 阻断 |
 
 > 漏洞库源固定为 `ghcr.io/aquasecurity/trivy-db`，避免部分网络下 `mirror.gcr.io` 超时；归档目录与构建产物通过 `TRIVY_SKIP_DIRS` 排除。
+> 工具链升级后本地需执行 `pnpm exec playwright install chromium`，否则 E2E 会因浏览器二进制版本不匹配直接失败。
 
 ---
 

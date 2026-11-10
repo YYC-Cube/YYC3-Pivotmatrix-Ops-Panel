@@ -61,14 +61,23 @@ describe("authClient (local mode)", () => {
     expect(error?.message).toContain("邮箱或密码");
   });
 
-  it("未配置口令的账号不可登录", async () => {
+  it("未配置口令时使用演示默认口令", async () => {
     const { data, error } = await mod.auth.signInWithPassword({
+      email: "dev@cloudpivot.local",
+      password: "dev123",
+    });
+
+    expect(error).toBeNull();
+    expect(data?.user.role).toBe("developer");
+  });
+
+  it("错误口令仍被拒绝", async () => {
+    const { data } = await mod.auth.signInWithPassword({
       email: "dev@cloudpivot.local",
       password: "any-password",
     });
 
     expect(data).toBeNull();
-    expect(error).not.toBeNull();
   });
 
   it("会话过期后自动清理", async () => {
@@ -100,10 +109,33 @@ describe("authClient (local mode)", () => {
   });
 
   it("Ghost Mode 生成 admin 级会话", () => {
+    expect(mod.GHOST_AVAILABLE).toBe(true);
     const session = mod.ghostSignIn();
     expect(session).not.toBeNull();
     expect(session?.user.role).toBe("admin");
     expect(session?.token.startsWith("ghost_")).toBe(true);
     expect(mod.isGhostMode()).toBe(true);
+  });
+
+  it("VITE_ENABLE_GHOST_MODE=false 时禁用 Ghost Mode", async () => {
+    vi.stubEnv("VITE_ENABLE_GHOST_MODE", "false");
+    vi.resetModules();
+    const disabled = await import("../lib/authClient");
+
+    expect(disabled.GHOST_AVAILABLE).toBe(false);
+    expect(disabled.ghostSignIn()).toBeNull();
+    expect(disabled.isGhostMode()).toBe(false);
+  });
+});
+
+describe("authClient (server mode)", () => {
+  it("server 模式下一律禁用 Ghost Mode", async () => {
+    vi.stubEnv("VITE_AUTH_MODE", "server");
+    vi.resetModules();
+    const server = await import("../lib/authClient");
+
+    expect(server.AUTH_MODE).toBe("server");
+    expect(server.GHOST_AVAILABLE).toBe(false);
+    expect(server.ghostSignIn()).toBeNull();
   });
 });

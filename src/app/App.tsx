@@ -31,7 +31,7 @@ import { useYYC3Head } from "./hooks/useYYC3Head";
 import { AuthContext } from "./lib/authContext";
 import { installGlobalErrorListeners } from "./lib/error-handler";
 import { isFigmaPlatformError } from "./lib/figma-error-filter";
-import { auth, ghostSignIn, isGhostMode } from "./lib/authClient";
+import { auth, ghostSignIn, GHOST_AVAILABLE, isGhostMode } from "./lib/authClient";
 import { router } from "./routes";
 import type { AppSession, UserRole } from "./types";
 
@@ -193,9 +193,14 @@ export default function App() {
     );
   }
 
-  // 未登录 - 显示登录页
+  // 未登录 - 显示登录页；server 鉴权模式下不暴露 Ghost 入口
   if (!authenticated) {
-    return <Login onLoginSuccess={handleLoginSuccess} onGhostLogin={handleGhostLogin} />;
+    return (
+      <Login
+        onLoginSuccess={handleLoginSuccess}
+        onGhostLogin={GHOST_AVAILABLE ? handleGhostLogin : undefined}
+      />
+    );
   }
 
   // 已登录 - 显示主应用

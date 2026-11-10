@@ -165,10 +165,10 @@ pnpm update
 
 #### CI 供应链门禁
 
-- `security-scan` 任务执行 Trivy `fs` 扫描，范围锁定**随包分发的生产依赖**，`severity: HIGH,CRITICAL`、`ignore-unfixed: true`，`exit-code: 1` 直接阻断流水线。
-- 2026-11-10 基线为 0：已通过 `pnpm overrides`（`js-yaml` / `fast-uri` / `ws` / `builder-util-runtime` / `deepmerge-ts`）与 `react-router` 升级至 7.18.5 清理全部生产依赖 HIGH。
+- `security-scan` 任务执行 Trivy `fs` 扫描，覆盖**生产依赖与开发工具链**（`TRIVY_INCLUDE_DEV_DEPS=true`），`severity: HIGH,CRITICAL`、`ignore-unfixed: true`，`exit-code: 1` 直接阻断流水线。
+- 2026-11-10 基线为 0：先以 `pnpm overrides` 清理生产依赖，再分批升级工具链（electron 42.11.18、electron-builder 26.18.0、vite 8.3.7、@playwright/test 1.65.0、@lhci/cli 0.16.0，移除废弃的 `@types/electron`），最终开发依赖同样清零后开启全量门禁。
 - 已知误报或暂不可修项通过根目录 `.trivyignore`（支持 `exp:` 过期时间）登记，必须注明原因与复核日期。
-- 开发工具链（electron-builder / lighthouse 等）漏洞不进入阻断门禁，由 Dependabot 月度 PR 跟踪；可按需本地执行 `trivy fs --include-dev-deps` 复核。
+- 升级工具链后需同步执行 `pnpm exec playwright install chromium`，浏览器二进制与 Playwright 版本必须匹配。
 
 #### 发布签名凭据
 
@@ -189,23 +189,18 @@ pnpm update
 
 ### Ghost Mode
 
-Ghost Mode 是仅用于开发与 E2E 的免认证入口，生产构建中由代码硬性关闭：
+Ghost Mode 是 Mock（local）鉴权模式下的免认证入口，用于本地演示与 E2E：
 
 ```typescript
 // src/app/lib/authClient.ts
-export function ghostSignIn(): AppSession | null {
-  if (env.PROD) {
-    console.error("[Auth] Ghost mode is disabled in production builds");
-    return null;
-  }
-  // 非生产构建：创建 admin 级本地会话
-}
+export const GHOST_AVAILABLE: boolean =
+  AUTH_MODE === "local" && env.VITE_ENABLE_GHOST_MODE !== "false";
 ```
 
 **重要**：
-- ⚠️ 生产构建（`vite build`）下 Ghost Mode 不可用，无需额外配置
-- ⚠️ Ghost Mode 会话与标记仅存储在 localStorage（`yyc3_session` / `yyc3_ghost`）
-- ⚠️ 不得为线上环境构建开启绕过认证的定制分支
+- ⚠️ `VITE_AUTH_MODE=server` 时 `GHOST_AVAILABLE` 恒为 false，登录页不渲染 Ghost 入口，`ghostSignIn()` 直接拒绝
+- ⚠️ local 模式本质是前端 Mock（无后端、无真实数据），会话仅存于 localStorage（`yyc3_session` / `yyc3_ghost`）
+- ⚠️ 需要彻底关闭时在构建环境设置 `VITE_ENABLE_GHOST_MODE=false`
 
 ### 数据加密
 

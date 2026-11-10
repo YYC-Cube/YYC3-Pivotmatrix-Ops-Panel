@@ -44,11 +44,14 @@ language: zh-CN
 - Git hooks 改为 `core.hooksPath` 版本化管理；`check-headers` 全量 631 文件通过
 - 新增桌面安装包发布流水线：`build-electron` 三平台矩阵构建 DMG（arm64 + x64）/ NSIS / AppImage + deb，`attach-installers` 自动附加至同版本 Release
 - 新增发布签名 Secrets 清单（`MAC_CERTIFICATE`、`APPLE_ID`、`WIN_CERTIFICATE` 等），证书缺失时降级为未签名产物并输出告警
+- 新增 `GHOST_AVAILABLE` 开关：local（Mock）模式可用、`VITE_AUTH_MODE=server` 恒禁用，登录页按可用性渲染 Ghost 入口
 
 ### Changed
 
 - **品牌全端同步**：Web 标签、PWA 名称、Electron 窗口标题、登录页、报告导出统一为「言语云枢·智能矩阵」（命名规范升级 v1.1.0）
 - **CI 门禁收紧**：E2E 移除 `continue-on-error` 转为 Chromium 硬门禁；Trivy `exit-code` 改为 `1`，生产依赖 HIGH/CRITICAL 基线清零（`pnpm overrides` 修复 `js-yaml` / `fast-uri` / `ws` / `builder-util-runtime` / `deepmerge-ts`，`react-router` 升级至 7.18.5）
+- **工具链分批升级**：electron 42.11.18、electron-builder 26.18.0、vite 8.3.7、@playwright/test 1.65.0、@lhci/cli 0.16.0，移除废弃的 `@types/electron`；开发依赖 HIGH/CRITICAL 同样清零后开启 `TRIVY_INCLUDE_DEV_DEPS=true` 全量门禁
+- **登录入口修复**：生产构建下 Ghost Mode 因 `env.PROD` 判断被静默拒绝、Mock 账号口令依赖未注入的构建变量而无法登录；改为按鉴权模式判定可用性并补充演示默认口令（`admin123` / `dev123`）
 - Playwright 超时放宽至 120s、断言 15s，规避 Vite 冷启动导致的硬门禁抖动
 - `package.json`：`name` → `yyc3-pivotmatrix-ops-panel`，`productName` → `YYC³ Pivotmatrix Ops`，`appId` → `com.yyc3.pivotmatrix.ops`，发布目标仓库更正为 `YYC-Cube/YYC3-Pivotmatrix-Ops-Panel`
 - `docker-compose.yml` / `docker-compose.prod.yml`：统一 Compose 项目名 `yyc3-pivotmatrix`，镜像与容器名对齐新仓库，移除 Supabase 环境变量

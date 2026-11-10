@@ -35,6 +35,14 @@ export type AuthMode = "local" | "server";
 /** 鉴权模式：VITE_AUTH_MODE=server 时走自研 API，否则本地 Mock */
 export const AUTH_MODE: AuthMode = env.VITE_AUTH_MODE === "server" ? "server" : "local";
 
+/**
+ * Ghost Mode 可用性
+ * - local（Mock）模式：仅客户端会话，可用；可用 VITE_ENABLE_GHOST_MODE=false 关闭
+ * - server 模式：存在真实鉴权边界，一律禁用，避免绕过认证
+ */
+export const GHOST_AVAILABLE: boolean =
+  AUTH_MODE === "local" && env.VITE_ENABLE_GHOST_MODE !== "false";
+
 const API_BASE = (env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
 export interface AuthError {
@@ -64,11 +72,12 @@ interface ApiEnvelope<T> {
 
 const MOCK_USERS: Record<string, { password: string; user: AppUser }> = {
   "admin@cloudpivot.local": {
-    password: env.VITE_MOCK_ADMIN_PASSWORD ?? "",
+    // Mock 模式的演示口令：允许通过 VITE_MOCK_ADMIN_PASSWORD 覆盖
+    password: env.VITE_MOCK_ADMIN_PASSWORD || "admin123",
     user: { id: "usr-001", email: "admin@cloudpivot.local", role: "admin", name: "YYC Admin" },
   },
   "dev@cloudpivot.local": {
-    password: env.VITE_MOCK_DEV_PASSWORD ?? "",
+    password: env.VITE_MOCK_DEV_PASSWORD || "dev123",
     user: { id: "usr-002", email: "dev@cloudpivot.local", role: "developer", name: "YYC Developer" },
   },
 };
@@ -233,12 +242,14 @@ export const auth = {
 
 /**
  * 幽灵登录 · Ghost Sign-In
- * 跳过所有认证流程，直接创建 admin 级会话
- * 仅限非生产构建使用
+ * 跳过认证流程，直接创建 admin 级本地会话
+ * 仅在 local（Mock）鉴权模式可用，server 模式下拒绝，避免绕过真实认证边界
  */
 export function ghostSignIn(): AppSession | null {
-  if (env.PROD) {
-    console.error("[Auth] Ghost mode is disabled in production builds");
+  if (!GHOST_AVAILABLE) {
+    console.error(
+      "[Auth] Ghost mode is unavailable: require VITE_AUTH_MODE=local and VITE_ENABLE_GHOST_MODE!=false",
+    );
     return null;
   }
   const session: AppSession = {
@@ -253,7 +264,7 @@ export function ghostSignIn(): AppSession | null {
 
 /** 检查当前是否为幽灵模式 */
 export function isGhostMode(): boolean {
-  if (env.PROD) {
+  if (!GHOST_AVAILABLE) {
     return false;
   }
   return localStorage.getItem(GHOST_KEY) === "1";

@@ -63,6 +63,8 @@ jobs:
           TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db
           # 归档目录含历史 npm lockfile、构建产物无需扫描
           TRIVY_SKIP_DIRS: "archives,dist,dist-electron,coverage,playwright-report,test-results,.pnpm-store"
+          # 生产依赖与开发工具链均纳入扫描（2026-11-10 基线已清零）
+          TRIVY_INCLUDE_DEV_DEPS: "true"
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -70,8 +72,8 @@ jobs:
           output: "trivy-results.sarif"
           severity: "HIGH,CRITICAL"
           ignore-unfixed: true
-          # 2026-11-10 基线梳理：生产依赖 HIGH/CRITICAL 已清零（pnpm overrides + react-router 升级），
-          # 转为硬门禁；开发工具链漏洞由 Dependabot 跟踪，不进入本门禁
+          # 基线梳理：生产依赖 + 开发工具链 HIGH/CRITICAL 均已清零（工具链批次升级 + pnpm overrides），
+          # 转为硬门禁；新增漏洞将直接阻断流水线
           exit-code: "1"
       # 代码扫描（Code Scanning）需在仓库设置中开启；未开启时仅归档 SARIF，不阻断流水线
       - name: Upload Trivy results to GitHub Security tab
