@@ -24,7 +24,7 @@
 [![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![pnpm](https://img.shields.io/badge/pnpm-workspace-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io/)
 
-[![Electron](https://img.shields.io/badge/Electron-41-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Electron](https://img.shields.io/badge/Electron-42-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![PWA](https://img.shields.io/badge/PWA-offline--first-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![K3s](https://img.shields.io/badge/K3s-optional-FFC61C?style=flat-square&logo=k3s&logoColor=black)](https://k3s.io/)
@@ -375,7 +375,7 @@ flowchart LR
 | ---- | ---- |
 | `docs/00` ~ `docs/15` | 项目总览、规划、设计、开发、测试、部署、运营、合规、整合、资产、模版、演进、用户指南、存储架构、项目截图 |
 | `docs/16-YYC3-PMO-开发者-全套文档` | 快速入门、架构总纲、编码规范、测试策略、部署运维、贡献发布 |
-| `docs/17-YYC3-PMO-项目治理-开源运营` | 仓库根目录规范、开源运营方案、交付验收报告 |
+| `docs/17-YYC3-PMO-项目治理-开源运营` | 根目录规范、开源运营方案、交付验收报告、生产落地推进计划 |
 | `docs/90-YYC3-PMO-归档-历史遗留` | 历史 CI 与构建残留归档（只读，不再维护） |
 | `docs/YYC3-团队通用-标规体系` | 团队标头标尾、命名规范、开发标准、文档闭环、五维驱动、验收系统 |
 
@@ -383,15 +383,24 @@ flowchart LR
 
 ## 仓库标签与关键词
 
-**建议在 GitHub 仓库 About 中启用的 Topics：**
+GitHub 仓库 About 已启用以下 **Topics**（上限 20，全部小写连字符）：
 
 ```text
-yyc3  pivotmatrix  ops  operations-panel  heterogeneous-cluster  gpu-monitoring
+yyc3  pivotmatrix  operations-panel  heterogeneous-cluster  gpu-monitoring
 dgx  apple-silicon  nas  tailscale  postgresql  redis  prisma  electron  pwa
-react19  typescript  vite  vitest  playwright  docker  k3s  observability
+react19  typescript  vite  vitest  playwright  docker
 ```
 
-`package.json` 已同步写入 `keywords` 字段，供 npm 与搜索引擎索引。
+标签按四维归口，新增标签须同时满足「可检索性」与「真实能力」，不得堆砌：
+
+| 维度 | 标签 | 说明 |
+| ---- | ---- | ---- |
+| 品牌与产品 | `yyc3` `pivotmatrix` `operations-panel` | 品牌归属与产品锚点，固定不变 |
+| 场景与算力 | `heterogeneous-cluster` `gpu-monitoring` `dgx` `apple-silicon` `nas` `tailscale` | 异构节点纳管能力 |
+| 技术栈 | `react19` `typescript` `vite` `postgresql` `redis` `prisma` `electron` `pwa` | 可直接对应的运行时依赖 |
+| 工程与交付 | `vitest` `playwright` `docker` | 测试与交付形态 |
+
+`package.json` 的 `keywords` 在上述基础上扩展 `hono` `offline-first` `k3s` `observability` `monitoring` `alerting` `audit` `i18n`，供 npm 与搜索引擎索引；两处清单以本节为唯一事实来源。
 
 ---
 

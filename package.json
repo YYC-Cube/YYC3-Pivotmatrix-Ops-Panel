@@ -17,7 +17,6 @@
   "keywords": [
     "yyc3",
     "pivotmatrix",
-    "ops",
     "operations-panel",
     "heterogeneous-cluster",
     "gpu-monitoring",
@@ -27,11 +26,23 @@
     "tailscale",
     "postgresql",
     "redis",
+    "prisma",
+    "hono",
     "electron",
     "pwa",
+    "offline-first",
     "react19",
     "typescript",
-    "vite"
+    "vite",
+    "vitest",
+    "playwright",
+    "docker",
+    "k3s",
+    "observability",
+    "monitoring",
+    "alerting",
+    "audit",
+    "i18n"
   ],
   "scripts": {
     "dev": "vite",
