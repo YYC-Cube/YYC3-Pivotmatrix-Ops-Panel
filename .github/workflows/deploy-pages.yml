@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs: [deploy]
-    if: always()
+    if: (always()) && github.server_url == 'https://github.com'
     steps:
       - name: Send success notification
         if: needs.deploy.result == 'success'

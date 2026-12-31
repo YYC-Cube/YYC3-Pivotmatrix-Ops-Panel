@@ -60,6 +60,7 @@ jobs:
           fi
 
   build-release:
+    if: github.server_url == 'https://github.com'
     name: Build Release Assets
     runs-on: ubuntu-24.04
     needs: [validate-tag]
@@ -132,6 +133,7 @@ jobs:
           retention-days: 30
 
   build-electron:
+    if: github.server_url == 'https://github.com'
     name: Package Desktop (${{ matrix.platform }})
     runs-on: ${{ matrix.os }}
     needs: [validate-tag]
@@ -387,7 +389,7 @@ jobs:
     name: Notify Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, create-release, build-electron, attach-installers, publish-docker]
-    if: always()
+    if: (always()) && github.server_url == 'https://github.com'
     steps:
       - name: Send notification
         run: |
