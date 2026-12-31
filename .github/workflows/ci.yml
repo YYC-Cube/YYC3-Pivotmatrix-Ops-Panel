@@ -34,10 +34,10 @@ jobs:
   dependency-review:
     name: Dependency Review
     runs-on: ubuntu-24.04
-    if: github.event_name == 'pull_request'
+    if: (github.event_name == 'pull_request') && github.server_url == 'https://github.com'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Dependency Review
         uses: actions/dependency-review-action@v5
         # 依赖图 / GHAS 未启用时该动作会直接报错；开启仓库 Settings → Security analysis 后移除
@@ -47,6 +47,7 @@ jobs:
           deny-licenses: GPL-3.0, AGPL-3.0
 
   security-scan:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Security Scan (SAST/DAST)
     runs-on: ubuntu-24.04
     permissions:
@@ -55,7 +56,7 @@ jobs:
       security-events: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install Trivy
         uses: aquasecurity/setup-trivy@v0.3.1
         with:
@@ -86,8 +87,8 @@ jobs:
         with:
           sarif_file: "trivy-results.sarif"
       - name: Archive SARIF report
-        if: always()
-        uses: actions/upload-artifact@v7
+        if: (always()) && github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: trivy-sarif
           path: trivy-results.sarif
@@ -102,13 +103,13 @@ jobs:
       needs.security-scan.result == 'skipped')
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -127,6 +128,7 @@ jobs:
         run: pnpm exec prettier --check "src/**/*.{ts,tsx}"
 
   test:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Test (shard ${{ matrix.shard-index }})
     runs-on: ubuntu-24.04
     strategy:
@@ -137,11 +139,11 @@ jobs:
         shard-total: [ 4 ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ matrix.node-version }}
           cache: "pnpm"
@@ -152,7 +154,7 @@ jobs:
           --coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
-        if: always()
+        if: (always()) && github.server_url == 'https://github.com'
         continue-on-error: true
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -162,16 +164,17 @@ jobs:
           fail_ci_if_error: false
 
   e2e-test:
+    if: github.server_url == 'https://github.com'
     name: E2E Tests (Playwright)
     runs-on: ubuntu-24.04
     needs: [ build ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -185,31 +188,32 @@ jobs:
         # 选择器已随路由重构同步（e2e/app.spec.ts v2.0.0），Chromium 单内核硬门禁
         run: pnpm test:e2e --project=chromium
       - name: Upload Playwright report
-        if: always()
-        uses: actions/upload-artifact@v7
+        if: (always()) && github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
       - name: Upload Playwright screenshots
-        if: failure()
-        uses: actions/upload-artifact@v7
+        if: (failure()) && github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: playwright-screenshots
           path: test-results/
           retention-days: 7
 
   lighthouse-test:
+    if: github.server_url == 'https://github.com'
     name: Performance Test (Lighthouse CI)
     runs-on: ubuntu-24.04
     needs: [ build ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -227,8 +231,8 @@ jobs:
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
       - name: Upload Lighthouse results
-        if: always()
-        uses: actions/upload-artifact@v7
+        if: (always()) && github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: lighthouse-results
           path: .lighthouseci/
@@ -240,11 +244,11 @@ jobs:
     needs: [ quality, test ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -254,6 +258,7 @@ jobs:
         run: pnpm build
 
   electron-build:
+    if: github.server_url == 'https://github.com'
     name: Electron Build Verification
     runs-on: ${{ matrix.os }}
     needs: [ build ]
@@ -263,11 +268,11 @@ jobs:
         os: [ ubuntu-24.04, macos-latest, windows-latest ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -283,8 +288,8 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: pnpm verify:electron:win
       - name: Upload Electron artifacts
-        if: always()
-        uses: actions/upload-artifact@v7
+        if: (always()) && github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: electron-build-${{ matrix.os }}
           path: |
@@ -300,14 +305,14 @@ jobs:
     name: Docker Build & Push
     runs-on: ubuntu-24.04
     needs: [ build, electron-build, e2e-test, lighthouse-test ]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' ||
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' ||) && github.server_url == 'https://github.com'
       startsWith(github.ref, 'refs/tags/'))
     permissions:
       contents: read
       packages: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Login to GHCR
@@ -351,7 +356,7 @@ jobs:
         lighthouse-test,
         docker,
       ]
-    if: always() && github.event_name != 'pull_request'
+    if: (always() && github.event_name != 'pull_request') && github.server_url == 'https://github.com'
     permissions:
       contents: read
       actions: write

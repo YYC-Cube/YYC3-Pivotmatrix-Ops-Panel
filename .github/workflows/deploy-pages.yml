@@ -35,18 +35,19 @@ env:
 
 jobs:
   build:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Build for Pages
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -87,6 +88,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Deploy to GitHub Pages
     environment:
       name: github-pages
@@ -104,7 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs: [deploy]
-    if: always()
+    if: (always()) && github.server_url == 'https://github.com'
     steps:
       - name: Send success notification
         if: needs.deploy.result == 'success'

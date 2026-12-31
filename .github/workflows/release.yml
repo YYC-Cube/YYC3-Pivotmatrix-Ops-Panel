@@ -41,7 +41,7 @@ jobs:
       version: ${{ steps.get-version.outputs.version }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Get version from tag or input
         id: get-version
@@ -60,20 +60,21 @@ jobs:
           fi
 
   build-release:
+    if: github.server_url == 'https://github.com'
     name: Build Release Assets
     runs-on: ubuntu-24.04
     needs: [validate-tag]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
@@ -85,6 +86,7 @@ jobs:
           echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
 
       - name: Setup pnpm cache
+        if: github.server_url == 'https://github.com'
         uses: actions/cache@v6
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
@@ -121,7 +123,8 @@ jobs:
           zip -r release-${{ needs.validate-tag.outputs.version }}.zip dist/
 
       - name: Upload release assets
-        uses: actions/upload-artifact@v7
+        if: github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-assets
           path: |
@@ -130,6 +133,7 @@ jobs:
           retention-days: 30
 
   build-electron:
+    if: github.server_url == 'https://github.com'
     name: Package Desktop (${{ matrix.platform }})
     runs-on: ${{ matrix.os }}
     needs: [validate-tag]
@@ -145,11 +149,11 @@ jobs:
             platform: linux
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
@@ -197,7 +201,8 @@ jobs:
         run: pnpm build:linux
 
       - name: Upload desktop artifacts
-        uses: actions/upload-artifact@v7
+        if: github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: desktop-${{ matrix.platform }}
           path: |
@@ -211,6 +216,7 @@ jobs:
           if-no-files-found: error
 
   attach-installers:
+    if: github.server_url == 'https://github.com'
     name: Attach Desktop Installers to Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, create-release, build-electron]
@@ -218,7 +224,7 @@ jobs:
       contents: write
     steps:
       - name: Download desktop artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           path: installers
           pattern: desktop-*
@@ -235,6 +241,7 @@ jobs:
         run: ls -lh installers
 
   create-release:
+    if: github.server_url == 'https://github.com'
     name: Create GitHub Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, build-release]
@@ -243,12 +250,12 @@ jobs:
       discussions: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
 
       - name: Download release assets
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: release-assets
 
@@ -315,6 +322,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish-docker:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Publish Docker Image
     runs-on: ubuntu-24.04
     needs: [validate-tag, build-release]
@@ -323,7 +331,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -381,7 +389,7 @@ jobs:
     name: Notify Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, create-release, build-electron, attach-installers, publish-docker]
-    if: always()
+    if: (always()) && github.server_url == 'https://github.com'
     steps:
       - name: Send notification
         run: |
