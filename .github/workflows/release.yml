@@ -85,6 +85,7 @@ jobs:
           echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
 
       - name: Setup pnpm cache
+        if: github.server_url == 'https://github.com'
         uses: actions/cache@v6
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
@@ -121,6 +122,7 @@ jobs:
           zip -r release-${{ needs.validate-tag.outputs.version }}.zip dist/
 
       - name: Upload release assets
+        if: github.server_url == 'https://github.com'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-assets
@@ -197,6 +199,7 @@ jobs:
         run: pnpm build:linux
 
       - name: Upload desktop artifacts
+        if: github.server_url == 'https://github.com'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: desktop-${{ matrix.platform }}
@@ -211,6 +214,7 @@ jobs:
           if-no-files-found: error
 
   attach-installers:
+    if: github.server_url == 'https://github.com'
     name: Attach Desktop Installers to Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, create-release, build-electron]
@@ -235,6 +239,7 @@ jobs:
         run: ls -lh installers
 
   create-release:
+    if: github.server_url == 'https://github.com'
     name: Create GitHub Release
     runs-on: ubuntu-24.04
     needs: [validate-tag, build-release]
