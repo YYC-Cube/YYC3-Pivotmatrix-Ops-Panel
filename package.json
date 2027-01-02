@@ -145,7 +145,7 @@
     "electron-store": "^8.1.0",
     "electron-updater": "^6.1.0",
     "embla-carousel-react": "^8.6.0",
-    "hono": "4.13.17",
+    "hono": "4.13.26",
     "immer": "^11.1.4",
     "input-otp": "^1.4.2",
     "ioredis": "6.0.0",
